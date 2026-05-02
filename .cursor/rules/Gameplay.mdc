@@ -1,0 +1,53 @@
+---
+alwaysApply: true
+---
+
+## 2. Gameplay principal
+
+### 2.1 Boucle de jeu
+
+La boucle principale est :
+
+Observer → Répondre aux besoins → Récompense → Progression
+
+Le joueur doit gérer plusieurs jauges :
+
+- Faim
+- Énergie / Sommeil
+- Bonheur
+- Propreté
+- Santé
+
+Chaque jauge diminue avec le temps réel.
+
+### 2.2 Actions du joueur
+
+Le joueur peut :
+
+- Nourrir Stitch
+- Jouer à des mini-jeux simples
+- Le laver
+- Le faire dormir
+- Interagir (tapoter, caresser)
+
+Chaque action :
+
+- Modifie des statistiques
+- Déclenche une animation
+- Donne un feedback visuel/sonore
+
+### 2.3 États de Stitch
+
+Stitch peut être dans différents états :
+
+- Heureux
+- Triste
+- Fatigué
+- Malade
+- Endormi
+
+Les états influencent :
+
+- Les animations
+- Les sons
+- La vitesse de perte des jauges

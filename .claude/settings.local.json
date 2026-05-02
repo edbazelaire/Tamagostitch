@@ -1,0 +1,46 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -E \"^\\(ProjectSettings|Packages|Assets\\)$\")",
+      "Bash(find D:ProjectsUnityTamagostitchAssets -type f \\\\\\(-name *.anim -o -name *.controller \\\\\\))",
+      "Bash(xargs grep:*)",
+      "PowerShell(Get-Command *)",
+      "PowerShell(Get-ChildItem *)",
+      "Bash(where unity-mcp-cli *)",
+      "Bash(where npx *)",
+      "PowerShell(Test-Path *)",
+      "PowerShell(Head 20 *)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; node --version; npx unity-mcp-cli --version 2>&1)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; cd \"D:\\\\Projects\\\\Unity\\\\Tamagostitch\"; npx unity-mcp-cli run-tool scene-list-opened --input '{}' 2>&1 | Select-Object -First 40)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; cd \"D:\\\\Projects\\\\Unity\\\\Tamagostitch\"; npx unity-mcp-cli run-tool scene-get-data --input '{\"sceneName\":\"SampleScene\"}' 2>&1)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; cd \"D:\\\\Projects\\\\Unity\\\\Tamagostitch\"; $input = '{\"sceneName\":\"SampleScene\"}'; npx unity-mcp-cli run-tool scene-get-data --input $input 2>&1)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; cd \"D:\\\\Projects\\\\Unity\\\\Tamagostitch\"; $json = '{\"sceneName\":\"SampleScene\"}'; echo $json | npx unity-mcp-cli run-tool scene-get-data --input-file -)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; cd \"D:\\\\Projects\\\\Unity\\\\Tamagostitch\"; $json = '{\"sceneName\":\"SampleScene\"}'; $bytes = [System.Text.Encoding]::UTF8.GetBytes\\($json\\); $json_clean = [System.Text.Encoding]::UTF8.GetString\\($bytes\\); $json_clean | npx unity-mcp-cli run-tool scene-get-data --input-file -)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; cd \"D:\\\\Projects\\\\Unity\\\\Tamagostitch\"; $tmp = \"$env:TEMP\\\\mcp_input.json\"; [System.IO.File]::WriteAllText\\($tmp, '{\"sceneName\":\"SampleScene\"}', [System.Text.UTF8Encoding]::new\\($false\\)\\); npx unity-mcp-cli run-tool scene-get-data --input-file $tmp 2>&1 | Select-Object -First 80)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; cd \"D:\\\\Projects\\\\Unity\\\\Tamagostitch\"; $tmp = \"$env:TEMP\\\\mcp_input.json\"; $code = 'var roots = UnityEngine.SceneManagement.SceneManager.GetActiveScene\\(\\).GetRootGameObjects\\(\\); var sb = new System.Text.StringBuilder\\(\\); foreach \\(var r in roots\\) { sb.AppendLine\\(r.name + \" \\(active:\" + r.activeSelf + \"\\)\"\\); foreach \\(Transform c in r.transform\\) { sb.AppendLine\\(\"  - \" + c.name\\); foreach \\(Transform cc in c\\) sb.AppendLine\\(\"    - \" + cc.name\\); } } return sb.ToString\\(\\);'; $payload = @{code=$code} | ConvertTo-Json -Compress; [System.IO.File]::WriteAllText\\($tmp, $payload, [System.Text.UTF8Encoding]::new\\($false\\)\\); npx unity-mcp-cli run-tool script-execute --input-file $tmp 2>&1)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; cd \"D:\\\\Projects\\\\Unity\\\\Tamagostitch\"; npx unity-mcp-cli run-tool script-execute --input-file \"C:\\\\Users\\\\Etienne\\\\AppData\\\\Local\\\\Temp\\\\mcp_scene_dump.json\" 2>&1)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; cd \"D:\\\\Projects\\\\Unity\\\\Tamagostitch\"; npx unity-mcp-cli run-tool script-execute --input-file \"C:\\\\Users\\\\Etienne\\\\AppData\\\\Local\\\\Temp\\\\mcp_cleanup.json\" 2>&1)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; cd \"D:\\\\Projects\\\\Unity\\\\Tamagostitch\"; npx unity-mcp-cli run-tool script-execute --input-file \"C:\\\\Users\\\\Etienne\\\\AppData\\\\Local\\\\Temp\\\\mcp_inspect.json\" 2>&1)",
+      "Bash(npx unity-mcp-cli *)",
+      "Bash(PowerShell *)",
+      "Bash(python3 -c ' *)",
+      "Bash(unity-mcp-cli run-tool *)",
+      "Bash(npx -y unity-mcp-cli run-tool editor-application-get-state --input '{}')",
+      "Bash(npx -y unity-mcp-cli run-tool scene-list-opened --input '{}')",
+      "Bash(npx -y unity-mcp-cli run-tool scene-open --input '{\"sceneRef\":{\"instanceID\":0,\"assetPath\":\"Assets/Scenes/KitchenScene.unity\"},\"loadSceneMode\":\"Single\"}')",
+      "Bash(npx -y unity-mcp-cli run-tool gameobject-find --input '{\"gameObjectRef\":{\"instanceID\":0,\"name\":\"KitchenController\"},\"includeComponents\":true}')",
+      "Bash(npx -y unity-mcp-cli run-tool gameobject-component-add --input '{\"gameObjectRef\":{\"instanceID\":152680},\"componentNames\":[\"TamagoStitch.KitchenController\"]}')",
+      "Bash(npx -y unity-mcp-cli run-tool scene-save --input '{\"openedSceneName\":\"KitchenScene\"}')",
+      "Bash(npx -y unity-mcp-cli run-tool scene-open --input '{\"sceneRef\":{\"instanceID\":0,\"assetPath\":\"Assets/Scenes/SampleScene.unity\"},\"loadSceneMode\":\"Single\"}')",
+      "Bash(npx -y unity-mcp-cli run-tool gameobject-find --input '{\"gameObjectRef\":{\"instanceID\":0,\"name\":\"CookingMiniGame\"},\"includeComponents\":true,\"includeHierarchy\":true,\"hierarchyDepth\":1}')",
+      "Bash(npx -y unity-mcp-cli run-tool gameobject-find --input '{\"gameObjectRef\":{\"instanceID\":0,\"name\":\"CookingPanel\"},\"includeHierarchy\":true,\"hierarchyDepth\":1}')",
+      "Bash(npx -y unity-mcp-cli run-tool gameobject-find --input '{\"gameObjectRef\":{\"instanceID\":0,\"name\":\"CookingTopBar\"},\"includeHierarchy\":true,\"hierarchyDepth\":1}')",
+      "Bash(npx -y unity-mcp-cli run-tool gameobject-find --input '{\"gameObjectRef\":{\"instanceID\":0,\"name\":\"CookingBowl\"},\"includeHierarchy\":true,\"hierarchyDepth\":1}')",
+      "Bash(export PATH=\"/c/Program Files/nodejs:$PATH\")"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "ai-game-developer",
+    "mcp-unity-local"
+  ]
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: Unity Game Orchestrator
+  short_description: Plan, validate, and review AI-assisted Unity game development tasks.
+  icon: 🎮
+  primary_color: "#7C3AED"

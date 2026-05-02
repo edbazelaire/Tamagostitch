@@ -1,0 +1,597 @@
+fileFormatVersion: 2
+guid: e11250aaaf070d24ea52f15832648bd7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3123029568979805153
+    second: Mousse_0
+  - first:
+      213: 2699805447930450800
+    second: Mousse_1
+  - first:
+      213: 5866394882417312598
+    second: Mousse_2
+  - first:
+      213: -1824528350265531025
+    second: Mousse_3
+  - first:
+      213: -3354869990304165501
+    second: Mousse_4
+  - first:
+      213: -4860134853720222176
+    second: Mousse_5
+  - first:
+      213: 4751493435028805934
+    second: Mousse_6
+  - first:
+      213: -6098220300590148291
+    second: Mousse_7
+  - first:
+      213: 6562632995356915088
+    second: Mousse_8
+  - first:
+      213: 2030668977398848807
+    second: Mousse_9
+  - first:
+      213: -8383898204833304631
+    second: Mousse_10
+  - first:
+      213: -705769853423322777
+    second: Mousse_11
+  - first:
+      213: 5904661883771495514
+    second: Mousse_12
+  - first:
+      213: 7757504720338275201
+    second: Mousse_13
+  - first:
+      213: -2904784989914490599
+    second: Mousse_14
+  - first:
+      213: -1856292247374451251
+    second: Mousse_15
+  - first:
+      213: 3180667521462940088
+    second: Mousse_16
+  - first:
+      213: 7291087396200044856
+    second: Mousse_17
+  - first:
+      213: -6871333680804375929
+    second: Mousse_18
+  - first:
+      213: 4882422664276833392
+    second: Mousse_19
+  - first:
+      213: -4570102507615948303
+    second: Mousse_20
+  - first:
+      213: 667654273616797073
+    second: Mousse_21
+  - first:
+      213: -5683503398521370811
+    second: Mousse_22
+  - first:
+      213: 1026467806420099002
+    second: Mousse_23
+  - first:
+      213: -5096507213023011360
+    second: Mousse_24
+  - first:
+      213: 572468049100460107
+    second: Mousse_25
+  - first:
+      213: -5387070196225489559
+    second: Mousse_26
+  - first:
+      213: -6241380436804939116
+    second: Mousse_27
+  - first:
+      213: -521159815486779405
+    second: Mousse_28
+  - first:
+      213: -4185069446245732234
+    second: Mousse_29
+  - first:
+      213: 8075332946119994583
+    second: Mousse_30
+  - first:
+      213: -9166862535069667606
+    second: Mousse_31
+  - first:
+      213: 6765143671073240307
+    second: Mousse_32
+  - first:
+      213: 4404168863766536951
+    second: Mousse_33
+  - first:
+      213: 5127100143242918635
+    second: Mousse_34
+  - first:
+      213: 2895073170648759846
+    second: Mousse_35
+  - first:
+      213: -5980700792537536761
+    second: Mousse_36
+  - first:
+      213: -390673511833146913
+    second: Mousse_37
+  - first:
+      213: -8932320893010587704
+    second: Mousse_38
+  - first:
+      213: 8209966786659876702
+    second: Mousse_39
+  - first:
+      213: 1727261527190106334
+    second: Mousse_40
+  - first:
+      213: -5225705917005117900
+    second: Mousse_41
+  - first:
+      213: -627752879768047289
+    second: Mousse_42
+  - first:
+      213: -1852016445665059848
+    second: Mousse_43
+  - first:
+      213: -5523627692262332043
+    second: Mousse_44
+  - first:
+      213: 2841813947187062197
+    second: Mousse_45
+  - first:
+      213: -8574350447723471813
+    second: Mousse_46
+  - first:
+      213: 7261193695022278126
+    second: Mousse_47
+  - first:
+      213: -3186459110367821372
+    second: Mousse_48
+  - first:
+      213: -1480735024432955832
+    second: Mousse_49
+  - first:
+      213: -1666453504673604690
+    second: Mousse_50
+  - first:
+      213: -9207413596965609467
+    second: Mousse_51
+  - first:
+      213: -7170771886191325777
+    second: Mousse_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Mousse_0
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 775
+        width: 276
+        height: 214
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 092a1eb7be7731b4d94e3de3e313ccb4
+      internalID: 3123029568979805153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mousse_1
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 773
+        width: 351
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cb261538f815b244ab642c067f2306a
+      internalID: 2699805447930450800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mousse_2
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 752
+        width: 336
+        height: 245
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 406a8ae02aee616419fa4f27c3d82590
+      internalID: 5866394882417312598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mousse_3
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 530
+        width: 354
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1df421d31a4649941946e00c276de80b
+      internalID: -1824528350265531025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mousse_4
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 535
+        width: 328
+        height: 213
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d157b66ad2e72dc4eb0070f7ad6a7be5
+      internalID: -3354869990304165501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mousse_5
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 557
+        width: 337
+        height: 206
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e35abf5ccf13d346ab95b171779b7af
+      internalID: -4860134853720222176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mousse_6
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 338
+        width: 361
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dedb213540343bf47bf580e576f4daeb
+      internalID: 4751493435028805934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mousse_7
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 324
+        width: 287
+        height: 212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36199ca3b97097343af246ddf4c00e20
+      internalID: -6098220300590148291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mousse_8
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 336
+        width: 368
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c3765b410a12ba47854797a3d8eaf04
+      internalID: 6562632995356915088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mousse_9
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 76
+        width: 363
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07d5a46a36bbc044da9be6d7fbbb0522
+      internalID: 2030668977398848807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mousse_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 105
+        width: 380
+        height: 224
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c83147431e7e1cf478e8b6728213ec5a
+      internalID: -8383898204833304631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8f6db84699c86844cb62705d86a2811d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Mousse_0: 3123029568979805153
+      Mousse_1: 2699805447930450800
+      Mousse_10: -8383898204833304631
+      Mousse_11: -705769853423322777
+      Mousse_12: 5904661883771495514
+      Mousse_13: 7757504720338275201
+      Mousse_14: -2904784989914490599
+      Mousse_15: -1856292247374451251
+      Mousse_16: 3180667521462940088
+      Mousse_17: 7291087396200044856
+      Mousse_18: -6871333680804375929
+      Mousse_19: 4882422664276833392
+      Mousse_2: 5866394882417312598
+      Mousse_20: -4570102507615948303
+      Mousse_21: 667654273616797073
+      Mousse_22: -5683503398521370811
+      Mousse_23: 1026467806420099002
+      Mousse_24: -5096507213023011360
+      Mousse_25: 572468049100460107
+      Mousse_26: -5387070196225489559
+      Mousse_27: -6241380436804939116
+      Mousse_28: -521159815486779405
+      Mousse_29: -4185069446245732234
+      Mousse_3: -1824528350265531025
+      Mousse_30: 8075332946119994583
+      Mousse_31: -9166862535069667606
+      Mousse_32: 6765143671073240307
+      Mousse_33: 4404168863766536951
+      Mousse_34: 5127100143242918635
+      Mousse_35: 2895073170648759846
+      Mousse_36: -5980700792537536761
+      Mousse_37: -390673511833146913
+      Mousse_38: -8932320893010587704
+      Mousse_39: 8209966786659876702
+      Mousse_4: -3354869990304165501
+      Mousse_40: 1727261527190106334
+      Mousse_41: -5225705917005117900
+      Mousse_42: -627752879768047289
+      Mousse_43: -1852016445665059848
+      Mousse_44: -5523627692262332043
+      Mousse_45: 2841813947187062197
+      Mousse_46: -8574350447723471813
+      Mousse_47: 7261193695022278126
+      Mousse_48: -3186459110367821372
+      Mousse_49: -1480735024432955832
+      Mousse_5: -4860134853720222176
+      Mousse_50: -1666453504673604690
+      Mousse_51: -9207413596965609467
+      Mousse_52: -7170771886191325777
+      Mousse_6: 4751493435028805934
+      Mousse_7: -6098220300590148291
+      Mousse_8: 6562632995356915088
+      Mousse_9: 2030668977398848807
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,33 @@
+---
+description: 
+alwaysApply: true
+---
+
+## 6. Roadmap de développement
+
+### Phase 1 — Prototype
+
+- Affichage de Stitch
+- Jauges de base
+- Système de temps réel
+- Actions simples
+
+### Phase 2 — Core gameplay
+
+- Animations
+- États émotionnels
+- Sauvegarde complète
+- UI améliorée
+
+### Phase 3 — Contenu
+
+- Mini-jeux
+- Objets
+- Personnalisation
+
+### Phase 4 — Polish
+
+- Effets visuels
+- Sons
+- Optimisation
+- Tests utilisateurs

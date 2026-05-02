@@ -1,0 +1,5 @@
+# Copy or merge this section into ~/.codex/config.toml if Codex is run outside this project.
+
+[mcp_servers.mcp-unity-local]
+command = 'D:\Projects\Unity\Tamagostitch\Library\mcp-server\win-x64\unity-mcp-server.exe'
+args = ["--port=8080", "--plugin-timeout=10000", "--client-transport=stdio"]

@@ -1,0 +1,32 @@
+---
+alwaysApply: true
+---
+
+## 3. Règles du monde
+
+### 3.1 Temps réel
+
+- Les jauges diminuent même lorsque l’app est fermée
+- Le système utilise un horodatage sauvegardé
+- À la réouverture : calcul du temps écoulé
+
+### 3.2 Mort / échec
+
+Option à définir :
+
+- Mode doux : Stitch ne meurt pas, mais devient très triste
+- Mode hardcore : possibilité de game over
+
+### 3.3 Récompenses
+
+Le joueur gagne :
+
+- Expérience
+- Objets cosmétiques
+- Nouvelles animations
+
+La progression débloque :
+
+- Accessoires
+- Décors
+- Mini-jeux

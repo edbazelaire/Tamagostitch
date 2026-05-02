@@ -1,0 +1,554 @@
+fileFormatVersion: 2
+guid: 6c21d968d9f2f0a4497fb30538513757
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5505982092866039925
+    second: Bougies_0
+  - first:
+      213: -2229085787814524257
+    second: Bougies_1
+  - first:
+      213: 8668844035696827098
+    second: Bougies_2
+  - first:
+      213: 1676211954633909052
+    second: Bougies_3
+  - first:
+      213: 3916403824050618933
+    second: Bougies_4
+  - first:
+      213: -4932058462795301160
+    second: Bougies_5
+  - first:
+      213: -1716395591836117550
+    second: Bougies_6
+  - first:
+      213: 6798899803517709509
+    second: Bougies_7
+  - first:
+      213: 8644495447777657224
+    second: Bougies_8
+  - first:
+      213: -5286306761122804534
+    second: Bougies_9
+  - first:
+      213: 776379566968509885
+    second: Bougies_10
+  - first:
+      213: 8260802602376727672
+    second: Bougies_11
+  - first:
+      213: -8758521695563710129
+    second: Bougies_12
+  - first:
+      213: 7011999452055654863
+    second: Bougies_13
+  - first:
+      213: -6919769997361952560
+    second: Bougies_14
+  - first:
+      213: 5120803336907314210
+    second: Bougies_15
+  - first:
+      213: 1607145848428675004
+    second: Bougies_16
+  - first:
+      213: -8671435195688249491
+    second: Bougies_17
+  - first:
+      213: -4197013657247802240
+    second: Bougies_18
+  - first:
+      213: 6225229294397701744
+    second: Bougies_19
+  - first:
+      213: 7417215532700251530
+    second: Bougies_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bougies_0
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 686
+        width: 170
+        height: 304
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8fce0f5572d693b0800000000000000
+      internalID: -5505982092866039925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bougies_1
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 685
+        width: 161
+        height: 299
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9a81734942b011e0800000000000000
+      internalID: -2229085787814524257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bougies_2
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 679
+        width: 163
+        height: 310
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ada19f098bbed4870800000000000000
+      internalID: 8668844035696827098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bougies_3
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 686
+        width: 162
+        height: 299
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c33a73c44e9134710800000000000000
+      internalID: 1676211954633909052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bougies_4
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 685
+        width: 149
+        height: 315
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8de70a195fecd8bb0800000000000000
+      internalID: -4932058462795301160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bougies_5
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 385
+        width: 179
+        height: 291
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cc6524695b8a5e50800000000000000
+      internalID: 6798899803517709509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bougies_6
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 378
+        width: 156
+        height: 299
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 881c44b2fca67f770800000000000000
+      internalID: 8644495447777657224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bougies_7
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 387
+        width: 168
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db5970c4a1146ca00800000000000000
+      internalID: 776379566968509885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bougies_8
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 384
+        width: 167
+        height: 293
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87c8942033444a270800000000000000
+      internalID: 8260802602376727672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bougies_9
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 384
+        width: 187
+        height: 291
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f418f5a2cea737680800000000000000
+      internalID: -8758521695563710129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bougies_10
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 73
+        width: 179
+        height: 304
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc1d209b950af4160800000000000000
+      internalID: 7011999452055654863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bougies_11
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 73
+        width: 171
+        height: 304
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d8c5d399d908ff90800000000000000
+      internalID: -6919769997361952560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bougies_12
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 72
+        width: 166
+        height: 302
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 224def4f08fb01740800000000000000
+      internalID: 5120803336907314210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bougies_13
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 74
+        width: 164
+        height: 303
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08c1842c05631c5c0800000000000000
+      internalID: -4197013657247802240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bougies_14
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 74
+        width: 169
+        height: 302
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85bb199a3e3fe660800000000000000
+      internalID: 7417215532700251530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3b6727dd84d30cd479c61259aa32dd52
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bougies_0: -5505982092866039925
+      Bougies_1: -2229085787814524257
+      Bougies_10: 7011999452055654863
+      Bougies_11: -6919769997361952560
+      Bougies_12: 5120803336907314210
+      Bougies_13: -4197013657247802240
+      Bougies_14: 7417215532700251530
+      Bougies_16: 1607145848428675004
+      Bougies_17: -8671435195688249491
+      Bougies_19: 6225229294397701744
+      Bougies_2: 8668844035696827098
+      Bougies_3: 1676211954633909052
+      Bougies_4: -4932058462795301160
+      Bougies_5: 6798899803517709509
+      Bougies_6: 8644495447777657224
+      Bougies_7: 776379566968509885
+      Bougies_8: 8260802602376727672
+      Bougies_9: -8758521695563710129
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

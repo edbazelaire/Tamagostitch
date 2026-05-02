@@ -1,0 +1,463 @@
+fileFormatVersion: 2
+guid: b912cb4ce0c49c540b0a7cd910f91a6f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7184225837295173951
+    second: SpeechBubbles_0
+  - first:
+      213: 3024396545225550086
+    second: SpeechBubbles_1
+  - first:
+      213: 5583990340439901969
+    second: SpeechBubbles_2
+  - first:
+      213: 6072754303996768125
+    second: SpeechBubbles_3
+  - first:
+      213: 1273627727107152391
+    second: SpeechBubbles_4
+  - first:
+      213: 4975424661074265048
+    second: SpeechBubbles_5
+  - first:
+      213: -4378477350760380897
+    second: SpeechBubbles_6
+  - first:
+      213: -8858239839952970905
+    second: SpeechBubbles_7
+  - first:
+      213: -3656414749302652601
+    second: SpeechBubbles_8
+  - first:
+      213: 5090214363778362141
+    second: SpeechBubbles_9
+  - first:
+      213: 2350245458627406357
+    second: SpeechBubbles_10
+  - first:
+      213: -4606547625342594751
+    second: SpeechBubbles_11
+  - first:
+      213: 2417058846046034965
+    second: SpeechBubbles_12
+  - first:
+      213: 3112811156647491586
+    second: SpeechBubbles_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpeechBubbles_Angry_01
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 925
+        width: 331
+        height: 265
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce76d52aa08c4c90800000000000000
+      internalID: -7184225837295173951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpeechBubbles_Angry_03
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 927
+        width: 375
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 609661a42a0d8f920800000000000000
+      internalID: 3024396545225550086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpeechBubbles_Angry_02
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 934
+        width: 331
+        height: 274
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 117022f11a15e7d40800000000000000
+      internalID: 5583990340439901969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpeechBubbles_Happy_01
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 616
+        width: 325
+        height: 265
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7fa3f95dd1c64450800000000000000
+      internalID: 6072754303996768125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpeechBubbles_Happy_02
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 614
+        width: 351
+        height: 278
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a5f4a7ba5dca110800000000000000
+      internalID: 1273627727107152391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpeechBubbles_Happy_03
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 611
+        width: 343
+        height: 265
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3cc0a4e524c0540800000000000000
+      internalID: 4975424661074265048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpeechBubbles_Shower
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 323
+        width: 316
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1685d23c068c33c0800000000000000
+      internalID: -4378477350760380897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpeechBubbles_Sad_02
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 339
+        width: 353
+        height: 250
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76bd36c6cc5311580800000000000000
+      internalID: -8858239839952970905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpeechBubbles_Sad_01
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 320
+        width: 334
+        height: 255
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7410154782ec14dc0800000000000000
+      internalID: -3656414749302652601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpeechBubbles_01
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 56
+        width: 303
+        height: 242
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1ba997aef214a640800000000000000
+      internalID: 5090214363778362141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpeechBubbles_Thinking
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 27
+        width: 339
+        height: 290
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51a2670eacfbd9020800000000000000
+      internalID: 2350245458627406357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpeechBubbles_02
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 47
+        width: 354
+        height: 249
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51c1acfd63e1b8120800000000000000
+      internalID: 2417058846046034965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7bea8b4b1be03c740a1d10b0b1e59b61
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SpeechBubbles_01: 5090214363778362141
+      SpeechBubbles_02: 2417058846046034965
+      SpeechBubbles_11: -4606547625342594751
+      SpeechBubbles_13: 3112811156647491586
+      SpeechBubbles_Angry_01: -7184225837295173951
+      SpeechBubbles_Angry_02: 5583990340439901969
+      SpeechBubbles_Angry_03: 3024396545225550086
+      SpeechBubbles_Happy_01: 6072754303996768125
+      SpeechBubbles_Happy_02: 1273627727107152391
+      SpeechBubbles_Happy_03: 4975424661074265048
+      SpeechBubbles_Sad_01: -3656414749302652601
+      SpeechBubbles_Sad_02: -8858239839952970905
+      SpeechBubbles_Shower: -4378477350760380897
+      SpeechBubbles_Thinking: 2350245458627406357
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

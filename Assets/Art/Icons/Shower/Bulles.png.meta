@@ -1,0 +1,597 @@
+fileFormatVersion: 2
+guid: 7dc365e7b3c72c44783d1d861313e976
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2954626930323263216
+    second: Bulles_0
+  - first:
+      213: 3881151204270524614
+    second: Bulles_1
+  - first:
+      213: 7346334483955320116
+    second: Bulles_2
+  - first:
+      213: 7132323448503860743
+    second: Bulles_3
+  - first:
+      213: -8469403361462668750
+    second: Bulles_4
+  - first:
+      213: -7584158689253483065
+    second: Bulles_5
+  - first:
+      213: 3241274455337946672
+    second: Bulles_6
+  - first:
+      213: 8536334956335770494
+    second: Bulles_7
+  - first:
+      213: 2457990245427274575
+    second: Bulles_8
+  - first:
+      213: -7511102254260190956
+    second: Bulles_9
+  - first:
+      213: 1261693423222555675
+    second: Bulles_10
+  - first:
+      213: 8992637593070543141
+    second: Bulles_11
+  - first:
+      213: -4025417585772063961
+    second: Bulles_12
+  - first:
+      213: 1332535721718033070
+    second: Bulles_13
+  - first:
+      213: 2496436151058923840
+    second: Bulles_14
+  - first:
+      213: 5546377176229068909
+    second: Bulles_15
+  - first:
+      213: -9184895086764228479
+    second: Bulles_16
+  - first:
+      213: -4975933832190748949
+    second: Bulles_17
+  - first:
+      213: -7021632346160598466
+    second: Bulles_18
+  - first:
+      213: -4993686384117090121
+    second: Bulles_19
+  - first:
+      213: 3329321977319938191
+    second: Bulles_20
+  - first:
+      213: 4068552369908214059
+    second: Bulles_21
+  - first:
+      213: 5767233386385712006
+    second: Bulles_22
+  - first:
+      213: -6027066989618423342
+    second: Bulles_23
+  - first:
+      213: -4153221337709147557
+    second: Bulles_24
+  - first:
+      213: -9206917748910013008
+    second: Bulles_25
+  - first:
+      213: -5738140520992085160
+    second: Bulles_26
+  - first:
+      213: -4193303186891966085
+    second: Bulles_27
+  - first:
+      213: -2213228253561122593
+    second: Bulles_28
+  - first:
+      213: 3696306831713981207
+    second: Bulles_29
+  - first:
+      213: 8097915168261810456
+    second: Bulles_30
+  - first:
+      213: -2786288222034545640
+    second: Bulles_31
+  - first:
+      213: 1362265204587216641
+    second: Bulles_32
+  - first:
+      213: -3336311054125018266
+    second: Bulles_33
+  - first:
+      213: -4197312915448324121
+    second: Bulles_34
+  - first:
+      213: -6535237897153383626
+    second: Bulles_35
+  - first:
+      213: -4390095216917989144
+    second: Bulles_36
+  - first:
+      213: 3446764998914817465
+    second: Bulles_37
+  - first:
+      213: 6065160453042905350
+    second: Bulles_38
+  - first:
+      213: -4630617621452117124
+    second: Bulles_39
+  - first:
+      213: 7439255154692545845
+    second: Bulles_40
+  - first:
+      213: 6420277987396981784
+    second: Bulles_41
+  - first:
+      213: 7739934800976093570
+    second: Bulles_42
+  - first:
+      213: 6169776413839529824
+    second: Bulles_43
+  - first:
+      213: 5705505236424559484
+    second: Bulles_44
+  - first:
+      213: 2820252164942042623
+    second: Bulles_45
+  - first:
+      213: -6589827843631048175
+    second: Bulles_46
+  - first:
+      213: 1667430830245480784
+    second: Bulles_47
+  - first:
+      213: 4019021438706511424
+    second: Bulles_48
+  - first:
+      213: -688453760469684636
+    second: Bulles_49
+  - first:
+      213: -6867539751437671255
+    second: Bulles_50
+  - first:
+      213: -2908367302294101119
+    second: Bulles_51
+  - first:
+      213: 2645574982406826371
+    second: Bulles_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bulles_0
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 745
+        width: 218
+        height: 171
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 011774e067e0ff6d0800000000000000
+      internalID: -2954626930323263216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bulles_1
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 749
+        width: 189
+        height: 168
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8cf12057e9cd530800000000000000
+      internalID: 3881151204270524614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bulles_2
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 734
+        width: 209
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4350c556a4c63f560800000000000000
+      internalID: 7346334483955320116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bulles_3
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 752
+        width: 195
+        height: 169
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ef243436a1bf260800000000000000
+      internalID: 7132323448503860743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bulles_4
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 526
+        width: 198
+        height: 182
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 232b48cf382a67a80800000000000000
+      internalID: -8469403361462668750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bulles_5
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 516
+        width: 204
+        height: 189
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd9adecad7afb690800000000000000
+      internalID: -7584158689253483065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bulles_6
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 524
+        width: 209
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e47f1b1f15bfc20800000000000000
+      internalID: 3241274455337946672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bulles_7
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 506
+        width: 237
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7ba4245a67277670800000000000000
+      internalID: 8536334956335770494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bulles_8
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 318
+        width: 438
+        height: 177
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f436110fa198c1220800000000000000
+      internalID: 2457990245427274575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bulles_9
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 305
+        width: 233
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4118f279b4433c790800000000000000
+      internalID: -7511102254260190956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bulles_10
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 109
+        width: 239
+        height: 164
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1480a2db7f628110800000000000000
+      internalID: 1261693423222555675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 06db94388787bdd4eaf7f9b3b07e123e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bulles_0: -2954626930323263216
+      Bulles_1: 3881151204270524614
+      Bulles_10: 1261693423222555675
+      Bulles_11: 8992637593070543141
+      Bulles_12: -4025417585772063961
+      Bulles_13: 1332535721718033070
+      Bulles_14: 2496436151058923840
+      Bulles_15: 5546377176229068909
+      Bulles_16: -9184895086764228479
+      Bulles_17: -4975933832190748949
+      Bulles_18: -7021632346160598466
+      Bulles_19: -4993686384117090121
+      Bulles_2: 7346334483955320116
+      Bulles_20: 3329321977319938191
+      Bulles_21: 4068552369908214059
+      Bulles_22: 5767233386385712006
+      Bulles_23: -6027066989618423342
+      Bulles_24: -4153221337709147557
+      Bulles_25: -9206917748910013008
+      Bulles_26: -5738140520992085160
+      Bulles_27: -4193303186891966085
+      Bulles_28: -2213228253561122593
+      Bulles_29: 3696306831713981207
+      Bulles_3: 7132323448503860743
+      Bulles_30: 8097915168261810456
+      Bulles_31: -2786288222034545640
+      Bulles_32: 1362265204587216641
+      Bulles_33: -3336311054125018266
+      Bulles_34: -4197312915448324121
+      Bulles_35: -6535237897153383626
+      Bulles_36: -4390095216917989144
+      Bulles_37: 3446764998914817465
+      Bulles_38: 6065160453042905350
+      Bulles_39: -4630617621452117124
+      Bulles_4: -8469403361462668750
+      Bulles_40: 7439255154692545845
+      Bulles_41: 6420277987396981784
+      Bulles_42: 7739934800976093570
+      Bulles_43: 6169776413839529824
+      Bulles_44: 5705505236424559484
+      Bulles_45: 2820252164942042623
+      Bulles_46: -6589827843631048175
+      Bulles_47: 1667430830245480784
+      Bulles_48: 4019021438706511424
+      Bulles_49: -688453760469684636
+      Bulles_5: -7584158689253483065
+      Bulles_50: -6867539751437671255
+      Bulles_51: -2908367302294101119
+      Bulles_52: 2645574982406826371
+      Bulles_6: 3241274455337946672
+      Bulles_7: 8536334956335770494
+      Bulles_8: 2457990245427274575
+      Bulles_9: -7511102254260190956
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

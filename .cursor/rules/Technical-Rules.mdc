@@ -1,0 +1,38 @@
+---
+alwaysApply: true
+---
+
+## 4. Règles techniques (Unity)
+
+### 4.1 Architecture
+
+Le projet suit ces principes :
+
+- Séparation logique UI / Gameplay / Data
+- Utilisation de ScriptableObjects pour les données statiques
+- Système d’événements pour la communication
+
+Structure des dossiers :
+
+Assets/
+- Scripts/
+  - Core/
+  - Gameplay/
+  - UI/
+  - Systems/
+- Art/
+- Audio/
+- Prefabs/
+- ScriptableObjects/
+
+### 4.2 Sauvegarde
+
+- Sauvegarde automatique locale
+- Format JSON
+- Sauvegarde à chaque action importante
+
+### 4.3 Performance
+
+- Optimisé pour mobile bas/moyen de gamme
+- Limiter les allocations mémoire
+- Réutiliser les objets (object pooling si nécessaire)

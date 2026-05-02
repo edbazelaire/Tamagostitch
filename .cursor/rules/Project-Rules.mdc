@@ -1,0 +1,22 @@
+---
+alwaysApply: true
+---
+
+# TamagoStitch — Project Rules & Design Document
+
+## 1. Vision du projet
+
+TamagoStitch est un jeu mobile 2D de type tamagotchi où le joueur s’occupe d’un Stitch virtuel.
+Le cœur du gameplay repose sur la gestion des besoins, l’attachement émotionnel et la progression à long terme.
+
+Objectifs principaux :
+- Créer une expérience simple, attachante et relaxante
+- Encourager le retour quotidien du joueur
+- Offrir une progression visible du personnage
+
+Public cible :
+- Joueurs casual mobile
+- Fans de jeux mignons / gestion légère
+
+Plateformes :
+- Mobile (Android / iOS)

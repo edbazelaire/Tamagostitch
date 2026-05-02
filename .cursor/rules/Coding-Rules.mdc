@@ -1,0 +1,28 @@
+---
+alwaysApply: true
+---
+
+## 5. Règles de code
+
+### 5.1 Style
+
+- Code clair et lisible avant tout
+- Noms explicites en anglais
+- Méthodes courtes et à responsabilité unique
+
+### 5.2 Organisation
+
+Chaque système doit :
+
+- Avoir une responsabilité claire
+- Être testable indépendamment
+- Éviter les dépendances circulaires
+
+### 5.3 Cursor guidelines
+
+Lorsque Cursor génère du code :
+
+- Prioriser la simplicité
+- Commenter les parties complexes
+- Respecter l’architecture définie
+- Ne pas modifier les systèmes critiques sans validation
