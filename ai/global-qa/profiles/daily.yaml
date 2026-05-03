@@ -1,0 +1,38 @@
+id: daily
+name: Daily exploratory QA
+purpose: Broader daily QA pass for visual polish, UX regressions, and gameplay flow bugs.
+max_duration_minutes: 20
+target_resolution:
+  width: 1080
+  height: 1920
+orientation: portrait
+journeys:
+  - first_launch
+  - daily_pet_loop
+  - kitchen_minigame
+  - bathroom_cleaning
+  - wardrobe_customization
+scenes:
+  - Home
+  - Bedroom
+  - Kitchen
+  - Bathroom
+  - Wardrobe
+  - MinigameKitchen
+capture:
+  screenshots: true
+  logs: true
+  hierarchy: true
+  ui_bounds: true
+  game_state: true
+  video: true
+review:
+  visual: true
+  gameplay: true
+  ux: true
+  task_generation: true
+thresholds:
+  fail_on_console_error: true
+  min_visual_quality: 8
+  min_ux_quality: 8
+  min_gameplay_stability: 8

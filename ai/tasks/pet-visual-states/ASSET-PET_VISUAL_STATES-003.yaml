@@ -1,0 +1,84 @@
+id: ASSET-PET_VISUAL_STATES-003
+legacy_id: TAMAGO-012
+status: done
+priority: high
+agent: asset
+branch: feature/ASSET-PET_VISUAL_STATES-003-dirty-state-assets
+group: PET_VISUAL_STATES
+type: ASSET
+index: 3
+depends_on:
+  - task: ORGA-PET_VISUAL_STATES-001
+
+title: "Produce and integrate dirty-state VFX assets"
+summary: >
+  Produce the dirt, smell, fly, and stain assets needed for low-cleanliness
+  feedback.
+goal: >
+  Provide the visual assets needed for low-cleanliness feedback: light dirt,
+  heavy dirt, green smell particles, simple fly animation, and optional small stains.
+
+context: >
+  Assets should match Tamago Stitch's 2D cartoon, round, colorful, child-friendly
+  visual direction. Keep the assets separate so each effect can be controlled
+  independently by the visual effects controller.
+
+allowed_paths:
+  - Assets/Art/**
+  - Assets/Generated/**
+  - Assets/Prefabs/**
+  - Assets/Animations/**
+  - Assets/Tests/**
+  - docs/asset-requests/**
+  - docs/ai-audits/**
+
+disallowed_paths:
+  - Assets/Scenes/**
+  - Assets/Scripts/**
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+unity_mcp_expected_actions:
+  - create_prefab
+  - update_asset_import_settings
+  - get_console_logs
+  - run_tests
+
+acceptance_criteria:
+  - "Light and heavy dirt overlay assets exist with transparent backgrounds."
+  - "Green cartoon smell particle sprites or prefab assets exist."
+  - "A simple looping fly spritesheet or equivalent animated prefab exists."
+  - "Assets are readable on mobile and do not look realistic, gore, or gross."
+  - "Import settings are appropriate for Unity 2D sprites."
+  - "Generated assets include metadata or documentation for prompt/source/license where relevant."
+
+test_plan:
+  editmode:
+    - "Verify imported sprites and prefabs exist at expected paths."
+    - "Verify transparent backgrounds and sprite import mode where possible."
+  playmode:
+    - "Preview prefab activation if a scene-safe preview exists."
+
+validation:
+  commands:
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/pet-visual-states/ASSET-PET_VISUAL_STATES-003.yaml"
+  required_artifacts:
+    - "artifacts/ai-validation/summary.md"
+
+reviewer_notes: >
+  Review art consistency, mobile readability, transparency, and whether the assets
+  are separated enough for independent activation by code.
+
+deliverables:
+  - "Assets/Art/Effects/Cleanliness/Dirt_Light.png"
+  - "Assets/Art/Effects/Cleanliness/Dirt_Heavy.png"
+  - "Assets/Art/Effects/Cleanliness/Smell_Puffs.png"
+  - "Assets/Art/Effects/Cleanliness/Fly_Spritesheet.png"
+  - "Assets/Art/Effects/Cleanliness/Stains_Small.png"
+  - "Assets/Tests/EditMode/DirtyStateAssetImportTests.cs"
+  - "docs/asset-requests/TAMAGO-012-dirty-state-assets.md"
+
+orchestrator_notes: >
+  Original transparent PNG assets generated locally, imported as Sprite 2D assets,
+  documented, and covered by EditMode import tests. Unity validation passed with
+  12 EditMode tests.

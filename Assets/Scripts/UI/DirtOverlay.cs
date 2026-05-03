@@ -52,6 +52,12 @@ namespace TamagoStitch
         public bool HasBubbles  => _bubbles.Count > 0;
         public Vector2 WorldCenter => transform.TransformPoint(spawnOffset);
 
+        public void SetDirtSprites(Sprite[] sprites)
+        {
+            dirtSprites = sprites;
+            _lastDirtLevel = -999f;
+        }
+
         // ─────────────────────────────────────────────────────────
 
         private void Awake()

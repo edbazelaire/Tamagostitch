@@ -1,0 +1,69 @@
+# Tamagostitch UI/UX design tokens.
+# Keep this file small, opinionated, and reused by every UI/UX task.
+version: 1
+brand:
+  game: Tamagostitch
+  audience: casual mobile players, children-friendly, cozy pet-care game
+  visual_keywords:
+    - bright
+    - soft
+    - rounded
+    - cute
+    - playful
+    - polished mobile game
+    - no harsh gradients
+    - no placeholder rectangles
+palette:
+  background_warm: "#FFF8F2"
+  panel_pink: "#F7C6D9"
+  panel_blue: "#B8E3E9"
+  accent_yellow: "#FFD36E"
+  accent_green: "#B9E8B0"
+  text_dark: "#5A3F46"
+  text_soft: "#8B6670"
+  danger_soft: "#FF8F8F"
+  success_soft: "#8EDB9C"
+shape:
+  corner_radius_small: 12
+  corner_radius_medium: 22
+  corner_radius_large: 36
+  outline_width_icon: 4
+  outline_width_panel: 5
+spacing:
+  xs: 8
+  sm: 12
+  md: 20
+  lg: 32
+  xl: 48
+  xxl: 72
+typography:
+  title:
+    tone: rounded, friendly, bold, high legibility
+    min_mobile_size_px: 36
+  body:
+    tone: simple, readable, warm
+    min_mobile_size_px: 24
+  button:
+    tone: rounded, bold, playful
+    min_mobile_size_px: 26
+mobile:
+  target_orientation: portrait
+  reference_resolution: "1080x1920"
+  min_tap_target_px: 88
+  safe_area_required: true
+  bottom_controls_thumb_friendly: true
+polish:
+  shadows: soft and subtle only
+  gradients: simple cartoon shading, no harsh photorealistic gradients
+  outlines: thick clean outlines for icons and food/objects
+  placeholder_policy: forbidden in final screenshots
+animation:
+  default_button_press_scale: 0.94
+  default_button_press_duration_ms: 90
+  panel_open_duration_ms: 220
+  idle_loop_style: subtle breathing/bounce, never distracting
+vfx:
+  particle_style: soft cute cartoon particles
+  max_default_particles: 80
+  default_lifetime_seconds: 0.4-1.5
+  default_sorting: above UI when used as feedback, behind hero sprite when ambience

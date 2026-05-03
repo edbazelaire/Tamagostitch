@@ -1,0 +1,52 @@
+task_id: UI-GROUP_NAME-001
+screen_name: example_screen
+artifact_kind: ui_screen # ui_screen | popup | sprite_integration | animation | particles | background_interactive
+purpose: Explain what player goal this screen/visual supports.
+audience: casual mobile players
+reference_resolution: "1080x1920"
+orientation: portrait
+style:
+  theme: cozy, cute, playful, soft, polished 2D mobile game
+  must_match:
+    - ai/ui-system/design_tokens.yaml
+    - ai/ui-system/component_library.yaml
+  inspiration_keywords:
+    - cozy mobile pet game
+    - rounded pastel UI
+    - cute cartoon game interface
+layout:
+  safe_area: true
+  top:
+    - component: status_pill
+      content: coins or key resource
+  center:
+    - component: main_content
+      content: primary visual focus
+  bottom:
+    - component: icon_action_button
+      content: primary actions
+states_to_capture:
+  - default
+  - primary_interaction
+  - empty_or_error_state
+required_assets:
+  - name: primary_button_sprite
+    source: reuse_or_generate
+  - name: icon_set
+    source: reuse_or_generate
+animation_requirements:
+  - button press feedback
+  - soft panel open transition
+particle_requirements: []
+constraints:
+  min_tap_target_px: 88
+  no_placeholders: true
+  no_default_unity_ui_style: true
+  readable_on_mobile: true
+acceptance_visual:
+  - Final screenshot feels polished, not prototype-like.
+  - Layout matches selected reference within reasonable implementation constraints.
+  - All visible assets match the Tamagostitch visual language.
+review_thresholds:
+  pass_min_average: 8
+  pass_min_required_dimension: 7

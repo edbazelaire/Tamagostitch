@@ -1,0 +1,25 @@
+id: PET_VISUAL_STATES
+status: done
+priority: high
+index: 10
+title: "Pet visual states and feedback"
+summary: >
+  Make the pet's cleanliness, animation priority, visual effects, feedback,
+  QA, and mobile performance readable and stable.
+
+source_todo:
+  - "TODO.md#1 Amelioration de la lisibilite des etats du personnage"
+  - "TODO.md#2 Reorganisation des animations liees aux etats du personnage"
+  - "TODO.md#3 Feedback joueur et game feel general"
+  - "TODO.md#4 Systeme modulaire d'effets visuels"
+  - "TODO.md#5 Assets a produire ou integrer"
+  - "TODO.md#6 Tests et validation"
+
+allowed_paths:
+  - Assets/**
+  - docs/**
+  - ai/tasks/pet-visual-states/**
+  - artifacts/ai-validation/**
+
+tracking:
+  todo: ai/tasks/pet-visual-states/TODO.md

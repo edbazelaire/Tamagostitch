@@ -1,0 +1,27 @@
+id: AI_ORCHESTRATOR_WORKFLOW
+status: ready
+priority: high
+index: 1
+title: "AI orchestrator workflow"
+summary: >
+  Organize task folders, task naming, dependency tracking, Discord summaries,
+  TODO synchronization, and validation behavior for open or closed Unity projects.
+
+source_todo:
+  - "User request: restructure /ai orchestration around grouped TODO.md task folders"
+
+allowed_paths:
+  - ai/**
+  - docs/AI_REMOTE_MONITORING.md
+  - docs/AI_GAMEDEV_SETUP.md
+  - docs/ASSET_FACTORY.md
+  - artifacts/ai-validation/**
+
+tracking:
+  todo: ai/tasks/ai-orchestrator-workflow/TODO.md
+
+orchestrator_notes: >
+  Workflow changes are expanded with an executable orchestrator loop, schema
+  validation, diff-scope checks, prompt generation, TODO decomposition, and
+  optional worktree helpers. The remaining ready QA task should be run in the
+  real Unity project environment.

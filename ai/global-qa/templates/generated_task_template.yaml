@@ -1,0 +1,25 @@
+id: POLISH-GLOBAL_QA_FINDINGS-001
+status: ready
+priority: high
+agent: ui
+group: GLOBAL_QA_FINDINGS
+type: POLISH
+index: 1
+title: Fix issue title
+summary: Generated from a global QA run.
+goal: >
+  Fix the issue described by the QA evidence.
+source:
+  qa_run: artifacts/global-qa/YYYYMMDD-HHMMSS-smoke
+  issue_id: QA-001
+allowed_paths:
+  - Assets/**
+  - ai/ui-tasks/**
+disallowed_paths:
+  - ProjectSettings/**
+acceptance_criteria:
+  - The issue is fixed in the referenced scene/screen.
+  - The fix is verified by screenshot or playtest evidence.
+validation:
+  commands:
+    - bash ai/scripts/validate_unity_task.sh .

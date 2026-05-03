@@ -1,0 +1,39 @@
+id: UI-UI_UX_VALIDATION_WORKFLOW-001
+status: example
+priority: high
+agent: ui
+group: UI_UX_VALIDATION_WORKFLOW
+type: UI
+index: 1
+title: "Example polished home screen UI task"
+summary: >
+  Example task showing how a UI job should reference a ui_spec, selected visual target,
+  screenshot folder and visual critic review.
+goal: >
+  Build a polished home screen UI that matches the selected concept image and Tamagostitch design system.
+allowed_paths:
+  - Assets/**
+  - ai/ui-tasks/UI_UX_VALIDATION_WORKFLOW/UI-UI_UX_VALIDATION_WORKFLOW-001/**
+  - artifacts/ui-runs/UI-UI_UX_VALIDATION_WORKFLOW-001/**
+disallowed_paths:
+  - ProjectSettings/**
+  - Packages/manifest.json
+ui_validation:
+  spec: ai/ui-tasks/UI_UX_VALIDATION_WORKFLOW/UI-UI_UX_VALIDATION_WORKFLOW-001/ui_spec.yaml
+  selected_reference: ai/ui-tasks/UI_UX_VALIDATION_WORKFLOW/UI-UI_UX_VALIDATION_WORKFLOW-001/selected_reference.png
+  screenshots_dir: artifacts/ui-runs/UI-UI_UX_VALIDATION_WORKFLOW-001/screenshots
+  review_output: artifacts/ui-runs/UI-UI_UX_VALIDATION_WORKFLOW-001/ui-review.md
+  max_repair_iterations: 2
+acceptance_criteria:
+  - "Selected visual reference exists and is used as a target."
+  - "Final screenshots exist for default and primary interaction states."
+  - "No placeholder/default Unity UI styling is visible."
+  - "UI critic returns STATUS: PASS or human explicitly approves NEEDS_HUMAN_REVIEW."
+validation:
+  commands:
+    - "python3 ai/scripts/validate_ui_spec.py ai/ui-tasks/UI_UX_VALIDATION_WORKFLOW/UI-UI_UX_VALIDATION_WORKFLOW-001/ui_spec.yaml"
+    - "python3 ai/scripts/collect_ui_artifacts.py ai/tasks/ui-ux-validation-workflow/UI-UI_UX_VALIDATION_WORKFLOW-001.yaml --project-root ."
+    - "bash ai/scripts/run_ui_review.sh ai/tasks/ui-ux-validation-workflow/UI-UI_UX_VALIDATION_WORKFLOW-001.yaml none"
+reviewer_notes: >
+  Compare the selected reference against Unity screenshots and score fidelity, style consistency,
+  polish, layout, mobile readability, asset quality and animation/VFX quality.

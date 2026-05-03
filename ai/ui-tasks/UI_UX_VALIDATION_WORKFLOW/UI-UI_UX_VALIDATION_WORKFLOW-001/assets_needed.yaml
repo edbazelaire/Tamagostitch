@@ -1,0 +1,13 @@
+assets:
+  - name: feed_icon
+    type: transparent_png_icon
+    status: needs_generation_or_reuse
+  - name: clean_icon
+    type: transparent_png_icon
+    status: needs_generation_or_reuse
+  - name: play_icon
+    type: transparent_png_icon
+    status: needs_generation_or_reuse
+  - name: rounded_button_sprite
+    type: nine_slice_ui_sprite
+    status: needs_generation_or_reuse

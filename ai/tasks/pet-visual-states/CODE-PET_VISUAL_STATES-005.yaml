@@ -1,0 +1,80 @@
+id: CODE-PET_VISUAL_STATES-005
+legacy_id: TAMAGO-014
+status: done
+priority: medium_high
+agent: code
+branch: feature/CODE-PET_VISUAL_STATES-005-character-state-animation-priority
+group: PET_VISUAL_STATES
+type: CODE
+index: 5
+depends_on:
+  - task: ORGA-PET_VISUAL_STATES-001
+  - task: CODE-PET_VISUAL_STATES-002
+
+title: "Organize pet visual states and animation priorities"
+summary: >
+  Make pet animation and visual state priority explicit and testable.
+goal: >
+  Make pet animations and visual states coherent, prioritized, and extensible
+  across cleanliness, hunger, fatigue, mood, energy, interactions, and future states.
+
+context: >
+  The pet may have multiple simultaneous needs. Define and implement a clear
+  priority order so critical states win over lower-priority idle states without
+  flicker or animation lockups.
+
+allowed_paths:
+  - Assets/Scripts/**
+  - Assets/Animations/**
+  - Assets/Prefabs/**
+  - Assets/Scenes/**
+  - Assets/Tests/**
+  - docs/ai-audits/**
+
+disallowed_paths:
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+unity_mcp_expected_actions:
+  - get_animator_data
+  - update_animator
+  - get_animation_data
+  - update_component
+  - save_scene
+  - run_tests
+
+acceptance_criteria:
+  - "Important pet states are documented or represented in code/animator structure."
+  - "A clear priority order exists for competing states."
+  - "Dirty, hungry, tired, sad, happy, normal, and interaction states are considered where applicable."
+  - "Transitions avoid visible flicker between competing animations."
+  - "Animation state does not remain stuck after the underlying need changes."
+  - "The structure is modular enough to add states later."
+
+test_plan:
+  editmode:
+    - "Test state priority resolution with combinations of low needs."
+  playmode:
+    - "Exercise state transitions in a scene or test harness."
+    - "Verify no console errors and no stuck animation after state recovery."
+
+validation:
+  commands:
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/pet-visual-states/CODE-PET_VISUAL_STATES-005.yaml"
+  required_artifacts:
+    - "artifacts/ai-validation/summary.md"
+
+reviewer_notes: >
+  Review whether the priority model is explicit and maintainable. Avoid an
+  animator graph that only works for the current narrow set of cases.
+
+deliverables:
+  - "Assets/Scripts/Core/PetVisualStatePriority.cs"
+  - "Assets/Scripts/Core/TamagotchiManager.cs"
+  - "Assets/Tests/EditMode/PetVisualStatePriorityTests.cs"
+  - "docs/ai-audits/TAMAGO-014-state-priority.md"
+
+orchestrator_notes: >
+  Persistent idle-state priority is now explicit and tested. Very low cleanliness
+  wins over hunger/tired visuals, while regular dirty remains below hunger and
+  tired. Unity validation passed with 19 EditMode tests.

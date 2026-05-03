@@ -1,0 +1,75 @@
+id: PERF-PET_VISUAL_STATES-008
+legacy_id: TAMAGO-017
+status: done
+priority: medium
+agent: test
+branch: feature/PERF-PET_VISUAL_STATES-008-mobile-vfx-performance-pass
+group: PET_VISUAL_STATES
+type: PERF
+index: 8
+depends_on:
+  - task: CODE-PET_VISUAL_STATES-004
+  - task: QA-PET_VISUAL_STATES-007
+
+title: "Mobile performance pass for pet visual effects"
+summary: >
+  Check particle, fly, overlay, and feedback costs for mobile safety.
+goal: >
+  Ensure dirt overlays, smell particles, flies, and feedback effects stay light
+  enough for a mobile 2D Tamagotchi-style game.
+
+context: >
+  Focus on particle counts, transparency cost, temporary object creation, pooling,
+  and whether effects disable when not needed.
+
+allowed_paths:
+  - Assets/Scripts/**
+  - Assets/Prefabs/**
+  - Assets/Tests/**
+  - docs/performance/**
+  - docs/qa/**
+  - artifacts/ai-validation/**
+
+disallowed_paths:
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+unity_mcp_expected_actions:
+  - get_console_logs
+  - run_tests
+  - screenshot_game_view
+  - screenshot_scene_view
+
+acceptance_criteria:
+  - "A short performance report exists under docs/performance/."
+  - "Maximum active particles and fly instances are documented."
+  - "Effects are disabled when no longer needed."
+  - "No temporary object is created repeatedly without cleanup or pooling."
+  - "The visual effect stack does not cause a visible framerate drop in normal usage."
+  - "Unity validation passes after any performance adjustments."
+
+test_plan:
+  editmode:
+    - "Test repeated activation/deactivation for object growth if possible."
+  playmode:
+    - "Stress dirty-state effects and interaction feedback in a representative scene."
+    - "Inspect logs for warnings, allocation spikes, or runaway object counts."
+
+validation:
+  commands:
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/pet-visual-states/PERF-PET_VISUAL_STATES-008.yaml"
+  required_artifacts:
+    - "artifacts/ai-validation/summary.md"
+
+reviewer_notes: >
+  This task is about mobile safety and avoiding runaway effects. Do not chase
+  premature optimization beyond the dirt, smell, flies, and feedback feature set.
+
+deliverables:
+  - "docs/performance/TAMAGO-017-mobile-vfx-performance.md"
+  - "Assets/Tests/EditMode/PetVisualEffectsPerformanceGuardTests.cs"
+
+orchestrator_notes: >
+  Mobile VFX limits documented and guarded by prefab tests. Current stack uses
+  one smell renderer, three fly renderers, capped interaction particles, and
+  existing dirt overlay spot limits. Unity validation passed with 24 EditMode tests.

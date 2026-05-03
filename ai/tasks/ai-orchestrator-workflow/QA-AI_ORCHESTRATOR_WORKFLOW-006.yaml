@@ -1,0 +1,60 @@
+id: QA-AI_ORCHESTRATOR_WORKFLOW-006
+status: ready
+priority: high
+agent: test
+branch: feature/QA-AI_ORCHESTRATOR_WORKFLOW-006-verify-local-loop
+group: AI_ORCHESTRATOR_WORKFLOW
+type: QA
+index: 6
+
+title: "Verify local orchestrator loop in the real Unity project"
+summary: >
+  Run the new orchestrator workflow in the connected project and document any
+  environment-specific fixes.
+goal: >
+  Confirm that schema validation, prompt generation, diff-scope checking, Unity
+  validation, and reviewer prompt generation work on the developer machine.
+
+context: >
+  This task should be executed by an IA connected to the actual Unity repo.
+  It is allowed to touch AI workflow files and artifacts, but not gameplay assets.
+
+depends_on:
+  - task: CODE-AI_ORCHESTRATOR_WORKFLOW-002
+  - task: CODE-AI_ORCHESTRATOR_WORKFLOW-003
+  - task: ORGA-AI_ORCHESTRATOR_WORKFLOW-004
+  - task: CODE-AI_ORCHESTRATOR_WORKFLOW-005
+
+allowed_paths:
+  - ai/**
+  - artifacts/ai-runs/**
+  - artifacts/ai-validation/**
+  - docs/ai-audits/**
+
+disallowed_paths:
+  - Assets/**
+  - Packages/**
+  - ProjectSettings/**
+
+acceptance_criteria:
+  - "ai/scripts/bootstrap_ai_workflow.sh passes or reports actionable issues."
+  - "python ai/scripts/run_orchestrator_loop.py --once --dry-run creates an agent prompt artifact."
+  - "python ai/scripts/check_task_diff_scope.py can be run against this task."
+  - "Unity validation behavior is documented for the current environment, including whether Unity is open or closed."
+  - "Any required local path or CLI setup issue is documented under docs/ai-audits/."
+
+validation:
+  commands:
+    - "ai/scripts/bootstrap_ai_workflow.sh"
+    - "python ai/scripts/run_orchestrator_loop.py --once --dry-run"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/ai-orchestrator-workflow/QA-AI_ORCHESTRATOR_WORKFLOW-006.yaml"
+  required_artifacts:
+    - "artifacts/ai-runs/QA-AI_ORCHESTRATOR_WORKFLOW-006/agent-prompt.md"
+    - "artifacts/ai-runs/QA-AI_ORCHESTRATOR_WORKFLOW-006/run.json"
+
+reviewer_notes: >
+  This task is meant to be verified by an IA connected to the actual project. Do
+  not touch Unity gameplay files. Focus on setup, local CLI availability, and logs.
+
+deliverables:
+  - "docs/ai-audits/AI_ORCHESTRATOR_WORKFLOW-006-local-loop-verification.md"

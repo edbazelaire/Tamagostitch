@@ -1,21 +1,34 @@
-id: TAMAGO-000
-status: ready
+id: CODE-FEATURE_NAME-001
+legacy_id: ""
+status: template
 priority: medium
 agent: code
-branch: feature/TAMAGO-000-short-name
+branch: feature/CODE-FEATURE_NAME-001-short-name
+group: FEATURE_NAME
+type: CODE
+index: 1
 
 title: "Short task title"
+summary: >
+  One short Discord-friendly sentence explaining what this task changes.
 goal: >
   Describe the desired player-facing or developer-facing outcome.
 
 context: >
   Add relevant project context, scene names, prefabs, scripts, and constraints.
 
+depends_on:
+  # Task dependency: wait for one specific YAML task to be done.
+  - task: ORGA-FEATURE_NAME-000
+  # Group dependency: wait for every task in a group folder to be done.
+  - group: OTHER_FEATURE_GROUP
+
 allowed_paths:
   - Assets/Scripts/**
   - Assets/Prefabs/**
   - Assets/Scenes/**
   - Assets/Tests/**
+  - ai/tasks/feature-name/**
 
 disallowed_paths:
   - ProjectSettings/**
@@ -39,11 +52,15 @@ test_plan:
 
 validation:
   commands:
-    - "ai/scripts/validate_unity_task.sh ."
+    - "python ai/scripts/validate_task_schema.py ai/tasks/feature-name/CODE-FEATURE_NAME-001.yaml"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/feature-name/CODE-FEATURE_NAME-001.yaml"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/feature-name/CODE-FEATURE_NAME-001.yaml"
   required_artifacts:
     - "artifacts/ai-validation/summary.md"
-    - "artifacts/ai-validation/EditMode-results.xml"
-    - "artifacts/ai-validation/PlayMode-results.xml"
+    - "artifacts/ai-runs/CODE-FEATURE_NAME-001/run.json"
 
 reviewer_notes: >
   Notes for a separate AI reviewer.
+
+deliverables:
+  - "Source files, tests, or assets described by the task."

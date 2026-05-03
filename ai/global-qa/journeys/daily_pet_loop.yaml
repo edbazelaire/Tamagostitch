@@ -1,0 +1,27 @@
+id: daily_pet_loop
+name: Daily pet care loop
+persona: young casual mobile player
+goal: perform a normal pet care loop, feed, clean, play, and observe feedback
+steps:
+  - action: wait_for_scene
+    scene: Home
+  - action: screenshot
+    name: daily_home_start
+  - action: tap_object
+    target: FeedButton
+    fallback_keywords: [feed, food, meal, faim]
+  - action: screenshot
+    name: after_feed
+  - action: tap_object
+    target: CleanButton
+    fallback_keywords: [clean, bath, soap, propre]
+  - action: screenshot
+    name: after_clean
+  - action: tap_object
+    target: PlayButton
+    fallback_keywords: [play, game, jouer]
+  - action: screenshot
+    name: after_play
+checks:
+  - no_console_errors
+  - visible_feedback_after_tap

@@ -103,12 +103,16 @@ codex mcp list
 Copie le template :
 
 ```bash
-cp ai/tasks/task-template.yaml ai/tasks/TAMAGO-001-test-mcp.yaml
+mkdir -p ai/tasks/test-mcp
+cp ai/tasks/task-group-template.yaml ai/tasks/test-mcp/TASK_GROUP.yaml
+cp ai/tasks/task-template.yaml ai/tasks/test-mcp/CODE-TEST_MCP-001.yaml
 ```
 
 Remplis :
 
+- `id`, `group`, `type`, `index`
 - `title`
+- `summary`
 - `goal`
 - `allowed_paths`
 - `acceptance_criteria`
@@ -117,7 +121,8 @@ Remplis :
 Puis donne cette tâche à l'agent en utilisant le prompt :
 
 ```bash
-cat ai/prompts/code-agent.md ai/tasks/TAMAGO-001-test-mcp.yaml
+python ai/scripts/update_task_tracking.py
+cat ai/prompts/code-agent.md ai/tasks/test-mcp/CODE-TEST_MCP-001.yaml
 ```
 
 ## 6. Valider localement
@@ -132,8 +137,13 @@ Puis lance :
 
 ```bash
 chmod +x ai/scripts/validate_unity_task.sh
-ai/scripts/validate_unity_task.sh .
+ai/scripts/validate_unity_task.sh . ai/tasks/test-mcp/CODE-TEST_MCP-001.yaml
 ```
+
+Si Unity est deja ouvert, lance les tests via Unity MCP / l'editeur ouvert,
+enregistre l'evidence avec `ai/scripts/record_open_editor_validation.py`, puis
+relance le validateur. Le script detecte `Temp/UnityLockfile` pour eviter de
+demarrer une seconde instance Unity sur le meme projet.
 
 Le script produit :
 

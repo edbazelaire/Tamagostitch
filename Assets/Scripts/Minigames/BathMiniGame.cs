@@ -59,9 +59,9 @@ namespace TamagoStitch
         private Vector2   _prevScreenPos;
         private float     _scrubVelocity;
         private float     _rinseSpotTimer;
-        private float     _rinseBubbleTimer;
         private float     _foamTravelSinceSpawn;
         private int       _initialBubbleCount;
+        private int       _soapStartSpotCount;
 
         private static readonly Color ToolPressed = new(0.8f, 0.8f, 0.8f, 1f);
 
@@ -184,12 +184,14 @@ namespace TamagoStitch
             _phaseTimer       = 0f;
             _scrubVelocity    = 0f;
             _rinseSpotTimer   = 0f;
-            _rinseBubbleTimer = 0f;
             _foamTravelSinceSpawn = 0f;
             _prevScreenPos    = Pointer.current != null ? Pointer.current.position.ReadValue() : Vector2.zero;
 
             if (phase == Phase.Rinse2 && dirtOverlay != null)
                 _initialBubbleCount = dirtOverlay.BubbleCount;
+
+            if (phase == Phase.Soap && dirtOverlay != null)
+                _soapStartSpotCount = dirtOverlay.SpotCount;
 
             // Tool cursor only for drag-based phases (soap, towel).
             bool useToolCursor = phase == Phase.Soap || phase == Phase.Dry;
@@ -427,20 +429,23 @@ namespace TamagoStitch
                 _foamTravelSinceSpawn = 0f;
             }
 
-            if (dirtOverlay != null && _initialSpotCount > 0)
+            int soapHalfTarget = Mathf.Max(0, _soapStartSpotCount / 2);
+
+            if (dirtOverlay != null && _soapStartSpotCount > 0)
             {
-                float spotsRemoved = _initialSpotCount - dirtOverlay.SpotCount;
-                _progress = Mathf.Clamp01(spotsRemoved / _initialSpotCount);
+                int target = Mathf.Max(1, _soapStartSpotCount - soapHalfTarget);
+                int scrubbedSinceSoap = _soapStartSpotCount - dirtOverlay.SpotCount;
+                _progress = Mathf.Clamp01((float)scrubbedSinceSoap / target);
             }
 
             if (progressGauge) progressGauge.fillAmount = _progress;
 
-            bool allClean = dirtOverlay == null || dirtOverlay.SpotCount <= 0;
-            bool timeout  = _phaseTimer >= 8f;
+            bool halfClean = dirtOverlay == null || dirtOverlay.SpotCount <= soapHalfTarget;
+            bool timeout   = _phaseTimer >= 4f;
 
-            if (allClean || timeout)
+            if (halfClean || timeout)
             {
-                if (dirtOverlay != null && timeout) dirtOverlay.ClearAllSpots();
+                if (dirtOverlay != null) dirtOverlay.ClearAllSpots();
                 CompletePhase();
             }
         }

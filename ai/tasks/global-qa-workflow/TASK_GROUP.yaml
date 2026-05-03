@@ -1,0 +1,6 @@
+id: GLOBAL_QA_WORKFLOW
+status: ready
+priority: high
+index: 92
+title: Global end-user QA workflow
+summary: Add and validate the workflow that captures end-user QA evidence and generates follow-up tasks.

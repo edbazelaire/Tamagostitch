@@ -1,0 +1,56 @@
+# Reusable UI components. Agents should prefer these patterns over inventing raw rectangles.
+version: 1
+components:
+  rounded_primary_button:
+    purpose: main CTA or frequent action
+    visual: pill or rounded rectangle, thick soft outline, subtle highlight, optional icon
+    states: normal, pressed, disabled, highlighted
+    min_size_px: [180, 96]
+    rules:
+      - Never use a flat default Unity Button without styling.
+      - Icon and label must be centered and readable.
+      - Press animation must scale down briefly and return.
+  icon_action_button:
+    purpose: bottom bar action such as feed, clean, play, shop
+    visual: circular or rounded square button with large cartoon icon
+    states: normal, pressed, cooldown, locked
+    min_size_px: [112, 112]
+    rules:
+      - Icon must fill 55-70 percent of button area.
+      - Use consistent outline thickness across all action icons.
+  soft_panel:
+    purpose: popup, inventory panel, settings panel
+    visual: rounded panel, soft warm fill, outline, simple inner padding
+    min_padding_px: 32
+    rules:
+      - Do not touch screen edges outside safe area.
+      - Header, content, and actions must be visually separated.
+  status_pill:
+    purpose: coins, hunger, hygiene, happiness, energy
+    visual: small rounded capsule with icon and short value
+    min_size_px: [160, 64]
+    rules:
+      - Text must not overflow in French and English.
+      - Icon must remain readable at mobile resolution.
+  modal_close_button:
+    purpose: close/back action
+    visual: small circular button in top-right of panel
+    min_size_px: [88, 88]
+    rules:
+      - Must be reachable and not overlap safe area.
+      - Must be visually less prominent than primary CTA.
+  inventory_slot:
+    purpose: show item, locked item, empty slot
+    visual: rounded square, subtle inset, optional shine, item centered
+    states: empty, filled, selected, locked
+    min_size_px: [160, 160]
+    rules:
+      - Selected state must be visible without relying on text only.
+      - Empty state must look intentional, not missing.
+  cute_particle_feedback:
+    purpose: reward, selection, cleanliness, smell, sparkle, reaction
+    visual: small stylized particles matching palette
+    rules:
+      - Must not obscure core UI or pet face.
+      - Must stop automatically.
+      - Must have correct sorting layer/order.

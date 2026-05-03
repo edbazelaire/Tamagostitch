@@ -1,0 +1,17 @@
+id: first_launch
+name: First launch and main menu
+persona: young casual mobile player
+goal: launch the game and understand the first available actions
+steps:
+  - action: launch_game
+  - action: wait_for_scene
+    scene: Home
+  - action: screenshot
+    name: home_initial
+  - action: inspect_visible_objects
+  - action: inspect_logs
+checks:
+  - no_console_errors
+  - no_missing_sprites
+  - no_placeholder_text
+  - no_ui_overlap

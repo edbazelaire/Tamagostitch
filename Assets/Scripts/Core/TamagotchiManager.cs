@@ -328,13 +328,10 @@ namespace TamagoStitch
 
         private void RefreshState()
         {
-            if (_sleeping)                                       { SetState(StitchState.Sleeping); return; }
-            if (hunger    < 20f)                                 { EnsureWantedRecipe(); SetState(StitchState.Hungry); return; }
-            if (energy    < 20f)                                 { SetState(StitchState.Sleepy);   return; }
-            if (cleanliness < 30f)                               { SetState(StitchState.Dirty);    return; }
-            if (happiness < 20f)                                 { SetState(StitchState.Sad);      return; }
-            if (hunger > 60f && happiness > 60f && energy > 60f) { SetState(StitchState.Happy);    return; }
-            SetState(StitchState.Neutral);
+            if (hunger < PetVisualStatePriority.CriticalNeedThreshold)
+                EnsureWantedRecipe();
+
+            SetState(PetVisualStatePriority.Resolve(hunger, happiness, energy, cleanliness, _sleeping));
         }
 
         private void SetState(StitchState state)

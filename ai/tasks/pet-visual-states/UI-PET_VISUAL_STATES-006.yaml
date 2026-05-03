@@ -1,0 +1,84 @@
+id: UI-PET_VISUAL_STATES-006
+legacy_id: TAMAGO-015
+status: done
+priority: medium
+agent: code
+branch: feature/UI-PET_VISUAL_STATES-006-interaction-feedback-system
+group: PET_VISUAL_STATES
+type: UI
+index: 6
+depends_on:
+  - task: ORGA-PET_VISUAL_STATES-001
+  - task: CODE-PET_VISUAL_STATES-005
+
+title: "Add reusable feedback for player interactions"
+summary: >
+  Add reusable visual feedback hooks for pet interactions and stat changes.
+goal: >
+  Improve game feel by giving important mobile interactions immediate, readable,
+  cartoon feedback such as squash/stretch, positive particles, reactions, sounds,
+  and light haptics where appropriate.
+
+context: >
+  First list current player interactions, then implement reusable feedback methods
+  instead of hardcoding one-off effects into every interaction.
+
+allowed_paths:
+  - Assets/Scripts/**
+  - Assets/Prefabs/**
+  - Assets/Animations/**
+  - Assets/Audio/**
+  - Assets/Scenes/**
+  - Assets/Tests/**
+  - docs/ai-audits/**
+
+disallowed_paths:
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+unity_mcp_expected_actions:
+  - get_scene_info
+  - get_gameobject
+  - get_component
+  - update_component
+  - update_gameobject
+  - create_prefab
+  - save_scene
+  - run_tests
+
+acceptance_criteria:
+  - "Important interactions are listed before implementation."
+  - "A reusable feedback API or component exists for positive, negative, stat increase, and stat decrease feedback."
+  - "Feedback is visually clear and consistent with the 2D cartoon style."
+  - "Feedback does not obscure UI readability."
+  - "Effects are fast enough for a mobile touch interaction loop."
+  - "Baseline validation passes without significant new Unity console errors."
+
+test_plan:
+  editmode:
+    - "Test reusable feedback methods can be called safely."
+  playmode:
+    - "Trigger representative interactions and verify visible feedback."
+    - "Verify repeated taps do not create runaway effects."
+
+validation:
+  commands:
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/pet-visual-states/UI-PET_VISUAL_STATES-006.yaml"
+  required_artifacts:
+    - "artifacts/ai-validation/summary.md"
+
+reviewer_notes: >
+  Check that the implementation improves feel without becoming a collection of
+  unmaintainable special cases.
+
+deliverables:
+  - "Assets/Scripts/UI/PetInteractionFeedback.cs"
+  - "Assets/Scripts/UI/FluffPetting.cs"
+  - "Assets/Editor/AiTools/CleanlinessEffectPrefabSetup.cs"
+  - "Assets/Tests/EditMode/PetInteractionFeedbackTests.cs"
+  - "docs/ai-audits/TAMAGO-015-interaction-feedback.md"
+
+orchestrator_notes: >
+  Reusable feedback component added and wired into FluffPetting for positive,
+  negative, stat increase, and stat decrease feedback. Unity validation passed
+  with 21 EditMode tests.

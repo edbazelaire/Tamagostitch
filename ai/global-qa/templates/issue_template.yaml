@@ -1,0 +1,21 @@
+issues:
+  - id: QA-001
+    type: visual_bug
+    category: visual
+    severity: high
+    location: Kitchen scene
+    evidence:
+      screenshots:
+        - screenshots/kitchen_initial.png
+      logs:
+        - logs/unity-console.log
+    description: >
+      Explain what a player would notice.
+    expected: >
+      Explain what should happen or how it should look.
+    recommended_agent: ui
+    suggested_task_title: Fix kitchen visual issue
+    acceptance_criteria:
+      - Issue is no longer visible at 1080x1920
+      - No placeholder sprites remain
+      - UI critic score is at least 8

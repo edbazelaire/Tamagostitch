@@ -1,0 +1,82 @@
+id: CODE-PET_VISUAL_STATES-002
+legacy_id: TAMAGO-011
+status: done
+priority: high
+agent: code
+branch: feature/CODE-PET_VISUAL_STATES-002-pet-visual-effects-controller
+group: PET_VISUAL_STATES
+type: CODE
+index: 2
+depends_on:
+  - task: ORGA-PET_VISUAL_STATES-001
+
+title: "Create modular pet visual effects controller"
+summary: >
+  Add the central controller that toggles dirt, smell, flies, and future pet
+  visual effects.
+goal: >
+  Centralize visual state effects for the pet so dirt, smell, flies, and future
+  effects can be activated, deactivated, and combined from a single component.
+
+context: >
+  TODO.md recommends a component such as CharacterVisualStateController or
+  PetVisualEffectsController. Use the integration points discovered in
+  ORGA-PET_VISUAL_STATES-001.
+  Keep the system simple, inspector-friendly, and safe for mobile.
+
+allowed_paths:
+  - Assets/Scripts/**
+  - Assets/Prefabs/**
+  - Assets/Scenes/**
+  - Assets/Tests/**
+  - docs/ai-audits/**
+
+disallowed_paths:
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+unity_mcp_expected_actions:
+  - get_scene_info
+  - get_gameobject
+  - get_component
+  - update_component
+  - update_gameobject
+  - create_prefab
+  - save_scene
+  - run_tests
+
+acceptance_criteria:
+  - "A single logical component controls pet visual state effects."
+  - "The controller exposes explicit methods for dirt level, smell active state, flies active state, and refresh."
+  - "Effect references are assigned through Unity inspector fields or clean prefab references."
+  - "Effects are activated and deactivated without repeated instantiation loops."
+  - "The implementation is modular enough to add future visual states without editing many systems."
+  - "Baseline validation passes without significant new Unity console errors."
+
+test_plan:
+  editmode:
+    - "Test controller state changes without requiring a live scene if possible."
+    - "Verify repeated refresh calls do not create duplicate effect objects."
+  playmode:
+    - "In a scene or prefab test, verify effects toggle on and off cleanly."
+
+validation:
+  commands:
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/pet-visual-states/CODE-PET_VISUAL_STATES-002.yaml"
+  required_artifacts:
+    - "artifacts/ai-validation/summary.md"
+    - "artifacts/ai-validation/EditMode-results.xml"
+    - "artifacts/ai-validation/PlayMode-results.xml"
+
+reviewer_notes: >
+  Check for unnecessary coupling to UI, stat storage, scene names, or specific
+  temporary assets. The controller should be a stable integration point.
+
+deliverables:
+  - "Assets/Scripts/UI/PetVisualEffectsController.cs"
+  - "Assets/Tests/EditMode/PetVisualEffectsControllerTests.cs"
+  - "Assets/Art/Sprites/Characters/Fluff.prefab"
+
+orchestrator_notes: >
+  Component implemented, attached to Fluff with the existing DirtOverlay reference,
+  and covered by EditMode tests. Unity validation passed with 6 EditMode tests.

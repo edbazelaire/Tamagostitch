@@ -1,0 +1,70 @@
+id: ORGA-AI_ORCHESTRATOR_WORKFLOW-001
+status: blocked
+priority: high
+agent: planner
+branch: feature/ORGA-AI_ORCHESTRATOR_WORKFLOW-001-task-tracking
+group: AI_ORCHESTRATOR_WORKFLOW
+type: ORGA
+index: 1
+
+title: "Restructure AI task orchestration and tracking"
+summary: >
+  Split ai/tasks into documented task groups, add flexible dependencies, improve
+  Discord task summaries, automate TODO tracking, and document validation with
+  Unity open or closed.
+
+goal: >
+  Make it possible to give the orchestrator a broad TODO.md and have it track
+  large folders plus focused YAML subtasks without losing progress visibility.
+
+context: >
+  This task changes only the AI workflow surface. It should preserve existing
+  task history through legacy_id fields and avoid touching gameplay behavior.
+
+allowed_paths:
+  - ai/**
+  - docs/AI_REMOTE_MONITORING.md
+  - docs/AI_GAMEDEV_SETUP.md
+  - docs/ASSET_FACTORY.md
+  - artifacts/ai-validation/**
+
+disallowed_paths:
+  - Assets/**
+  - Packages/**
+  - ProjectSettings/**
+
+acceptance_criteria:
+  - "ai/tasks has one folder per broad task group."
+  - "Each group has a TASK_GROUP.yaml manifest and TODO.md tracking file."
+  - "A global ai/tasks/TODO.md tracks group progress."
+  - "Task IDs use TYPE-NAME-INDEX and keep legacy IDs when needed."
+  - "depends_on supports both task dependencies and whole group dependencies."
+  - "Discord notifications can include task name, index, type, group, and summary."
+  - "The workflow documents how to validate when Unity is open or closed."
+  - "Tracking scripts have Python tests."
+
+test_plan:
+  editmode:
+    - "Not applicable; this is AI workflow tooling."
+  python:
+    - "python -m unittest discover ai/tests"
+  validation:
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/ai-orchestrator-workflow/ORGA-AI_ORCHESTRATOR_WORKFLOW-001.yaml"
+
+validation:
+  commands:
+    - "python -m unittest discover ai/tests"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/ai-orchestrator-workflow/ORGA-AI_ORCHESTRATOR_WORKFLOW-001.yaml"
+  required_artifacts:
+    - "artifacts/ai-validation/summary.md"
+
+reviewer_notes: >
+  Review for workflow clarity, backwards compatibility, and whether open-editor
+  validation is explicit enough for agents and the human developer to share the
+  project without fighting the Unity lock.
+
+orchestrator_notes: >
+  Implemented, with Python tracking tests passing. Unity validation ran through
+  open-editor MCP evidence, but EditMode is blocked by two prefab/effects tests:
+  PetVisualEffectsPrefabTests.FluffPrefabHasCleanlinessEffectRootsWired and
+  PetVisualEffectsPerformanceGuardTests.FluffEffectPrefabKeepsMobileFriendlyCaps.

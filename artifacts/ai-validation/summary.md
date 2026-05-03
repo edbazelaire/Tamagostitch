@@ -1,10 +1,10 @@
 # Unity AI Validation Summary
 
 ## EditMode
-- Result: Passed
-- Total: 2
-- Passed: 2
-- Failed: 0
+- Result: Failed
+- Total: 24
+- Passed: 22
+- Failed: 2
 - Skipped/Inconclusive: 0
 
 ## PlayMode
@@ -15,6 +15,4 @@
 - Skipped/Inconclusive: 0
 
 ## Errors / warnings of interest
-- [Licensing::Module] Error: Access token is unavailable; failed to update
-- fail: [13:28:03:1001] [AI] HubConnection Failed to start connection. Error getting negotiation response from 'https://ai-game.dev/mcp/hub/mcp-server'.
-- fail: [13:28:03:1122] [AI] HubConnection To stop seeing the error, please Stop the connection to MCP server in AI Game Developer window.
+- No obvious error lines found in logs.

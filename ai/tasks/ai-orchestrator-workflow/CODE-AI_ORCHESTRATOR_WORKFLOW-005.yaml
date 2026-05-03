@@ -1,0 +1,54 @@
+id: CODE-AI_ORCHESTRATOR_WORKFLOW-005
+status: done
+priority: medium
+agent: code
+branch: feature/CODE-AI_ORCHESTRATOR_WORKFLOW-005-worktrees-bootstrap
+group: AI_ORCHESTRATOR_WORKFLOW
+type: CODE
+index: 5
+
+title: "Add worktree and bootstrap helpers"
+summary: >
+  Add scripts for optional per-task git worktrees and first-run workflow checks.
+goal: >
+  Reduce the risk of agents working on dirty repositories or colliding with each
+  other when several tasks are active.
+
+context: >
+  Worktrees are optional but recommended once the orchestrator is stable.
+
+depends_on:
+  - task: CODE-AI_ORCHESTRATOR_WORKFLOW-003
+
+allowed_paths:
+  - ai/**
+  - artifacts/ai-runs/**
+  - .worktrees/**
+
+disallowed_paths:
+  - Assets/**
+  - Packages/**
+  - ProjectSettings/**
+
+acceptance_criteria:
+  - "A script can create a worktree for a task using its branch field."
+  - "A script can remove a task worktree."
+  - "A bootstrap script chmods helper scripts, runs Python tests, validates schemas, and checks tracking sync."
+
+validation:
+  commands:
+    - "python -m unittest discover ai/tests"
+    - "python ai/scripts/validate_task_schema.py ai/tasks"
+  required_artifacts:
+    - "artifacts/ai-runs/<task-id>/run.json"
+
+reviewer_notes: >
+  Ensure helpers are safe and do not delete worktrees unless explicitly called.
+
+deliverables:
+  - "ai/scripts/create_task_worktree.sh"
+  - "ai/scripts/cleanup_task_worktree.sh"
+  - "ai/scripts/bootstrap_ai_workflow.sh"
+
+orchestrator_notes: >
+  Implemented in this package update.

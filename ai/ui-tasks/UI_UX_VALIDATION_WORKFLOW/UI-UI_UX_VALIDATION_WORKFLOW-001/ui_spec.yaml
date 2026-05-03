@@ -1,0 +1,58 @@
+task_id: UI-UI_UX_VALIDATION_WORKFLOW-001
+screen_name: home_screen
+artifact_kind: ui_screen
+purpose: Let the player quickly understand pet status and access feed, clean and play actions.
+audience: casual mobile players, children-friendly
+reference_resolution: "1080x1920"
+orientation: portrait
+style:
+  theme: cozy, cute, playful, soft, polished 2D mobile game
+  must_match:
+    - ai/ui-system/design_tokens.yaml
+    - ai/ui-system/component_library.yaml
+  inspiration_keywords:
+    - cozy mobile pet game home screen
+    - rounded pastel mobile UI
+    - cute cartoon pet interface
+layout:
+  safe_area: true
+  top:
+    - component: status_pill
+      content: coins
+    - component: status_pill
+      content: hygiene/hunger/happiness shortcut
+  center:
+    - component: pet_character_focus
+      content: pet large enough to be the visual focus
+  bottom:
+    - component: icon_action_button
+      content: feed
+    - component: icon_action_button
+      content: clean
+    - component: icon_action_button
+      content: play
+states_to_capture:
+  - default
+  - action_button_pressed
+required_assets:
+  - name: bottom_action_icons
+    source: reuse_or_generate
+  - name: rounded_button_sprites
+    source: reuse_or_generate
+animation_requirements:
+  - pet idle breathing loop
+  - soft button press scale
+particle_requirements:
+  - optional subtle sparkle feedback on positive action
+constraints:
+  min_tap_target_px: 88
+  no_placeholders: true
+  no_default_unity_ui_style: true
+  readable_on_mobile: true
+acceptance_visual:
+  - Home screen looks like a finished mobile game screen rather than a prototype.
+  - Bottom buttons are large, aligned and visually consistent.
+  - Pet remains the central focus and is not obscured by UI or particles.
+review_thresholds:
+  pass_min_average: 8
+  pass_min_required_dimension: 7

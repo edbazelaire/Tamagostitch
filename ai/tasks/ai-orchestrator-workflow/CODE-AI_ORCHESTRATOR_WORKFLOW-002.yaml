@@ -1,0 +1,55 @@
+id: CODE-AI_ORCHESTRATOR_WORKFLOW-002
+status: done
+priority: high
+agent: code
+branch: feature/CODE-AI_ORCHESTRATOR_WORKFLOW-002-orchestrator-loop
+group: AI_ORCHESTRATOR_WORKFLOW
+type: CODE
+index: 2
+
+title: "Implement autonomous orchestrator loop"
+summary: >
+  Add a local runner that selects ready tasks, launches agents, validates output,
+  prepares review, and records artifacts.
+goal: >
+  Turn the existing task tracking folder into an executable local orchestration loop.
+
+context: >
+  This task is limited to AI workflow tooling. It must not touch Unity gameplay,
+  scenes, prefabs, packages, or project settings.
+
+allowed_paths:
+  - ai/**
+  - artifacts/ai-runs/**
+
+disallowed_paths:
+  - Assets/**
+  - Packages/**
+  - ProjectSettings/**
+
+acceptance_criteria:
+  - "A single command can select and run the next ready task."
+  - "The runner writes per-task artifacts under artifacts/ai-runs/<task-id>/."
+  - "The runner records prompt, agent output, validation output, reviewer prompt, and run state."
+  - "The runner does not mark tasks done without reviewer PASS."
+  - "The runner handles no-ready-task cleanly."
+
+validation:
+  commands:
+    - "python -m unittest discover ai/tests"
+    - "python ai/scripts/validate_task_schema.py ai/tasks"
+  required_artifacts:
+    - "artifacts/ai-runs/<task-id>/run.json"
+
+reviewer_notes: >
+  Review state transitions and failure handling. The orchestrator should stop safely
+  rather than hiding failed validation or missing reviewer output.
+
+deliverables:
+  - "ai/scripts/run_orchestrator_loop.py"
+  - "ai/scripts/build_agent_prompt.py"
+  - "ai/scripts/run_reviewer_task.sh"
+
+orchestrator_notes: >
+  Implemented in this package update. Use --dry-run for safe prompt generation,
+  then --agent-cli and --reviewer-cli for actual execution.

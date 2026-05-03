@@ -1,0 +1,35 @@
+scoring:
+  visual_quality:
+    min_pass: 8
+    dimensions:
+      - consistent art direction
+      - no placeholders
+      - clean composition
+      - readable UI
+      - appropriate scale and spacing
+      - child-friendly cozy mobile feel
+  ux_quality:
+    min_pass: 8
+    dimensions:
+      - clear next action
+      - obvious feedback after interactions
+      - no confusing dead ends
+      - mobile tap targets feel reachable
+      - safe area respected
+  gameplay_stability:
+    min_pass: 8
+    dimensions:
+      - no softlocks
+      - no broken progression
+      - no console errors
+      - no missing references
+      - scene transitions work
+severity_rules:
+  critical: crash, hard softlock, progression impossible, data loss
+  high: broken interaction, missing critical sprite, unreadable key UI, severe overlap, visible exception
+  medium: style mismatch, weak feedback, bad spacing, minor animation/VFX issue
+  low: polish issue, naming inconsistency, mild visual imbalance
+output_required:
+  - global_qa_report.md
+  - issues.yaml
+  - todo_candidates.md

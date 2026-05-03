@@ -1,0 +1,23 @@
+id: bathroom_cleaning
+name: Bathroom cleaning path
+persona: young casual mobile player
+goal: enter bathroom and verify cleaning interaction, particles, and feedback
+steps:
+  - action: tap_object
+    target: BathroomButton
+    fallback_keywords: [bathroom, bath, wash, salle de bain]
+  - action: wait_for_scene
+    scene: Bathroom
+  - action: screenshot
+    name: bathroom_initial
+  - action: tap_object
+    target: SoapButton
+    optional: true
+  - action: tap_object
+    target: ShowerButton
+    optional: true
+  - action: screenshot
+    name: bathroom_after_clean_action
+checks:
+  - no_console_errors
+  - visible_feedback_after_tap

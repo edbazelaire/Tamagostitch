@@ -1,0 +1,29 @@
+id: kitchen_minigame
+name: Kitchen minigame path
+persona: young casual mobile player
+goal: enter the kitchen, open storage, select ingredients, and trigger cooking feedback
+steps:
+  - action: tap_object
+    target: KitchenButton
+    fallback_keywords: [kitchen, cuisine]
+  - action: wait_for_scene
+    scene: Kitchen
+  - action: screenshot
+    name: kitchen_initial
+  - action: tap_object
+    target: Fridge
+    fallback_keywords: [fridge, refrigerator, frigo]
+  - action: screenshot
+    name: fridge_open
+  - action: tap_object
+    target: IngredientSlot01
+    optional: true
+  - action: tap_object
+    target: CookButton
+    fallback_keywords: [cook, bake, cuisiner]
+    optional: true
+  - action: screenshot
+    name: kitchen_result
+checks:
+  - no_console_errors
+  - no_missing_sprites

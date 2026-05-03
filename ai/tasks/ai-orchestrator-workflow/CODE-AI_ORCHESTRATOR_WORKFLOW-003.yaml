@@ -1,0 +1,58 @@
+id: CODE-AI_ORCHESTRATOR_WORKFLOW-003
+status: done
+priority: high
+agent: code
+branch: feature/CODE-AI_ORCHESTRATOR_WORKFLOW-003-schema-and-scope
+group: AI_ORCHESTRATOR_WORKFLOW
+type: CODE
+index: 3
+
+title: "Add task schema and diff-scope validation"
+summary: >
+  Add automated checks for task YAML completeness and changed-file scope.
+goal: >
+  Prevent agents from executing malformed tasks or modifying files outside the
+  task's allowed paths.
+
+context: >
+  This is workflow tooling only. Use lightweight Python with no required external
+  dependencies beyond the standard library, while supporting PyYAML when present.
+
+depends_on:
+  - task: CODE-AI_ORCHESTRATOR_WORKFLOW-002
+
+allowed_paths:
+  - ai/**
+  - artifacts/ai-runs/**
+
+disallowed_paths:
+  - Assets/**
+  - Packages/**
+  - ProjectSettings/**
+
+acceptance_criteria:
+  - "Active tasks require id, status, priority, agent, group, type, index, title, summary, goal, allowed_paths, acceptance_criteria, and validation.commands."
+  - "Task groups require id, status, priority, index, title, and summary."
+  - "Diff scope check fails on files outside allowed_paths or inside disallowed_paths."
+  - "The checks can be called from the orchestrator loop."
+
+validation:
+  commands:
+    - "python -m unittest discover ai/tests"
+    - "python ai/scripts/validate_task_schema.py ai/tasks"
+  required_artifacts:
+    - "artifacts/ai-runs/<task-id>/run.json"
+
+reviewer_notes: >
+  Verify that the validator is strict enough for ready/in-progress/review/done tasks
+  without making example/template files unusable.
+
+deliverables:
+  - "ai/schemas/task.schema.json"
+  - "ai/schemas/task-group.schema.json"
+  - "ai/scripts/validate_task_schema.py"
+  - "ai/scripts/check_task_diff_scope.py"
+  - "ai/scripts/ai_yaml.py"
+
+orchestrator_notes: >
+  Implemented in this package update.

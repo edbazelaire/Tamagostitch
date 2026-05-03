@@ -1,0 +1,90 @@
+id: CODE-PET_VISUAL_STATES-004
+legacy_id: TAMAGO-013
+status: done
+priority: high
+agent: code
+branch: feature/CODE-PET_VISUAL_STATES-004-cleanliness-low-visual-feedback
+group: PET_VISUAL_STATES
+type: CODE
+index: 4
+depends_on:
+  - task: CODE-PET_VISUAL_STATES-002
+  - task: ASSET-PET_VISUAL_STATES-003
+
+title: "Connect low-cleanliness thresholds to dirt, smell, and flies"
+summary: >
+  Connect cleanliness thresholds to progressive visual feedback on the pet.
+goal: >
+  Make low cleanliness immediately readable in game through progressive visual
+  feedback: light dirt, strong dirt, green smell particles, and flies.
+
+context: >
+  Use the current stat system identified in ORGA-PET_VISUAL_STATES-001, the
+  controller from CODE-PET_VISUAL_STATES-002, and the assets from
+  ASSET-PET_VISUAL_STATES-003. The player should understand cleanliness state
+  from the character itself, not only from UI.
+
+allowed_paths:
+  - Assets/Scripts/**
+  - Assets/Prefabs/**
+  - Assets/Scenes/**
+  - Assets/Animations/**
+  - Assets/Tests/**
+  - docs/ai-audits/**
+
+disallowed_paths:
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+unity_mcp_expected_actions:
+  - get_scene_info
+  - get_gameobject
+  - get_component
+  - update_component
+  - update_gameobject
+  - save_scene
+  - run_tests
+
+acceptance_criteria:
+  - "Normal cleanliness shows no dirt, smell, flies, or stray effect objects."
+  - "Slightly low cleanliness shows only a light visual cue if implemented."
+  - "Low cleanliness shows visible dirt and light smell without blocking the pet."
+  - "Very low cleanliness shows strong dirt, smell, and flies."
+  - "Flies appear only at very low cleanliness."
+  - "All effects disappear cleanly after cleanliness returns to normal."
+  - "Rapid stat changes do not duplicate particles, flies, or effect GameObjects."
+  - "The result remains lightweight enough for mobile."
+
+test_plan:
+  editmode:
+    - "Test threshold mapping from cleanliness values to visual states."
+    - "Test repeated state transitions for no duplicate effects."
+  playmode:
+    - "Drive cleanliness through normal, low, very low, and recovered states."
+    - "Verify visible effects in the main gameplay scene or a dedicated test scene."
+
+validation:
+  commands:
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/pet-visual-states/CODE-PET_VISUAL_STATES-004.yaml"
+  required_artifacts:
+    - "artifacts/ai-validation/summary.md"
+    - "artifacts/ai-validation/EditMode-results.xml"
+    - "artifacts/ai-validation/PlayMode-results.xml"
+
+reviewer_notes: >
+  Check that the implementation is player-readable, not just technically toggled.
+  Pay special attention to cleanup after stat recovery and rapid stat changes.
+
+deliverables:
+  - "Assets/Scripts/UI/PetVisualEffectsController.cs"
+  - "Assets/Scripts/UI/DirtOverlay.cs"
+  - "Assets/Scripts/UI/FlySwarmEffect.cs"
+  - "Assets/Editor/AiTools/CleanlinessEffectPrefabSetup.cs"
+  - "Assets/Art/Sprites/Characters/Fluff.prefab"
+  - "Assets/Tests/EditMode/PetVisualEffectsPrefabTests.cs"
+
+orchestrator_notes: >
+  Low-cleanliness visual feedback is connected through PetVisualEffectsController.
+  Fluff now has inactive smell and fly effect roots, light/heavy dirt sprite
+  references, and tests verifying prefab wiring. Unity validation passed with
+  13 EditMode tests.

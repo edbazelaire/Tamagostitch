@@ -1,0 +1,46 @@
+visual:
+  - missing_sprite
+  - placeholder_asset
+  - wrong_scale
+  - wrong_position
+  - style_mismatch
+  - bad_alignment
+  - bad_spacing
+  - bad_contrast
+  - cropped_element
+  - ui_overlap
+  - bad_sorting_layer
+  - bad_particle_density
+  - animation_too_stiff
+  - animation_missing
+gameplay:
+  - button_not_working
+  - blocked_progression
+  - wrong_scene_loaded
+  - unexpected_state
+  - invalid_reward
+  - interaction_missing
+  - tap_target_too_small
+  - softlock
+technical:
+  - console_error
+  - missing_reference
+  - null_reference
+  - performance_spike
+  - long_loading
+  - asset_import_issue
+  - broken_prefab
+ux:
+  - unclear_goal
+  - no_feedback
+  - confusing_navigation
+  - too_many_steps
+  - unreadable_text
+  - bad_hierarchy
+  - child_unfriendly_flow
+content:
+  - missing_text
+  - bad_label
+  - wrong_language
+  - debug_text_visible
+  - inconsistent_name

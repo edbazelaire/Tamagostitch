@@ -1,0 +1,41 @@
+id: UI-GROUP_NAME-001
+status: template
+priority: high
+agent: ui
+group: GROUP_NAME
+type: UI
+index: 1
+title: "Create polished UI/UX implementation for [screen/feature]"
+summary: >
+  Implement a polished UI/UX feature using a visual spec, selected reference,
+  generated/reused assets, Unity screenshot capture, and visual critic review.
+goal: >
+  Produce a final Unity rendering that matches the selected reference image and
+  Tamagostitch design system, with no placeholder UI or incoherent layout.
+allowed_paths:
+  - Assets/**
+  - ai/ui-tasks/GROUP_NAME/UI-GROUP_NAME-001/**
+  - artifacts/ui-runs/UI-GROUP_NAME-001/**
+disallowed_paths:
+  - ProjectSettings/**
+  - Packages/manifest.json
+ui_validation:
+  spec: ai/ui-tasks/GROUP_NAME/UI-GROUP_NAME-001/ui_spec.yaml
+  selected_reference: ai/ui-tasks/GROUP_NAME/UI-GROUP_NAME-001/selected_reference.png
+  screenshots_dir: artifacts/ui-runs/UI-GROUP_NAME-001/screenshots
+  review_output: artifacts/ui-runs/UI-GROUP_NAME-001/ui-review.md
+  max_repair_iterations: 2
+acceptance_criteria:
+  - "A selected visual reference exists and is used as implementation target."
+  - "Unity screenshots are captured at the requested resolution/states."
+  - "No final screenshot contains obvious placeholders or default Unity UI styling."
+  - "The UI critic returns STATUS: PASS, or a human explicitly approves NEEDS_HUMAN_REVIEW."
+validation:
+  commands:
+    - "python3 ai/scripts/validate_ui_spec.py ai/ui-tasks/GROUP_NAME/UI-GROUP_NAME-001/ui_spec.yaml"
+    - "python3 ai/scripts/collect_ui_artifacts.py ai/tasks/GROUP_NAME/UI-GROUP_NAME-001.yaml --project-root ."
+    - "bash ai/scripts/run_ui_review.sh ai/tasks/GROUP_NAME/UI-GROUP_NAME-001.yaml none"
+reviewer_notes: >
+  The reviewer must compare selected_reference.png against captured Unity screenshots
+  and score fidelity, style consistency, polish, layout, mobile readability, asset quality,
+  and animation/VFX quality.

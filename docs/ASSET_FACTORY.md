@@ -33,7 +33,7 @@ Exemple `asset.asset.json` :
   "model": "gpt-image-2 or scenario or comfyui workflow name",
   "seed": 12345,
   "size": "1024x1024",
-  "created_for_task": "TAMAGO-042",
+  "created_for_task": "ASSET-KITCHEN_GAME-042",
   "license_notes": "internal generated asset; verify commercial usage before release"
 }
 ```

@@ -1,0 +1,79 @@
+id: QA-PET_VISUAL_STATES-007
+legacy_id: TAMAGO-016
+status: done
+priority: medium
+agent: test
+branch: feature/QA-PET_VISUAL_STATES-007-state-vfx-qa-checklist
+group: PET_VISUAL_STATES
+type: QA
+index: 7
+depends_on:
+  - task: CODE-PET_VISUAL_STATES-004
+  - task: CODE-PET_VISUAL_STATES-005
+  - task: UI-PET_VISUAL_STATES-006
+
+title: "Create functional QA checklist and tests for pet states and effects"
+summary: >
+  Create the human and automated checks for pet state VFX cleanup and stability.
+goal: >
+  Verify that visual effects, animations, and interaction feedback trigger and
+  clean up correctly across normal play, rapid stat changes, scene reloads, and
+  navigation flows.
+
+context: >
+  This task stabilizes the integrated visual state work. It should produce both
+  a human checklist and automated tests where practical.
+
+allowed_paths:
+  - Assets/Tests/**
+  - docs/qa/**
+  - docs/ai-audits/**
+  - artifacts/ai-validation/**
+
+disallowed_paths:
+  - Assets/Scenes/**
+  - Assets/Prefabs/**
+  - Assets/Scripts/**
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+unity_mcp_expected_actions:
+  - get_console_logs
+  - run_tests
+  - screenshot_game_view
+  - screenshot_scene_view
+
+acceptance_criteria:
+  - "A QA checklist exists under docs/qa/ for pet state visual effects."
+  - "Checklist covers normal, slightly dirty, very dirty, cleaning, rapid stat changes, scene restart, room change, and mini-game return where applicable."
+  - "Automated tests are added for any state cleanup logic that can be tested without brittle scene coupling."
+  - "No effect remains visible after cleaning."
+  - "Flies and particles do not duplicate after rapid transitions."
+  - "Unity validation passes and logs contain no significant new warnings or errors."
+
+test_plan:
+  editmode:
+    - "Add cleanup and state transition tests where possible."
+  playmode:
+    - "Run the full validation and manually follow the QA checklist."
+
+validation:
+  commands:
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/pet-visual-states/QA-PET_VISUAL_STATES-007.yaml"
+  required_artifacts:
+    - "artifacts/ai-validation/summary.md"
+    - "artifacts/ai-validation/EditMode-results.xml"
+    - "artifacts/ai-validation/PlayMode-results.xml"
+
+reviewer_notes: >
+  Focus on whether QA can actually catch regressions in dirty-state effects,
+  animation priority, interaction feedback, and cleanup behavior.
+
+deliverables:
+  - "docs/qa/TAMAGO-016-pet-state-vfx-checklist.md"
+  - "Assets/Tests/EditMode/PetVisualEffectsTransitionTests.cs"
+
+orchestrator_notes: >
+  QA checklist added for normal, dirty, very dirty, cleaning, rapid transitions,
+  scene restart, room changes, and mini-game return. Automated transition tests
+  were added for clean recovery and duplicate-root prevention.

@@ -1,0 +1,20 @@
+STATUS: FAIL # PASS | FAIL | NEEDS_HUMAN_REVIEW
+scores:
+  fidelity_to_reference: 0
+  style_consistency: 0
+  polish: 0
+  layout_and_alignment: 0
+  mobile_readability: 0
+  asset_quality: 0
+  animation_or_vfx_quality: 0
+blocking_issues:
+  - severity: high
+    issue: Describe any blocker, or use [] if none.
+    evidence: screenshot-default.png
+prioritized_fixes:
+  - priority: 1
+    target: specific GameObject/component/asset if known
+    fix: Concrete instruction for the implementer.
+next_action: retry # retry | pass | human_review
+summary: >
+  Short visual verdict.

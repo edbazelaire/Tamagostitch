@@ -1,0 +1,54 @@
+id: ORGA-AI_ORCHESTRATOR_WORKFLOW-004
+status: done
+priority: medium_high
+agent: planner
+branch: feature/ORGA-AI_ORCHESTRATOR_WORKFLOW-004-todo-decomposition
+group: AI_ORCHESTRATOR_WORKFLOW
+type: ORGA
+index: 4
+
+title: "Add TODO decomposition workflow"
+summary: >
+  Add a planner prompt and shell entrypoint for converting human TODO briefs into
+  task groups and subtasks.
+goal: >
+  Make the first step of the orchestrator explicit: read a broad TODO, split it
+  into folders, and validate the generated YAML before execution.
+
+context: >
+  This is a prompt and workflow task, not gameplay implementation.
+
+depends_on:
+  - task: CODE-AI_ORCHESTRATOR_WORKFLOW-003
+
+allowed_paths:
+  - ai/**
+  - artifacts/ai-runs/**
+
+disallowed_paths:
+  - Assets/**
+  - Packages/**
+  - ProjectSettings/**
+
+acceptance_criteria:
+  - "A planner prompt explains how to split TODO.md into task groups and subtasks."
+  - "A script can generate or run that planner prompt against Claude or Codex."
+  - "The planner is instructed to validate schema and regenerate tracking after writing tasks."
+
+validation:
+  commands:
+    - "python -m unittest discover ai/tests"
+    - "python ai/scripts/validate_task_schema.py ai/tasks"
+  required_artifacts:
+    - "artifacts/ai-runs/decompose-todo-prompt.md"
+
+reviewer_notes: >
+  Check whether the decomposition instructions produce small, verifiable tasks
+  rather than vague implementation buckets.
+
+deliverables:
+  - "ai/prompts/planner-decompose-todo.md"
+  - "ai/scripts/decompose_todo.sh"
+
+orchestrator_notes: >
+  Implemented in this package update.

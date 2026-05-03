@@ -1,0 +1,35 @@
+id: smoke
+name: Smoke global QA
+purpose: Fast end-user pass over the most important screens and flows.
+max_duration_minutes: 5
+target_resolution:
+  width: 1080
+  height: 1920
+orientation: portrait
+journeys:
+  - first_launch
+  - daily_pet_loop
+  - kitchen_minigame
+scenes:
+  - Home
+  - Bedroom
+  - Kitchen
+  - Bathroom
+  - MinigameKitchen
+capture:
+  screenshots: true
+  logs: true
+  hierarchy: true
+  ui_bounds: true
+  game_state: true
+  video: false
+review:
+  visual: true
+  gameplay: true
+  ux: true
+  task_generation: true
+thresholds:
+  fail_on_console_error: true
+  min_visual_quality: 7
+  min_ux_quality: 7
+  min_gameplay_stability: 8

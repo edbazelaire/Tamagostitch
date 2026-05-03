@@ -1,0 +1,38 @@
+id: QA-GLOBAL_QA_WORKFLOW-001
+status: ready
+priority: high
+agent: qa
+group: GLOBAL_QA_WORKFLOW
+type: QA
+index: 1
+title: Validate the Global QA smoke workflow in the real Unity project
+summary: >
+  Run the new Global QA pipeline inside the connected Unity project and verify that artifacts, review prompt, issues, and generated tasks are produced correctly.
+goal: >
+  Confirm that `ai/scripts/run_global_qa.py` works with the project, and extend the Unity GlobalQARunner if needed so it captures useful screenshots/state for the main scenes.
+context: >
+  The Python-side pipeline is provided, but Unity capture must be validated in the real project because Unity cannot be launched from the artifact generation environment.
+allowed_paths:
+  - ai/**
+  - Assets/Editor/AI/GlobalQA/**
+  - artifacts/global-qa/**
+disallowed_paths:
+  - ProjectSettings/**
+  - Packages/manifest.json
+acceptance_criteria:
+  - "The Unity template from `ai/global-qa/unity-templates/Assets/Editor/AI/GlobalQA/` is copied or adapted under `Assets/Editor/AI/GlobalQA/`."
+  - "`python3 ai/scripts/run_global_qa.py --profile smoke --review-cli none --generate-tasks` creates a run directory under `artifacts/global-qa/`."
+  - "The run directory contains `manifest.json`, `reviews/global_qa_prompt.md`, and at least one log or state artifact."
+  - If Unity screenshots cannot be captured in batchmode, the limitation is documented and a project-specific capture strategy is proposed.
+  - "Generated tasks from a sample `issues.yaml` pass `python3 ai/scripts/validate_task_schema.py ai/tasks`."
+validation:
+  commands:
+    - python3 ai/scripts/run_global_qa.py --profile smoke --review-cli none --generate-tasks --dry-run
+    - python3 ai/scripts/validate_task_schema.py ai/tasks
+    - python3 -m unittest discover ai/tests
+reviewer_notes: >
+  Focus on whether the workflow creates useful evidence for a visual-capable QA critic, not on whether the first Unity capture is already perfect.
+deliverables:
+  - artifacts/global-qa/<latest-run>/manifest.json
+  - artifacts/global-qa/<latest-run>/reviews/global_qa_prompt.md
+  - Notes on Unity capture limitations and next improvements

@@ -7,6 +7,9 @@ namespace TamagoStitch
     {
         private static readonly Dictionary<RecipeType, Sprite> Cache = new();
 
+        /// <summary>Loaded from Resources/Kitchen/Recettes_02 (sliced sprite names match CakeSpriteName).</summary>
+        private static Dictionary<string, Sprite> _artSpritesByName;
+
         private static readonly Dictionary<string, RecipeType> CakeNames = new()
         {
             { "Cookie", RecipeType.Cookies },
@@ -36,9 +39,46 @@ namespace TamagoStitch
             if (recipeType == RecipeType.BadDish) return null;
             if (Cache.TryGetValue(recipeType, out Sprite sprite)) return sprite;
 
+            if (TryGetArtSprite(recipeType, out sprite))
+            {
+                Cache[recipeType] = sprite;
+                return sprite;
+            }
+
             sprite = CreateRecipeSprite(recipeType);
             Cache[recipeType] = sprite;
             return sprite;
+        }
+
+        private static bool TryGetArtSprite(RecipeType recipeType, out Sprite sprite)
+        {
+            sprite = null;
+            string sliceName = recipeType switch
+            {
+                RecipeType.QuicheFromage => "QuicheFromage",
+                RecipeType.TarteTomate => "TarteTomate",
+                RecipeType.SoupeLegumes => "SoupeLegumes",
+                _ => null
+            };
+            if (sliceName == null) return false;
+
+            EnsureArtSheetLoaded();
+            return _artSpritesByName != null && _artSpritesByName.TryGetValue(sliceName, out sprite) && sprite != null;
+        }
+
+        private static void EnsureArtSheetLoaded()
+        {
+            if (_artSpritesByName != null) return;
+
+            _artSpritesByName = new Dictionary<string, Sprite>();
+            var loaded = Resources.LoadAll<Sprite>("Kitchen/Recettes_02");
+            for (int i = 0; i < loaded.Length; i++)
+            {
+                var s = loaded[i];
+                if (s == null || string.IsNullOrEmpty(s.name)) continue;
+                if (!_artSpritesByName.ContainsKey(s.name))
+                    _artSpritesByName[s.name] = s;
+            }
         }
 
         private static Sprite CreateRecipeSprite(RecipeType recipeType)

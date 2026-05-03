@@ -1,0 +1,20 @@
+{
+  "mode": "open-editor",
+  "source": "Unity MCP tests-run",
+  "task_file": "ai\\tasks\\ai-orchestrator-workflow\\ORGA-AI_ORCHESTRATOR_WORKFLOW-001.yaml",
+  "generated_at": "2026-05-03T08:52:02.604673+00:00",
+  "editmode": {
+    "result": "Failed",
+    "total": 24,
+    "passed": 22,
+    "failed": 2,
+    "skipped": 0
+  },
+  "playmode": {
+    "result": "Passed",
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+  }
+}

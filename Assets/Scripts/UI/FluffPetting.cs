@@ -19,6 +19,7 @@ namespace TamagoStitch
         [SerializeField] private Animator animator;
         [SerializeField] private Renderer bodyRenderer;
         [SerializeField] private Camera   worldCamera;
+        [SerializeField] private PetInteractionFeedback interactionFeedback;
 
         [Header("Hand cursor")]
         [SerializeField] private Sprite handCursorSprite;
@@ -142,6 +143,10 @@ namespace TamagoStitch
         {
             if (animator == null)    animator    = GetComponentInChildren<Animator>(true);
             if (worldCamera == null) worldCamera = Camera.main;
+            if (interactionFeedback == null)
+                interactionFeedback = GetComponent<PetInteractionFeedback>()
+                                   ?? GetComponentInParent<PetInteractionFeedback>()
+                                   ?? GetComponentInChildren<PetInteractionFeedback>(true);
             if (bodyRenderer == null)
             {
                 var t = transform.Find("Fluff/Body");
@@ -228,6 +233,7 @@ namespace TamagoStitch
 
         private IEnumerator RefusePettingSequence()
         {
+            interactionFeedback?.PlayNegativeFeedback();
             EnsurePlaying(refusePettingState, forceRestart: true);
             yield return WaitForAnimatorStateEnd(0, refusePettingState);
 
@@ -448,6 +454,7 @@ namespace TamagoStitch
             float happiness = TamagotchiManager.Instance != null ? TamagotchiManager.Instance.Happiness : 100f;
             EnsurePlaying(PickHappyState());
             ShowHappySpeechBubble(happiness);
+            interactionFeedback?.PlayPositiveFeedback();
             _petCount = 0;
         }
 
@@ -466,12 +473,14 @@ namespace TamagoStitch
                 EnsurePlaying(PickHappyState());
                 ShowReactionSpeechBubble(wasWantedRecipe ? GetVeryHappyFoodBubbleSprite() : GetHappyFoodBubbleSprite());
                 SpawnFoodHearts(wasWantedRecipe ? 8 : 4);
+                interactionFeedback?.PlayStatIncreaseFeedback(wasWantedRecipe ? PetFeedbackStat.Hunger : PetFeedbackStat.Happiness);
                 yield return BounceBody(wasWantedRecipe ? 0.65f : 0.4f, wasWantedRecipe ? 0.16f : 0.08f);
             }
             else
             {
                 bool isSpecialBadFood = result.BadReaction != KitchenBadFoodReaction.None;
                 ShowReactionSpeechBubble(GetAngryFoodBubbleSprite(isSpecialBadFood ? 3 : 2));
+                interactionFeedback?.PlayStatDecreaseFeedback(PetFeedbackStat.Happiness);
 
                 string primaryAnimState =
                     result.BadReaction is KitchenBadFoodReaction.Puke or KitchenBadFoodReaction.SoapBubbles

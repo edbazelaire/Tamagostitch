@@ -2,6 +2,7 @@
   "discord": {
     "enabled": true,
     "webhook_env_var": "DISCORD_WEBHOOK_URL",
+    "orchestrator_webhook_env_var": "DISCORD_ORCHESTRATOR_WEBHOOK_URL",
     "bot_token_env_var": "DISCORD_BOT_TOKEN",
     "channel_id_env_var": "DISCORD_CHANNEL_ID",
     "authorized_user_ids": [],

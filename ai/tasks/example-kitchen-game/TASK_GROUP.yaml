@@ -1,0 +1,21 @@
+id: EXAMPLE_KITCHEN_GAME
+status: example
+priority: low
+index: 90
+title: "Example Kitchen Game task"
+summary: >
+  Example folder showing how one TODO.md feature block becomes a task group
+  with one or more executable YAML tasks.
+
+source_todo:
+  - "Example only"
+
+allowed_paths:
+  - Assets/Scripts/Kitchen/**
+  - Assets/Prefabs/Kitchen/**
+  - Assets/Scenes/Kitchen.unity
+  - Assets/Tests/**
+  - ai/tasks/example-kitchen-game/**
+
+tracking:
+  todo: ai/tasks/example-kitchen-game/TODO.md

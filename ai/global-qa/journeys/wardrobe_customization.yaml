@@ -1,0 +1,20 @@
+id: wardrobe_customization
+name: Wardrobe customization path
+persona: young casual mobile player
+goal: open wardrobe/customization and verify item selection clarity
+steps:
+  - action: tap_object
+    target: WardrobeButton
+    fallback_keywords: [wardrobe, dress, closet, armoire]
+  - action: wait_for_scene
+    scene: Wardrobe
+  - action: screenshot
+    name: wardrobe_initial
+  - action: tap_object
+    target: ItemSlot01
+    optional: true
+  - action: screenshot
+    name: wardrobe_selected_item
+checks:
+  - no_console_errors
+  - no_ui_overlap

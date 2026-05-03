@@ -1,0 +1,23 @@
+id: FEATURE_GROUP
+status: template
+priority: medium
+index: 1
+title: "Feature group title"
+summary: >
+  One broad TODO.md item or feature area that will be split into focused YAML
+  subtasks in this folder.
+
+depends_on:
+  - group: OTHER_FEATURE_GROUP
+
+source_todo:
+  - "TODO.md#section"
+
+allowed_paths:
+  - Assets/Scripts/**
+  - Assets/Tests/**
+  - docs/**
+  - ai/tasks/feature-group/**
+
+tracking:
+  todo: ai/tasks/feature-group/TODO.md

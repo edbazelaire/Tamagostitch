@@ -27,6 +27,7 @@ namespace TamagoStitch
         private static readonly Color MathBgColor    = new(0.20f, 0.35f, 0.55f);
         private static readonly Color MemoryBgColor  = new(0.15f, 0.25f, 0.45f);
         private static readonly Color SimonBgColor   = new(0.10f, 0.12f, 0.22f);
+        private static readonly Color GuitarBgColor  = new(0.10f, 0.10f, 0.16f);
         private static readonly Color WhiteText      = new(0.96f, 0.97f, 1f);
         private static readonly Color ButtonNormal   = new(0.95f, 0.82f, 0.42f);
         private static readonly Color ButtonPressed  = new(0.82f, 0.62f, 0.24f);
@@ -44,6 +45,7 @@ namespace TamagoStitch
         private MemoryMiniGame _memoryMiniGame;
         private MathMiniGame   _mathMiniGame;
         private SimonMiniGame  _simonMiniGame;
+        private GuitarMiniGame _guitarMiniGame;
         private Canvas         _frontCanvas;
         private Button         _backButton;
         private GameObject     _comingSoonOverlay;
@@ -90,7 +92,8 @@ namespace TamagoStitch
         {
             return (_memoryMiniGame != null && _memoryMiniGame.IsPlaying)
                 || (_mathMiniGame   != null && _mathMiniGame.IsPlaying)
-                || (_simonMiniGame  != null && _simonMiniGame.IsPlaying);
+                || (_simonMiniGame  != null && _simonMiniGame.IsPlaying)
+                || (_guitarMiniGame != null && _guitarMiniGame.IsPlaying);
         }
 
         private void ResolveSceneRefs()
@@ -161,9 +164,21 @@ namespace TamagoStitch
                 out Button[] simonPads);
             simonPanel.SetActive(false);
 
+            GameObject guitarPanel = CreatePanel("GuitarPanel", canvas.transform, GuitarBgColor);
+            BuildGuitarPanel(guitarPanel.transform,
+                out TextMeshProUGUI guitarTitle,
+                out TextMeshProUGUI guitarScore,
+                out Button guitarQuit,
+                out RectTransform guitarTrack,
+                out RectTransform guitarHitZone,
+                out Image guitarHitZoneImage,
+                out Button[] guitarLanes);
+            guitarPanel.SetActive(false);
+
             _memoryMiniGame = gameObject.AddComponent<MemoryMiniGame>();
             _mathMiniGame   = gameObject.AddComponent<MathMiniGame>();
             _simonMiniGame  = gameObject.AddComponent<SimonMiniGame>();
+            _guitarMiniGame = gameObject.AddComponent<GuitarMiniGame>();
 
             GameObject menuRoot = gamesContainer != null ? gamesContainer.gameObject : null;
 
@@ -207,6 +222,21 @@ namespace TamagoStitch
                 simonQuit,
                 simonPads);
 
+            _guitarMiniGame.Configure(
+                menuRoot,
+                null,
+                null,
+                null,
+                guitarPanel,
+                guitarPanel.GetComponent<Image>(),
+                guitarTitle,
+                guitarScore,
+                guitarQuit,
+                guitarTrack,
+                guitarHitZone,
+                guitarHitZoneImage,
+                guitarLanes);
+
             BuildBackButton();
             BuildComingSoonOverlay();
             BuildWantBubble();
@@ -237,7 +267,7 @@ namespace TamagoStitch
             if (guitarButton != null)
             {
                 guitarButton.onClick.RemoveAllListeners();
-                guitarButton.onClick.AddListener(() => ShowComingSoon("Guitare"));
+                guitarButton.onClick.AddListener(LaunchGuitar);
             }
         }
 
@@ -260,6 +290,13 @@ namespace TamagoStitch
             if (!CanLaunchMiniGame()) return;
             ConsumeWantedIfMatches(MiniGameType.Simon);
             _simonMiniGame.EnterPlay();
+        }
+
+        private void LaunchGuitar()
+        {
+            if (!CanLaunchMiniGame()) return;
+            ConsumeWantedIfMatches(MiniGameType.Guitar);
+            _guitarMiniGame.EnterPlay();
         }
 
         private static void ConsumeWantedIfMatches(MiniGameType played)
@@ -380,6 +417,100 @@ namespace TamagoStitch
             answersLayout.childControlHeight = true;
             answersLayout.childForceExpandWidth = false;
             answersLayout.childForceExpandHeight = false;
+        }
+
+        private void BuildGuitarPanel(Transform parent,
+            out TextMeshProUGUI title,
+            out TextMeshProUGUI score,
+            out Button quit,
+            out RectTransform trackArea,
+            out RectTransform hitZone,
+            out Image hitZoneImage,
+            out Button[] lanes)
+        {
+            title = CreateText("GuitarTitle", parent, "", 36, FontStyles.Bold, TextAlignmentOptions.Center);
+            SetRect(title.rectTransform, new Vector2(0.10f, 0.86f), new Vector2(0.90f, 0.96f), Vector2.zero, Vector2.zero);
+
+            score = CreateText("GuitarScore", parent, "0 / 0", 32, FontStyles.Bold, TextAlignmentOptions.Left);
+            SetRect(score.rectTransform, new Vector2(0.06f, 0.84f), new Vector2(0.30f, 0.94f), Vector2.zero, Vector2.zero);
+
+            quit = CreateButton("GuitarQuitButton", parent, "Retour");
+            SetRect(quit.GetComponent<RectTransform>(), new Vector2(0.79f, 0.85f), new Vector2(0.94f, 0.94f), Vector2.zero, Vector2.zero);
+
+            // Track area: 3 lanes vertical, notes scroll down
+            GameObject trackGO = new("GuitarTrack", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            trackGO.transform.SetParent(parent, false);
+            trackArea = (RectTransform)trackGO.transform;
+            SetRect(trackArea, new Vector2(0.5f, 0.50f), new Vector2(0.5f, 0.50f), new Vector2(0.5f, 0.5f), new Vector2(720f, 1020f));
+            Image trackImg = trackGO.GetComponent<Image>();
+            trackImg.color = new Color(0f, 0f, 0f, 0.35f);
+            trackImg.raycastTarget = false;
+
+            // Lane separators (visual)
+            for (int i = 1; i < 3; i++)
+            {
+                GameObject sep = new($"LaneSep_{i}", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                sep.transform.SetParent(trackArea, false);
+                RectTransform srt = (RectTransform)sep.transform;
+                srt.anchorMin = new Vector2((float)i / 3f, 0f);
+                srt.anchorMax = new Vector2((float)i / 3f, 1f);
+                srt.pivot = new Vector2(0.5f, 0.5f);
+                srt.sizeDelta = new Vector2(2f, 0f);
+                srt.anchoredPosition = Vector2.zero;
+                Image sepImg = sep.GetComponent<Image>();
+                sepImg.color = new Color(1f, 1f, 1f, 0.10f);
+                sepImg.raycastTarget = false;
+            }
+
+            // Hit zone band near bottom of the track
+            GameObject hzGO = new("HitZone", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            hzGO.transform.SetParent(trackArea, false);
+            hitZone = (RectTransform)hzGO.transform;
+            hitZone.anchorMin = hitZone.anchorMax = new Vector2(0.5f, 0f);
+            hitZone.pivot = new Vector2(0.5f, 0.5f);
+            hitZone.sizeDelta = new Vector2(720f, 100f);
+            hitZone.anchoredPosition = new Vector2(0f, 95f);
+            hitZoneImage = hzGO.GetComponent<Image>();
+            hitZoneImage.color = new Color(1f, 1f, 1f, 0.18f);
+            hitZoneImage.raycastTarget = false;
+
+            // Lane buttons row, below the track
+            GameObject lanesGO = new("LaneButtons", typeof(RectTransform));
+            lanesGO.transform.SetParent(parent, false);
+            RectTransform lanesRT = (RectTransform)lanesGO.transform;
+            SetRect(lanesRT, new Vector2(0.5f, 0.06f), new Vector2(0.5f, 0.06f), new Vector2(0.5f, 0.5f), new Vector2(720f, 180f));
+
+            HorizontalLayoutGroup layout = lanesGO.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = 12f;
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = true;
+
+            Color[] laneColors = {
+                new(0.90f, 0.32f, 0.32f),
+                new(0.95f, 0.82f, 0.30f),
+                new(0.40f, 0.85f, 0.50f)
+            };
+            lanes = new Button[3];
+            for (int i = 0; i < 3; i++)
+            {
+                GameObject laneGO = new($"Lane_{i}", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+                laneGO.transform.SetParent(lanesGO.transform, false);
+                Image img = laneGO.GetComponent<Image>();
+                img.color = laneColors[i];
+                Button btn = laneGO.GetComponent<Button>();
+                btn.targetGraphic = img;
+                ColorBlock cb = btn.colors;
+                cb.normalColor = Color.white;
+                cb.highlightedColor = Color.white;
+                cb.pressedColor = Color.white;
+                cb.selectedColor = Color.white;
+                cb.disabledColor = new Color(1f, 1f, 1f, 0.5f);
+                btn.colors = cb;
+                lanes[i] = btn;
+            }
         }
 
         private void BuildSimonPanel(Transform parent, out TextMeshProUGUI title, out TextMeshProUGUI score,

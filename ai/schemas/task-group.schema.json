@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Task Group",
+  "type": "object",
+  "required": ["id", "status", "priority", "index", "title", "summary"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z0-9_]+$"},
+    "status": {"enum": ["template", "example", "planned", "ready", "in_progress", "blocked", "review", "done", "completed", "cancelled"]},
+    "priority": {"enum": ["critical", "high", "medium_high", "medium-high", "medium", "low", "backlog"]},
+    "index": {"type": "integer", "minimum": 1},
+    "title": {"type": "string"},
+    "summary": {"type": "string"},
+    "depends_on": {"type": "array"},
+    "source_todo": {"type": "array"},
+    "allowed_paths": {"type": "array"},
+    "tracking": {"type": "object"}
+  }
+}

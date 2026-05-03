@@ -1,0 +1,52 @@
+# Default review rubric for UI/UX, sprite, animation and particle tasks.
+version: 1
+thresholds:
+  pass_min_average: 8.0
+  pass_min_required_dimension: 7.0
+  max_critical_issues: 0
+scores:
+  fidelity_to_reference:
+    weight: 1.3
+    required_min: 7
+    description: Does the Unity result match the selected concept/reference and ui_spec?
+  style_consistency:
+    weight: 1.4
+    required_min: 8
+    description: Does it match Tamagostitch's soft, rounded, cute 2D mobile style?
+  polish:
+    weight: 1.2
+    required_min: 7
+    description: Does it feel like final game art rather than placeholder/prototype?
+  layout_and_alignment:
+    weight: 1.2
+    required_min: 8
+    description: Are spacing, hierarchy, scale, anchors and safe areas coherent?
+  mobile_readability:
+    weight: 1.1
+    required_min: 8
+    description: Is it readable/tappable at phone resolution?
+  asset_quality:
+    weight: 1.1
+    required_min: 7
+    description: Are sprites/icons/textures clean, non-placeholder, consistent and correctly imported?
+  animation_or_vfx_quality:
+    weight: 1.0
+    required_min: 7
+    description: If relevant, are animations/particles fluid, readable, and not noisy?
+blocking_issues:
+  - visible placeholder assets or default Unity UI styling in final screenshot
+  - missing sprites/materials/fonts/references
+  - text clipped, unreadable, or outside safe area
+  - important controls smaller than minimum tap target
+  - final rendering significantly diverges from selected reference without justification
+  - inconsistent scale or perspective compared with the rest of the scene
+  - particle systems obscuring gameplay or UI
+  - broken animation transitions or empty clips
+review_output_contract:
+  status_values: [PASS, FAIL, NEEDS_HUMAN_REVIEW]
+  required_fields:
+    - STATUS
+    - scores
+    - blocking_issues
+    - prioritized_fixes
+    - next_action

@@ -1,0 +1,79 @@
+id: ORGA-PET_VISUAL_STATES-001
+legacy_id: TAMAGO-010
+status: done
+priority: high
+agent: planner
+branch: feature/ORGA-PET_VISUAL_STATES-001-audit-pet-state-systems
+group: PET_VISUAL_STATES
+type: ORGA
+index: 1
+
+title: "Audit current pet stats, animations, and visual effects"
+summary: >
+  Map the current pet state, cleanliness, animation, and visual feedback systems
+  before implementation.
+goal: >
+  Determine exactly where future dirt, smell, and fly effects should connect
+  to the current pet state, cleanliness, animation, and visual feedback systems.
+
+context: >
+  This is the first task from TODO.md. Do not implement gameplay changes yet.
+  Produce a concise technical integration report for the orchestrator and future
+  code, asset, animation, and QA agents.
+
+allowed_paths:
+  - docs/ai-audits/**
+  - ai/tasks/**
+  - artifacts/ai-validation/**
+
+read_scope:
+  - Assets/**
+  - Packages/manifest.json
+  - ProjectSettings/**
+
+disallowed_paths:
+  - Assets/Scenes/**
+  - Assets/Prefabs/**
+  - Assets/Scripts/**
+  - Packages/manifest.json
+  - ProjectSettings/**
+
+unity_mcp_expected_actions:
+  - get_scene_info
+  - get_gameobject
+  - get_component
+  - get_console_logs
+  - run_tests
+
+acceptance_criteria:
+  - "A report exists under docs/ai-audits/ describing the current cleanliness/stat system."
+  - "The report lists the files, components, prefabs, scenes, and assets likely involved."
+  - "The report identifies existing pet animations, animator controllers, and visual effect hooks."
+  - "The report recommends where to connect dirt overlay, smell particles, and flies."
+  - "The report calls out technical risks, missing assets, and any scene/prefab constraints."
+  - "No gameplay, scene, prefab, or asset behavior is changed by this audit task."
+
+test_plan:
+  editmode:
+    - "Run the baseline EditMode tests to confirm the project still compiles."
+  playmode:
+    - "Run the baseline PlayMode validation even if no PlayMode tests exist yet."
+
+validation:
+  commands:
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/pet-visual-states/ORGA-PET_VISUAL_STATES-001.yaml"
+  required_artifacts:
+    - "artifacts/ai-validation/summary.md"
+    - "artifacts/ai-validation/EditMode-results.xml"
+    - "artifacts/ai-validation/PlayMode-results.xml"
+
+reviewer_notes: >
+  Review the report for usefulness and specificity. It should be actionable enough
+  for the next implementation agent without requiring another broad search pass.
+
+deliverables:
+  - "docs/ai-audits/TAMAGO-010-pet-state-systems.md"
+
+orchestrator_notes: >
+  Audit completed without gameplay, scene, prefab, or asset behavior changes.
+  Human review accepted via "ok keep going"; dependent tasks unblocked.

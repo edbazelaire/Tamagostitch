@@ -910,6 +910,7 @@ MonoBehaviour:
   rinseDuration: 2.5
   dryDuration: 2
   scrubRate: 5
+  foamPixelsPerSpawn: 90
   mainSceneName: MainScene
   showerWater: {fileID: 2000000060}
 --- !u!4 &2000000012

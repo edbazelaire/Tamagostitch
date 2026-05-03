@@ -1,0 +1,33 @@
+id: visual_pass
+name: Visual and polish QA
+purpose: Inspect screenshots and animation/VFX captures for polish issues without requiring deep gameplay progression.
+max_duration_minutes: 10
+target_resolution:
+  width: 1080
+  height: 1920
+orientation: portrait
+journeys:
+  - first_launch
+  - daily_pet_loop
+scenes:
+  - Home
+  - Bedroom
+  - Kitchen
+  - Bathroom
+capture:
+  screenshots: true
+  logs: true
+  hierarchy: true
+  ui_bounds: true
+  game_state: false
+  video: true
+review:
+  visual: true
+  gameplay: false
+  ux: true
+  task_generation: true
+thresholds:
+  fail_on_console_error: false
+  min_visual_quality: 8
+  min_ux_quality: 8
+  min_gameplay_stability: 6
