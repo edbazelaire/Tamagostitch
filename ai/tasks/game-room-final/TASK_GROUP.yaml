@@ -1,0 +1,38 @@
+id: GAME_ROOM_FINAL
+status: in_progress
+priority: critical
+index: 2
+title: "GameRoom final mini-games"
+summary: >
+  Replace GameRoom placeholder-feeling mini-games with final-quality gameplay,
+  polished mobile UI, scene wiring, automated tests, visual validation, and QA
+  evidence.
+
+source_todo:
+  - "User request: all GameRoom games are placeholder-level and should be taken to final quality without waiting for confirmation."
+
+allowed_paths:
+  - Assets/Scripts/Minigames/**
+  - Assets/Scripts/Core/**
+  - Assets/Scripts/UI/**
+  - Assets/Scenes/GameRoom.unity
+  - Assets/Tests/**
+  - Assets/Editor/AI/**
+  - Assets/Generated/**
+  - Assets/Art/**
+  - ai/tasks/game-room-final/**
+  - ai/ui-tasks/GAME_ROOM_FINAL/**
+  - docs/ai-audits/**
+  - docs/qa/**
+  - docs/performance/**
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/**
+  - artifacts/ui-runs/**
+  - artifacts/global-qa/**
+
+tracking:
+  todo: ai/tasks/game-room-final/TODO.md
+
+orchestrator_notes: >
+  Created to drive GameRoom from placeholder-level to final-quality delivery.
+  The loop starts with ORGA-GAME_ROOM_FINAL-001.

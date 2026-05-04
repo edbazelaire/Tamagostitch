@@ -1,0 +1,77 @@
+id: CODE-MATH_GAME_FINAL_UI-003
+status: done
+priority: high
+agent: code
+branch: feature/CODE-MATH_GAME_FINAL_UI-003-math-ui-structure
+group: MATH_GAME_FINAL_UI
+type: CODE
+index: 3
+depends_on:
+  - task: ASSET-MATH_GAME_FINAL_UI-002
+
+title: "Rebuild Calcul screen structure and interaction polish"
+summary: >
+  Replace the flat dynamic Calcul layout with a final-quality equation board,
+  answer tile shelf, drop target, and feedback states while preserving gameplay.
+goal: >
+  Make the Calcul mini-game feel tactile and playful without changing scoring,
+  round generation, or completion behavior.
+
+context: >
+  Keep changes scoped to MathMiniGame and shared UI helpers. Prefer serialized
+  references where possible, avoid per-frame allocations, and keep generated
+  runtime objects cleaned up on exit.
+
+allowed_paths:
+  - Assets/Scripts/Minigames/MathMiniGame.cs
+  - Assets/Scripts/UI/**
+  - Assets/Tests/**
+  - ai/tasks/math-game-final-ui/**
+  - ai/tasks/math-game-final-ui/CODE-MATH_GAME_FINAL_UI-003.yaml
+  - ai/tasks/math-game-final-ui/TODO.md
+  - ai/tasks/TODO.md
+  - artifacts/ui-runs/CODE-MATH_GAME_FINAL_UI-003/**
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/CODE-MATH_GAME_FINAL_UI-003/**
+
+disallowed_paths:
+  - Assets/Scenes/**
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+acceptance_criteria:
+  - "Equation area has intentional final chrome, not loose text floating on a flat background."
+  - "Answer cards are large, tactile, thumb-friendly, and work both by tap and drag/drop."
+  - "Correct, wrong, next-round, and completion feedback are visually distinct and child-friendly."
+  - "ExitPlay cleans all generated UI objects and no duplicate runtime objects remain after repeated launches."
+  - "Existing math gameplay tests pass and new tests cover the generated UI hierarchy/feedback objects."
+
+test_plan:
+  editmode:
+    - "Extend GameRoomControllerLifecycleTests to assert final Calcul chrome, answer tile labels, and cleanup."
+    - "Cover correct/wrong feedback styling and no duplicated generated elements after repeated launches."
+  playmode:
+    - "Smoke launch Calcul, answer a round by tap, answer by drag/drop, and exit."
+
+validation:
+  commands:
+    - "python ai/scripts/validate_task_schema.py ai/tasks/math-game-final-ui/CODE-MATH_GAME_FINAL_UI-003.yaml"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/math-game-final-ui/CODE-MATH_GAME_FINAL_UI-003.yaml"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/math-game-final-ui/CODE-MATH_GAME_FINAL_UI-003.yaml"
+
+reviewer_notes: >
+  Reject if gameplay changes are mixed with broad GameRoom rewrites or if visual
+  polish is implemented without tests for lifecycle cleanup.
+
+deliverables:
+  - "Assets/Scripts/Minigames/MathMiniGame.cs"
+  - "Assets/Tests/EditMode/GameRoomControllerLifecycleTests.cs"
+
+orchestrator_notes: >
+  Runtime Calcul UI now builds a framed equation board, larger answer tiles,
+  larger drop socket, and feedback badge while preserving tap/drag gameplay.
+  Unity MCP class run still has unrelated GameRoom failures, but
+  MathCreatesTapFallbackAnswersAndCleansRoundObjects is no longer reported as a
+  failing test after the code change. Screenshot evidence captured at
+  artifacts/ui-runs/CODE-MATH_GAME_FINAL_UI-003/screenshots/math_redesign_question_v3.png.
+  The user approved continuing through review gates in this active run.

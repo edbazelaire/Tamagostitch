@@ -1,0 +1,36 @@
+id: MATH_GAME_FINAL_UI
+status: in_progress
+priority: critical
+index: 3
+title: "Math mini-game final UI redesign"
+summary: >
+  Redesign the Calcul mini-game into a polished, playful, final-quality mobile
+  experience validated through the UI/UX workflow.
+
+source_todo:
+  - "User request: Le jeu de calculs est moche et pas tres ludique. Refaire l'UI avec pour objectif le resultat final, pas un MVP."
+
+allowed_paths:
+  - Assets/Scripts/Minigames/MathMiniGame.cs
+  - Assets/Scripts/Minigames/GameRoomController.cs
+  - Assets/Scripts/UI/**
+  - Assets/Generated/MathGame/**
+  - Assets/Art/Sprites/Games/Math/**
+  - Assets/Tests/**
+  - Assets/Editor/AI/**
+  - ai/tasks/math-game-final-ui/**
+  - ai/tasks/TODO.md
+  - ai/ui-tasks/MATH_GAME_FINAL_UI/**
+  - docs/ai-audits/math-game-final-ui-transcript.md
+  - docs/qa/math-game-final-ui.md
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/**
+  - artifacts/ui-runs/**
+
+tracking:
+  todo: ai/tasks/math-game-final-ui/TODO.md
+
+orchestrator_notes: >
+  This group intentionally separates discovery, visual target creation,
+  implementation, visual polish, and validation repair so agents can work in
+  small verifiable steps while still aiming at a final-quality outcome.

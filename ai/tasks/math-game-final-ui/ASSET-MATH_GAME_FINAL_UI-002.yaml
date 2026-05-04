@@ -1,0 +1,78 @@
+id: ASSET-MATH_GAME_FINAL_UI-002
+status: done
+priority: high
+agent: asset_generator
+branch: feature/ASSET-MATH_GAME_FINAL_UI-002-reference-art
+group: MATH_GAME_FINAL_UI
+type: ASSET
+index: 2
+depends_on:
+  - task: ORGA-MATH_GAME_FINAL_UI-001
+
+title: "Create final Calcul visual target and reusable art"
+summary: >
+  Generate or select the final visual reference and production-ready 2D UI
+  assets for the Calcul redesign.
+goal: >
+  Provide a concrete selected reference plus reusable sprites so the UI
+  implementer builds toward a visible target, not a vague mood.
+
+context: >
+  Assets should feel like a cozy math workshop inside the GameRoom: number
+  tiles, chalkboard or puzzle-board equation area, answer charms, feedback
+  sparkles, and clear child-friendly success/fail states.
+
+allowed_paths:
+  - Assets/Generated.meta
+  - Assets/Generated/
+  - Assets/Generated/MathGame/**
+  - Assets/Art/Sprites/Games/Math/**
+  - ai/tasks/math-game-final-ui/**
+  - ai/tasks/math-game-final-ui/ASSET-MATH_GAME_FINAL_UI-002.yaml
+  - ai/tasks/math-game-final-ui/TODO.md
+  - ai/tasks/TODO.md
+  - ai/ui-tasks/MATH_GAME_FINAL_UI/
+  - ai/ui-tasks/MATH_GAME_FINAL_UI/UI-MATH_GAME_FINAL_UI-004/
+  - ai/ui-tasks/MATH_GAME_FINAL_UI/UI-MATH_GAME_FINAL_UI-004/**
+  - docs/ai-audits/math-game-final-ui-transcript.md
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/ASSET-MATH_GAME_FINAL_UI-002/**
+
+disallowed_paths:
+  - Assets/Scenes/**
+  - Assets/Scripts/**
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+acceptance_criteria:
+  - "selected_reference.png exists for UI-MATH_GAME_FINAL_UI-004 and matches the transcript decisions."
+  - "Generated/imported assets include metadata with prompt, source, and intended usage."
+  - "Assets cover equation board, answer tiles, drop target, feedback badges, and small celebratory accents."
+  - "No default Unity-looking rectangles or placeholder sprites are introduced."
+
+test_plan:
+  editmode:
+    - "Verify imported assets are readable by Unity and use expected texture settings where applicable."
+  playmode:
+    - "Not required for asset-only delivery."
+
+validation:
+  commands:
+    - "python ai/scripts/validate_task_schema.py ai/tasks/math-game-final-ui/ASSET-MATH_GAME_FINAL_UI-002.yaml"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/math-game-final-ui/ASSET-MATH_GAME_FINAL_UI-002.yaml"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/math-game-final-ui/ASSET-MATH_GAME_FINAL_UI-002.yaml"
+
+reviewer_notes: >
+  Reject if the visual reference is merely decorative and does not show the
+  actual math interaction layout.
+
+deliverables:
+  - "ai/ui-tasks/MATH_GAME_FINAL_UI/UI-MATH_GAME_FINAL_UI-004/selected_reference.png"
+  - "ai/ui-tasks/MATH_GAME_FINAL_UI/UI-MATH_GAME_FINAL_UI-004/assets_needed.yaml"
+  - "Assets/Generated/MathGame/"
+
+orchestrator_notes: >
+  Reference mockup and reusable UI sprite assets were generated locally as
+  deterministic PNG files so the later UI task has concrete visual targets.
+  Unity AssetDatabase refresh completed and validate_unity_task.sh passed using
+  open-editor evidence. The user approved continuing through the sequence.

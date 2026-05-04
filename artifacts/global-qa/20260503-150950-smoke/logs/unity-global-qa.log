@@ -1,0 +1,27 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.3/staging' branch; Version is '6000.3.8f1 (1c7db571dde0) revision 1867189'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26200) Core' Language: 'fr' Physical Memory: 32651 MB
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Etienne" at "2026-05-03T13:09:52.2429479Z"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-05-03T13:09:52Z
+
+COMMAND LINE ARGUMENTS:
+D:\Logiciels\6000.3.8f1\Editor\Unity.exe
+-batchmode
+-nographics
+-quit
+-projectPath
+D:\Projects\Unity\Tamagostitch
+-executeMethod
+AI.GlobalQA.GlobalQARunner.RunFromCommandLine
+-qaProfile
+smoke
+-qaRunDir
+D:\Projects\Unity\Tamagostitch\artifacts\global-qa\20260503-150950-smoke
+-logFile
+D:\Projects\Unity\Tamagostitch\artifacts\global-qa\20260503-150950-smoke/logs/unity-global-qa.log
+Successfully changed project path to: D:\Projects\Unity\Tamagostitch
+D:/Projects/Unity/Tamagostitch
+Exiting without the bug reporter. Application will terminate with return code 1

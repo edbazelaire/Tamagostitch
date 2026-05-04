@@ -1,0 +1,20 @@
+{
+  "task_id": "UI-UI_UX_VALIDATION_WORKFLOW-001",
+  "task_file": "ai/tasks/ui-ux-validation-workflow/UI-UI_UX_VALIDATION_WORKFLOW-001.yaml",
+  "group": "UI_UX_VALIDATION_WORKFLOW",
+  "spec": "ai/ui-tasks/UI_UX_VALIDATION_WORKFLOW/UI-UI_UX_VALIDATION_WORKFLOW-001/ui_spec.yaml",
+  "selected_reference": null,
+  "screenshots_dir": "artifacts/ui-runs/UI-UI_UX_VALIDATION_WORKFLOW-001/screenshots",
+  "screenshots": [],
+  "videos": [],
+  "design_system": {
+    "design_tokens": "ai/ui-system/design_tokens.yaml",
+    "component_library": "ai/ui-system/component_library.yaml",
+    "style_guide": "ai/ui-system/style_guide.md",
+    "review_rubric": "ai/ui-system/review_rubric.yaml"
+  },
+  "warnings": [
+    "selected reference image not found",
+    "no screenshots/videos found; capture Unity render before final review"
+  ]
+}

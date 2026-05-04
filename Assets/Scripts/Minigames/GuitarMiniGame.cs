@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -34,14 +35,20 @@ namespace TamagoStitch
         private const float NoteScrollSpeed   = 520f;
         private const float NoteSpawnInterval = 0.8f;
         private const float SpawnJitter       = 0.20f;
-        private const float HitWindowPx       = 90f;
+        private const float HitWindowPx       = 130f;
+        private const float PerfectWindowPx   = 70f;
         private const float NoteWidth         = 150f;
         private const float NoteHeight        = 70f;
         private const float StartDelay        = 1.2f;
+        private const int   MaxActiveNotes    = 8;
+        private const float ConsumedCleanupDelay = 0.18f;
+        private const float HitZoneFlashTime  = 0.18f;
 
-        private static readonly Color GuitarBgColor = new(0.10f, 0.10f, 0.16f);
-        private static readonly Color HitZoneIdle   = new(1f, 1f, 1f, 0.18f);
-        private static readonly Color HitZoneFlash  = new(1f, 0.95f, 0.55f, 0.55f);
+        private static readonly Color GuitarBgColor      = new(0.10f, 0.10f, 0.16f);
+        private static readonly Color HitZoneIdle        = new(1f, 1f, 1f, 0.18f);
+        private static readonly Color HitZonePerfectFlash = new(0.55f, 1.00f, 0.55f, 0.65f);
+        private static readonly Color HitZoneFlash       = new(1.00f, 0.95f, 0.45f, 0.65f);
+        private static readonly Color MissZoneFlash      = new(1.00f, 0.40f, 0.40f, 0.65f);
 
         private static readonly Color[] LaneColors =
         {
@@ -74,6 +81,7 @@ namespace TamagoStitch
         private float _spawnTimer;
         private float _startCountdown;
         private Color _originalBgColor;
+        private bool  _completionAwarded;
         private float[] _laneFlashTimers;
 
         public void Configure(
@@ -121,7 +129,7 @@ namespace TamagoStitch
             }
 
             _originalBgColor = background.color;
-            background.color = GuitarBgColor;
+            background.color = background.sprite != null ? Color.white : GuitarBgColor;
 
             if (statsPanel)  statsPanel.SetActive(false);
             if (actionPanel) actionPanel.SetActive(false);
@@ -147,6 +155,7 @@ namespace TamagoStitch
             _spawned      = 0;
             _spawnTimer   = 0f;
             _startCountdown = StartDelay;
+            _completionAwarded = false;
 
             UpdateScoreLabel();
             if (titleLabel)
@@ -171,6 +180,9 @@ namespace TamagoStitch
 
             ClearNotes();
             CancelInvoke();
+            for (int i = 0; i < laneButtons.Length && i < LaneCount; i++)
+                ResetLaneVisual(i);
+            ResetHitZone();
         }
 
         private void Update()
@@ -199,7 +211,7 @@ namespace TamagoStitch
             if (titleLabel && titleLabel.text == "GO !" && _resolved > 0)
                 titleLabel.text = "";
 
-            if (_spawned < TotalNotes)
+            if (_spawned < TotalNotes && ActiveNoteCount() < MaxActiveNotes)
             {
                 _spawnTimer -= Time.deltaTime;
                 if (_spawnTimer <= 0f)
@@ -212,21 +224,22 @@ namespace TamagoStitch
             float hitY = hitZone.anchoredPosition.y;
             float missY = hitY - HitWindowPx;
 
-            for (int i = 0; i < _notes.Count; i++)
+            for (int i = _notes.Count - 1; i >= 0; i--)
             {
                 Note n = _notes[i];
-                if (n.consumed || n.rt == null) continue;
+                if (n == null || n.rt == null)
+                {
+                    _notes.RemoveAt(i);
+                    continue;
+                }
+                if (n.consumed) continue;
+
                 Vector2 ap = n.rt.anchoredPosition;
                 ap.y -= NoteScrollSpeed * Time.deltaTime;
                 n.rt.anchoredPosition = ap;
 
                 if (ap.y < missY)
-                {
-                    n.consumed = true;
-                    _resolved++;
-                    if (n.image != null) n.image.color = new Color(0.4f, 0.4f, 0.4f, 0.5f);
-                    UpdateScoreLabel();
-                }
+                    ResolveNote(n, false);
             }
 
             if (_spawned >= TotalNotes && _resolved >= _spawned)
@@ -240,23 +253,45 @@ namespace TamagoStitch
             if (lane == last && Random.value < 0.5f)
                 lane = (lane + 1) % LaneCount;
 
-            float trackTop = trackArea.rect.height * (1f - trackArea.pivot.y);
+            CreateNote(lane, trackArea.rect.height + NoteHeight, $"Note_{_spawned}");
+            _spawned++;
+        }
 
-            GameObject noteGO = new($"Note_{_spawned}", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        private Note CreateNote(int lane, float y, string noteName = "Note")
+        {
+            lane = Mathf.Clamp(lane, 0, LaneCount - 1);
+
+            GameObject noteGO = new(noteName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             noteGO.transform.SetParent(trackArea, false);
 
+            // Anchor en bas-centre comme la hitZone : meme repere Y → comparaisons cohérentes.
             RectTransform rt = (RectTransform)noteGO.transform;
-            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.sizeDelta = new Vector2(NoteWidth, NoteHeight);
-            rt.anchoredPosition = new Vector2(LaneCenterX(lane), trackTop + NoteHeight);
+            rt.anchoredPosition = new Vector2(LaneCenterX(lane), y);
 
             Image img = noteGO.GetComponent<Image>();
             img.color = LaneColors[lane];
             img.raycastTarget = false;
+            UiShapeFactory.ApplyRounded(img, 12);
+            UiShapeFactory.AddShadow(noteGO, new Color(0f, 0f, 0f, 0.22f), new Vector2(0f, -4f));
 
-            _notes.Add(new Note { rt = rt, image = img, lane = lane });
-            _spawned++;
+            GameObject shineGO = new("NoteShine", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            shineGO.transform.SetParent(noteGO.transform, false);
+            Image shine = shineGO.GetComponent<Image>();
+            shine.color = new Color(1f, 1f, 1f, 0.18f);
+            shine.raycastTarget = false;
+            UiShapeFactory.ApplyRounded(shine, 10);
+            RectTransform shineRT = shine.rectTransform;
+            shineRT.anchorMin = new Vector2(0.12f, 0.56f);
+            shineRT.anchorMax = new Vector2(0.88f, 0.88f);
+            shineRT.offsetMin = Vector2.zero;
+            shineRT.offsetMax = Vector2.zero;
+
+            Note note = new() { rt = rt, image = img, lane = lane };
+            _notes.Add(note);
+            return note;
         }
 
         private float LaneCenterX(int lane)
@@ -290,16 +325,54 @@ namespace TamagoStitch
 
             if (best != null && bestDist <= HitWindowPx)
             {
-                best.consumed = true;
-                _hits++;
-                _resolved++;
-                if (best.image != null) best.image.color = new Color(1f, 1f, 1f, 0.95f);
-                if (best.rt != null) best.rt.localScale = Vector3.one * 1.25f;
-                UpdateScoreLabel();
-                if (hitZoneImage) hitZoneImage.color = HitZoneFlash;
-                CancelInvoke(nameof(ResetHitZone));
-                Invoke(nameof(ResetHitZone), 0.12f);
+                ResolveNote(best, true);
+                FlashHitZone(bestDist <= PerfectWindowPx ? HitZonePerfectFlash : HitZoneFlash);
             }
+            else
+            {
+                FlashHitZone(MissZoneFlash);
+            }
+        }
+
+        private bool ResolveNote(Note note, bool hit)
+        {
+            if (note == null || note.consumed) return false;
+
+            note.consumed = true;
+            _resolved++;
+            if (hit) _hits++;
+
+            if (note.image != null)
+                note.image.color = hit ? new Color(1f, 1f, 1f, 0.95f) : new Color(0.4f, 0.4f, 0.4f, 0.5f);
+            if (note.rt != null)
+                note.rt.localScale = hit ? Vector3.one * 1.25f : Vector3.one * 0.82f;
+
+            UpdateScoreLabel();
+            if (Application.isPlaying) StartCoroutine(RemoveNoteAfterDelay(note));
+            else RemoveNote(note);
+            return true;
+        }
+
+        private void FlashHitZone(Color color)
+        {
+            if (hitZoneImage == null) return;
+            hitZoneImage.color = color;
+            CancelInvoke(nameof(ResetHitZone));
+            Invoke(nameof(ResetHitZone), HitZoneFlashTime);
+        }
+
+        private IEnumerator RemoveNoteAfterDelay(Note note)
+        {
+            yield return new WaitForSeconds(ConsumedCleanupDelay);
+
+            RemoveNote(note);
+        }
+
+        private void RemoveNote(Note note)
+        {
+            if (note == null) return;
+            if (note.rt != null) DestroyGenerated(note.rt.gameObject);
+            _notes.Remove(note);
         }
 
         private void FlashLane(int lane)
@@ -325,9 +398,16 @@ namespace TamagoStitch
 
         private void ClearNotes()
         {
+            StopAllCoroutines();
             for (int i = 0; i < _notes.Count; i++)
-                if (_notes[i] != null && _notes[i].rt != null) Destroy(_notes[i].rt.gameObject);
+                if (_notes[i] != null && _notes[i].rt != null) DestroyGenerated(_notes[i].rt.gameObject);
             _notes.Clear();
+        }
+
+        private static void DestroyGenerated(GameObject go)
+        {
+            if (Application.isPlaying) UnityEngine.Object.Destroy(go);
+            else UnityEngine.Object.DestroyImmediate(go);
         }
 
         private void UpdateScoreLabel()
@@ -337,7 +417,9 @@ namespace TamagoStitch
 
         private void FinishGame()
         {
-            float quality = TotalNotes > 0 ? (float)_hits / TotalNotes : 0f;
+            if (!TryReserveCompletionAward()) return;
+
+            float quality = CalculateQuality(_hits);
 
             var mgr = TamagotchiManager.Instance;
             if (mgr != null) mgr.CompleteMiniGame(quality);
@@ -358,6 +440,31 @@ namespace TamagoStitch
 
             CancelInvoke(nameof(ExitPlay));
             Invoke(nameof(ExitPlay), 2.5f);
+        }
+
+        private bool TryReserveCompletionAward()
+        {
+            if (_completionAwarded) return false;
+            _completionAwarded = true;
+            return true;
+        }
+
+        private static float CalculateQuality(int hits)
+        {
+            return TotalNotes > 0 ? Mathf.Clamp01((float)hits / TotalNotes) : 0f;
+        }
+
+        private int ActiveNoteCount()
+        {
+            int count = 0;
+            for (int i = 0; i < _notes.Count; i++)
+            {
+                Note note = _notes[i];
+                if (note != null && !note.consumed && note.rt != null)
+                    count++;
+            }
+
+            return count;
         }
 
         private bool HasRequiredUI()

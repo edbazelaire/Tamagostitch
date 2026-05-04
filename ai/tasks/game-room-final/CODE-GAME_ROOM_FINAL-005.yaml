@@ -1,0 +1,61 @@
+id: CODE-GAME_ROOM_FINAL-005
+status: done
+priority: high
+agent: code
+branch: feature/CODE-GAME_ROOM_FINAL-005-puzzle
+group: GAME_ROOM_FINAL
+type: CODE
+index: 5
+depends_on:
+  - task: CODE-GAME_ROOM_FINAL-002
+
+title: "Finalize Puzzle mini-game"
+summary: >
+  Polish the 3x3 sliding puzzle with solvable generation, visual movement
+  feedback, completion clarity, and reset-safe tests.
+goal: >
+  Make Puzzle feel intentional and reliable rather than a numbered-grid
+  placeholder.
+
+allowed_paths:
+  - Assets/Scripts/Minigames/**
+  - Assets/Tests/**
+  - docs/qa/**
+  - ai/tasks/TODO.md
+  - ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-005.yaml
+  - ai/tasks/game-room-final/TODO.md
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/CODE-GAME_ROOM_FINAL-005/**
+
+disallowed_paths:
+  - Assets/Scenes/**
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+acceptance_criteria:
+  - "Puzzle always starts solvable and not already solved."
+  - "Only legal adjacent moves are accepted."
+  - "Tiles provide movement/selection feedback and final success feedback."
+  - "Repeated sessions reset the board, move counter, and finished state."
+  - "Tests cover scrambling, legal moves, solving, and quality bounds."
+
+validation:
+  commands:
+    - "python ai/scripts/validate_task_schema.py ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-005.yaml"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-005.yaml"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-005.yaml"
+
+deliverables:
+  - "Assets/Scripts/Minigames/PuzzleMiniGame.cs"
+  - "Assets/Tests/EditMode/GameRoomControllerLifecycleTests.cs"
+  - "artifacts/ai-validation/summary.md"
+  - "artifacts/ai-runs/CODE-GAME_ROOM_FINAL-005/changed-files.txt"
+
+orchestrator_notes: >
+  Puzzle now validates the generated board, falls back to a safe solvable
+  scramble if needed, rejects illegal moves with feedback, highlights legal
+  movement, disables solved/unavailable tiles, guards completion rewards, and
+  exposes bounded quality calculation. Unity MCP evidence recorded 3/3
+  task-specific Puzzle tests passing; the wider EditMode namespace run remains
+  35/37 because of two pre-existing pet visual effect prefab failures outside
+  this task.

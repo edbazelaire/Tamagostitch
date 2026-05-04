@@ -318,6 +318,11 @@ namespace TamagoStitch
         private void OnApplicationQuit()                    => SaveGame();
         private void OnApplicationPause(bool paused) { if (paused) SaveGame(); }
 
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
         // ── Internals ─────────────────────────────────────────────
 
         private void TriggerAction(StitchState actionState)

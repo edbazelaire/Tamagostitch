@@ -1,0 +1,67 @@
+id: ORGA-GAME_ROOM_FINAL-001
+status: done
+priority: critical
+agent: planner
+branch: feature/ORGA-GAME_ROOM_FINAL-001-audit
+group: GAME_ROOM_FINAL
+type: ORGA
+index: 1
+
+title: "Audit GameRoom placeholders and final-quality target"
+summary: >
+  Identify every placeholder-feeling GameRoom surface and define the final task
+  map for gameplay, UI, QA, and validation.
+goal: >
+  Produce a concrete audit that explains what is currently placeholder-level in
+  the GameRoom and what each downstream subtask must finish.
+context: >
+  The GameRoom currently contains Memory, Math, Simon, Puzzle, and Guitar games
+  wired through GameRoomController. The target is not a first draft: each game
+  should feel shippable on mobile, with no default Unity UI styling, no coming
+  soon behavior for completed games, clear rewards, tests, and screenshots.
+
+allowed_paths:
+  - ai/scripts/ai_yaml.py
+  - ai/tasks/game-room-final/**
+  - ai/ui-tasks/GAME_ROOM_FINAL/**
+  - docs/ai-audits/**
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/ORGA-GAME_ROOM_FINAL-001/**
+
+disallowed_paths:
+  - Assets/**
+  - Packages/**
+  - ProjectSettings/**
+
+acceptance_criteria:
+  - "A GameRoom audit report exists under docs/ai-audits/."
+  - "The report lists the current placeholder risks for every GameRoom mini-game."
+  - "The report defines the final-quality bar for gameplay, UI, mobile readability, QA, and validation evidence."
+  - "Downstream YAML tasks exist for code, UI validation, PlayMode/QA, performance, and global QA."
+  - "Tracking TODO files are regenerated."
+
+test_plan:
+  python:
+    - "python ai/scripts/validate_task_schema.py ai/tasks/game-room-final"
+    - "python ai/scripts/update_task_tracking.py --check"
+
+validation:
+  commands:
+    - "python ai/scripts/validate_task_schema.py ai/tasks/game-room-final"
+    - "python ai/scripts/update_task_tracking.py --check"
+  required_artifacts:
+    - "docs/ai-audits/GAME_ROOM_FINAL-placeholder-audit.md"
+
+reviewer_notes: >
+  Check that the task map is detailed enough to drive implementation without
+  another broad planning pass and that it includes visual validation, QA, and
+  final polish rather than prototype acceptance.
+
+deliverables:
+  - "docs/ai-audits/GAME_ROOM_FINAL-placeholder-audit.md"
+
+orchestrator_notes: >
+  Audit completed. Downstream tasks exist for shell hardening, per-game final
+  gameplay work, UI validation, PlayMode QA, performance, and global QA. The
+  YAML fallback parser was fixed so active task validation.commands are readable
+  without PyYAML.

@@ -1,0 +1,81 @@
+id: CODE-GAME_ROOM_FINAL-002
+status: done
+priority: critical
+agent: code
+branch: feature/CODE-GAME_ROOM_FINAL-002-framework
+group: GAME_ROOM_FINAL
+type: CODE
+index: 2
+depends_on:
+  - task: ORGA-GAME_ROOM_FINAL-001
+
+title: "Harden GameRoom shell, navigation, and shared mini-game UX"
+summary: >
+  Remove placeholder shell behavior, make GameRoom menu and mini-game lifecycle
+  deterministic, and add tests around launching, exiting, and wanted-game logic.
+goal: >
+  Make the GameRoom container reliable and final-ready before polishing each
+  game individually.
+context: >
+  GameRoomController currently builds panels procedurally and still contains a
+  ComingSoon overlay path. Serialized scene references are empty in GameRoom.unity
+  and the controller relies on name-based auto-wiring.
+
+allowed_paths:
+  - Assets/Scripts/Minigames/**
+  - Assets/Scripts/Core/**
+  - Assets/Tests/**
+  - docs/ai-audits/**
+  - ai/tasks/TODO.md
+  - ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-002.yaml
+  - ai/tasks/game-room-final/TODO.md
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/CODE-GAME_ROOM_FINAL-002/**
+
+disallowed_paths:
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+acceptance_criteria:
+  - "All GameRoom buttons launch real games or intentionally disabled content; no completed game shows coming-soon UI."
+  - "Only one mini-game can be active at a time and exit restores the menu cleanly."
+  - "Wanted mini-game consumption is deterministic and covered by tests."
+  - "Name-based scene fallback remains safe but core dependencies are validated."
+  - "No repeated launch/exit cycle leaks generated UI roots or listeners."
+
+test_plan:
+  editmode:
+    - "Add tests for launch gating, wanted mini-game consumption, and repeated lifecycle cleanup."
+  playmode:
+    - "Launch each GameRoom game and return to menu in the open editor or batch validation."
+
+validation:
+  commands:
+    - "python ai/scripts/validate_task_schema.py ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-002.yaml"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-002.yaml"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-002.yaml"
+  required_artifacts:
+    - "artifacts/ai-validation/summary.md"
+
+reviewer_notes: >
+  Reject if the GameRoom can still feel like a placeholder wrapper or if tests
+  only check component existence without lifecycle behavior.
+
+deliverables:
+  - "Assets/Scripts/Minigames/GameRoomController.cs"
+  - "Assets/Scripts/Minigames/MemoryMiniGame.cs"
+  - "Assets/Scripts/Minigames/MathMiniGame.cs"
+  - "Assets/Scripts/Minigames/GuitarMiniGame.cs"
+  - "Assets/Scripts/Core/TamagotchiManager.cs"
+  - "Assets/Tests/EditMode/GameRoomControllerLifecycleTests.cs"
+  - "artifacts/ai-validation/summary.md"
+  - "artifacts/ai-runs/CODE-GAME_ROOM_FINAL-002/changed-files.txt"
+
+orchestrator_notes: >
+  GameRoom shell hardening completed. The coming-soon overlay path was removed,
+  launch methods now gate against any active mini-game, wanted mini-game
+  consumption is deterministic, generated GameRoom UI cleanup is EditMode-safe,
+  and lifecycle coverage was added. Unity MCP evidence recorded 4/4
+  GameRoomControllerLifecycleTests passing; the wider EditMode namespace run
+  remains 26/28 because of two pre-existing pet visual effect prefab failures
+  outside this task's scope.

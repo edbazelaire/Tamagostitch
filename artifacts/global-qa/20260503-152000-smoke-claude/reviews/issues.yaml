@@ -1,0 +1,247 @@
+issues:
+  - id: QA-001
+    type: ui_bug
+    category: ui
+    severity: high
+    location: MainScene / Canvas/StatsPanel
+    evidence:
+      screenshots:
+        - screenshots/mainscene_home.png
+    description: >
+      Top stat icons (Faim, Bonheur, Energie, Proprete) reuse the exact same artwork as
+      the bottom action buttons (Feed, Play, Sleep, Bath). Players cannot distinguish
+      "current need level" from "action to take".
+    expected: >
+      Stat icons should be abstract status glyphs with a visible filled ring and a
+      percentage. Action icons stay as the illustrated buttons.
+    recommended_agent: ui
+    suggested_task_title: Differentiate stat icons from action icons in MainScene
+    acceptance_criteria:
+      - Stat panel uses status-glyph icons distinct from action button icons
+      - Each stat ring fills proportionally to current value 0..1
+      - A numeric label (or fill) is visible for each stat at 1080x1920
+
+  - id: QA-002
+    type: ui_bug
+    category: ui
+    severity: high
+    location: MainScene / Canvas/StatsPanel header
+    evidence:
+      screenshots:
+        - screenshots/mainscene_home.png
+    description: >
+      The dark-blue header band behind the four stat rings has hard rectangular edges
+      and clips the Faim icon at the top.
+    expected: >
+      Header should respect the top safe area, have rounded corners or a soft fade,
+      and not clip any child icon.
+    recommended_agent: ui
+    suggested_task_title: Polish StatsPanel header (safe area, rounded corners, no clipping)
+    acceptance_criteria:
+      - No icon is clipped at 1080x1920 portrait
+      - Top inset >= notch height on a reference iPhone 14 safe area
+      - Header corners are rounded or softly faded
+
+  - id: QA-003
+    type: ux_bug
+    category: ux
+    severity: high
+    location: GameRoom, KitchenScene, ShowerScene
+    evidence:
+      screenshots:
+        - screenshots/gameroom.png
+        - screenshots/kitchenscene.png
+        - screenshots/showerscene.png
+    description: >
+      Sub-scenes have no UI overlay - no back button, no stat bar, no progress.
+    expected: >
+      Each non-home scene shows a persistent back/home button, a minimal stat strip,
+      and at least one interaction hint on first entry.
+    recommended_agent: ui
+    suggested_task_title: Add persistent back button + minimal HUD to sub-scenes
+    acceptance_criteria:
+      - Back button visible top-left in GameRoom, KitchenScene, ShowerScene
+      - Tapping back returns to MainScene
+      - Stat strip visible in each sub-scene
+      - First-entry interaction hint shown once per session
+
+  - id: QA-004
+    type: visual_bug
+    category: visual
+    severity: high
+    location: ShowerScene / Fluff
+    evidence:
+      screenshots:
+        - screenshots/showerscene.png
+    description: >
+      Fluff occupies roughly half the screen height in ShowerScene; feet clip the
+      bottom edge.
+    expected: >
+      Fluff at 25-35% of screen height, fully visible, centered under the shower head.
+    recommended_agent: scene
+    suggested_task_title: Rescale and reposition Fluff in ShowerScene
+    acceptance_criteria:
+      - Fluff bounding height is between 25 and 35 percent of viewport at 1080x1920
+      - Feet are not clipped
+      - Fluff is centered under the shower head
+
+  - id: QA-005
+    type: visual_bug
+    category: visual
+    severity: medium
+    location: GameRoom / minigame items
+    evidence:
+      screenshots:
+        - screenshots/gameroom.png
+    description: >
+      Jigsaw, Simon disc, cards, dice/pawn and guitar visually float; they look pasted
+      on the wall instead of sitting in cubbies.
+    expected: >
+      Each minigame item sits inside a cubby with a subtle shadow and a slight
+      hover/pulse indicating tappability.
+    recommended_agent: scene
+    suggested_task_title: Reseat GameRoom minigame items inside shelves with shadow + idle pulse
+    acceptance_criteria:
+      - Each item is contained inside a shelf cubby
+      - Each item has a soft contact shadow
+      - Each item has a low-amplitude idle pulse
+
+  - id: QA-006
+    type: visual_bug
+    category: visual
+    severity: medium
+    location: KitchenScene
+    evidence:
+      screenshots:
+        - screenshots/kitchenscene.png
+    description: >
+      Mixing bowl in foreground is far too large (~30% of screen); whisk floats
+      unsupported in mid-air.
+    expected: >
+      Bowl at worktop scale; whisk resting against the bowl or held by Fluff.
+    recommended_agent: scene
+    suggested_task_title: Rescale kitchen bowl and reposition floating whisk
+    acceptance_criteria:
+      - Bowl height is at most 20 percent of viewport
+      - Whisk has a plausible support
+
+  - id: QA-007
+    type: visual_bug
+    category: visual
+    severity: medium
+    location: KitchenScene / pink soap-shaped item
+    evidence:
+      screenshots:
+        - screenshots/kitchenscene.png
+    description: >
+      A pink soap-bar-shaped item on the kitchen counter reads as bathroom soap.
+    expected: >
+      Replace with an unambiguous food sprite or move the soap to ShowerScene.
+    recommended_agent: scene
+    suggested_task_title: Replace ambiguous "soap" item in KitchenScene
+    acceptance_criteria:
+      - Replaced sprite is recognizable as food in under 2 seconds
+      - No bathroom sprite remains in KitchenScene
+
+  - id: QA-008
+    type: text_bug
+    category: i18n
+    severity: medium
+    location: MainScene / StatsPanel labels
+    evidence:
+      screenshots:
+        - screenshots/mainscene_home.png
+    description: >
+      Stat labels missing French diacritics; "Energie" and "Proprete" should be
+      "Énergie" and "Propreté".
+    expected: >
+      Both labels render with proper accents in the active TMP font.
+    recommended_agent: ui
+    suggested_task_title: Fix French accents on Énergie and Propreté labels
+    acceptance_criteria:
+      - "Énergie" and "Propreté" rendered with accents in MainScene
+      - TMP font fallback covers É and é glyphs
+
+  - id: QA-009
+    type: tooling_bug
+    category: qa-pipeline
+    severity: medium
+    location: ai/global-qa/profiles/smoke.yaml + journeys/*.yaml
+    evidence:
+      screenshots: []
+      logs:
+        - artifacts/global-qa/20260503-150950-smoke/logs/unity-global-qa.log
+    description: >
+      Profile and journeys reference scenes Home/Bedroom/Kitchen/Bathroom/MinigameKitchen
+      and a kitchen_minigame flow with KitchenButton/Fridge/IngredientSlot01/CookButton,
+      none of which exist in the project. Real scenes are MainScene/GameRoom/KitchenScene/
+      ShowerScene; real minigames are Memory and Math.
+    expected: >
+      Profile and journeys reference real scene names and real interactive objects.
+      Memory + Math minigames are covered by journeys.
+    recommended_agent: orchestrator
+    suggested_task_title: Realign smoke profile + journeys with current scenes and minigames
+    acceptance_criteria:
+      - smoke.yaml lists MainScene / GameRoom / KitchenScene / ShowerScene
+      - daily_pet_loop targets the four real ActionPanel buttons
+      - kitchen_minigame is replaced with memory_minigame + math_minigame journeys
+      - Global QA dry-run reports no missing-target warnings
+
+  - id: QA-010
+    type: tooling_bug
+    category: qa-pipeline
+    severity: medium
+    location: ai/scripts/capture_global_qa_unity.sh + AI.GlobalQA.GlobalQARunner
+    evidence:
+      logs:
+        - artifacts/global-qa/20260503-150950-smoke/logs/unity-global-qa.log
+    description: >
+      Unity batch capture exits with return code 1 before producing any screenshots.
+    expected: >
+      Either GlobalQARunner.RunFromCommandLine succeeds and writes screenshots/logs/state,
+      or the capture path is documented as deprecated and the live-MCP path is canonical.
+    recommended_agent: orchestrator
+    suggested_task_title: Repair or deprecate Unity batch-mode global-QA capture
+    acceptance_criteria:
+      - Either run_global_qa.py without --dry-run produces non-empty screenshots/, or
+      - GLOBAL_QA.md documents the live-editor MCP path as canonical
+
+  - id: QA-011
+    type: visual_bug
+    category: visual
+    severity: low
+    location: All scenes / Fluff
+    evidence:
+      screenshots:
+        - screenshots/mainscene_home.png
+        - screenshots/gameroom.png
+        - screenshots/showerscene.png
+    description: >
+      Fluff has a thick black outline that clashes with the soft pastel palette of every
+      scene.
+    expected: >
+      Soft drop shadow or a colored stroke instead of pure black.
+    recommended_agent: ui
+    suggested_task_title: Soften Fluff outline / drop shadow across scenes
+    acceptance_criteria:
+      - Outline is soft or colored, not pure black
+      - Visual critic scores Fluff integration >= 8 in all four scenes
+
+  - id: QA-012
+    type: ux_bug
+    category: ux
+    severity: low
+    location: MainScene / Canvas/ActionPanel
+    evidence:
+      screenshots:
+        - screenshots/mainscene_home.png
+    description: >
+      Action buttons have icons only. Play (smiling cat) and Sleep (sleeping cat) are
+      visually similar and easy to confuse.
+    expected: >
+      Short text label under each action button or more contrasted icons.
+    recommended_agent: ui
+    suggested_task_title: Add labels under Feed/Play/Sleep/Bath action buttons
+    acceptance_criteria:
+      - Each action button has a short label readable at 1080x1920
+      - Play vs Sleep is unambiguous

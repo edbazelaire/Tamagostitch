@@ -1,0 +1,67 @@
+id: CODE-GAME_ROOM_FINAL-003
+status: done
+priority: high
+agent: code
+branch: feature/CODE-GAME_ROOM_FINAL-003-memory-math
+group: GAME_ROOM_FINAL
+type: CODE
+index: 3
+depends_on:
+  - task: CODE-GAME_ROOM_FINAL-002
+
+title: "Finalize Memory and Math mini-games"
+summary: >
+  Turn Memory and Math from solid-color prototype interactions into polished,
+  readable, replayable mobile mini-games with deterministic tests.
+goal: >
+  Make Memory and Math feel finished through better pacing, feedback, scoring,
+  cleanup, and test coverage.
+
+allowed_paths:
+  - Assets/Scripts/Minigames/**
+  - Assets/Tests/**
+  - docs/ai-audits/**
+  - ai/tasks/TODO.md
+  - ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-003.yaml
+  - ai/tasks/game-room-final/TODO.md
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/CODE-GAME_ROOM_FINAL-003/**
+
+disallowed_paths:
+  - Assets/Scenes/**
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+acceptance_criteria:
+  - "Memory has clear card states, match feedback, completion feedback, and no ambiguous clicks during pair checks."
+  - "Math has readable equations, robust drag/drop or tap fallback, correct/wrong feedback, and child-friendly difficulty."
+  - "Both games award happiness through CompleteMiniGame quality once per completed run."
+  - "Repeated play sessions reset all state without leftover cards, equation parts, or listeners."
+  - "EditMode tests cover round generation, scoring, and cleanup behavior where practical."
+
+validation:
+  commands:
+    - "python ai/scripts/validate_task_schema.py ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-003.yaml"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-003.yaml"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-003.yaml"
+
+reviewer_notes: >
+  Do not accept visual-only polish if gameplay can still soft-lock or reward
+  multiple times.
+
+deliverables:
+  - "Assets/Scripts/Minigames/MemoryMiniGame.cs"
+  - "Assets/Scripts/Minigames/MathMiniGame.cs"
+  - "Assets/Tests/EditMode/GameRoomControllerLifecycleTests.cs"
+  - "artifacts/ai-validation/summary.md"
+  - "artifacts/ai-runs/CODE-GAME_ROOM_FINAL-003/changed-files.txt"
+
+orchestrator_notes: >
+  Memory now blocks extra card clicks during pair checks, disables completed or
+  unavailable cards, guards completion rewards, and cleans generated cards in
+  EditMode-safe validation. Math now has tap fallback answer buttons in addition
+  to drag/drop, disables inputs after submission, highlights the correct answer
+  on mistakes, guards completion rewards, and cleans generated equation/answer
+  objects deterministically. Unity MCP evidence recorded 3/3 task-specific
+  Memory/Math tests passing; the wider EditMode namespace run remains 29/31 due
+  to two pre-existing pet visual effect prefab failures outside this task.

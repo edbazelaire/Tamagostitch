@@ -1,0 +1,86 @@
+id: UI-MATH_GAME_FINAL_UI-004
+status: review
+priority: high
+agent: ui
+branch: feature/UI-MATH_GAME_FINAL_UI-004-final-polish
+group: MATH_GAME_FINAL_UI
+type: UI
+index: 4
+depends_on:
+  - task: CODE-MATH_GAME_FINAL_UI-003
+
+title: "Final Calcul visual polish and UI validation"
+summary: >
+  Apply the selected visual target to the implemented Calcul screen, capture
+  required states, and run the dedicated UI critic loop.
+goal: >
+  Deliver final-quality Calcul screenshots that look playful, readable, and
+  production-ready on portrait mobile.
+
+context: >
+  This is the visual finishing pass. Use the selected reference, Tamagostitch
+  UI system, and generated assets to tune hierarchy, spacing, color, motion, and
+  feedback. Capture multiple states before requesting review.
+
+allowed_paths:
+  - Assets/Scripts/Minigames/MathMiniGame.cs
+  - Assets/Scripts/UI/**
+  - Assets/Generated/MathGame/**
+  - Assets/Art/Sprites/Games/Math/**
+  - Assets/Tests/**
+  - Assets/Editor/AI/**
+  - ai/tasks/math-game-final-ui/UI-MATH_GAME_FINAL_UI-004.yaml
+  - ai/tasks/math-game-final-ui/TODO.md
+  - ai/tasks/TODO.md
+  - ai/ui-tasks/MATH_GAME_FINAL_UI/UI-MATH_GAME_FINAL_UI-004/**
+  - docs/ai-audits/math-game-final-ui-transcript.md
+  - artifacts/ui-runs/UI-MATH_GAME_FINAL_UI-004/**
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/UI-MATH_GAME_FINAL_UI-004/**
+
+disallowed_paths:
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+ui_validation:
+  spec: ai/ui-tasks/MATH_GAME_FINAL_UI/UI-MATH_GAME_FINAL_UI-004/ui_spec.yaml
+  selected_reference: ai/ui-tasks/MATH_GAME_FINAL_UI/UI-MATH_GAME_FINAL_UI-004/selected_reference.png
+  screenshots_dir: artifacts/ui-runs/UI-MATH_GAME_FINAL_UI-004/screenshots
+  review_output: artifacts/ui-runs/UI-MATH_GAME_FINAL_UI-004/ui-review.md
+  max_repair_iterations: 3
+
+acceptance_criteria:
+  - "A selected reference image exists and is reflected in the final Calcul screen."
+  - "Screenshots exist for intro/question, dragging, correct feedback, wrong feedback, and completion states."
+  - "All visible Calcul UI meets mobile readability and minimum tap target requirements."
+  - "No text clipping, overlap, placeholder art, default Unity controls, or incoherent palette remains."
+  - "UI critic returns STATUS: PASS or all blocking issues are converted into follow-up tasks."
+
+test_plan:
+  editmode:
+    - "Run math lifecycle tests after visual polish to ensure generated UI still cleans up."
+  playmode:
+    - "Capture required UI states at 1080x1920 portrait and review screenshots."
+
+validation:
+  commands:
+    - "python ai/scripts/validate_ui_spec.py ai/ui-tasks/MATH_GAME_FINAL_UI/UI-MATH_GAME_FINAL_UI-004/ui_spec.yaml"
+    - "python ai/scripts/validate_task_schema.py ai/tasks/math-game-final-ui/UI-MATH_GAME_FINAL_UI-004.yaml"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/math-game-final-ui/UI-MATH_GAME_FINAL_UI-004.yaml"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/math-game-final-ui/UI-MATH_GAME_FINAL_UI-004.yaml"
+    - "bash ai/scripts/run_ui_review.sh ai/tasks/math-game-final-ui/UI-MATH_GAME_FINAL_UI-004.yaml none"
+
+reviewer_notes: >
+  This task should be judged from screenshots first. Reject if the result still
+  reads as programmer UI even when tests pass.
+
+deliverables:
+  - "artifacts/ui-runs/UI-MATH_GAME_FINAL_UI-004/screenshots/"
+  - "artifacts/ui-runs/UI-MATH_GAME_FINAL_UI-004/ui-review.md"
+  - "ai/ui-tasks/MATH_GAME_FINAL_UI/UI-MATH_GAME_FINAL_UI-004/implementation_notes.md"
+
+orchestrator_notes: >
+  Required UI screenshots were captured. run_ui_review.sh was executed with
+  reviewer CLI none and returned NEEDS_HUMAN_REVIEW, so this task remains in
+  review rather than done. A human or vision-capable reviewer should judge the
+  screenshots before final QA.

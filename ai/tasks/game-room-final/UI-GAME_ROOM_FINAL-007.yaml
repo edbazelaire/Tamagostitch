@@ -1,0 +1,66 @@
+id: UI-GAME_ROOM_FINAL-007
+status: in_progress
+priority: high
+agent: ui
+branch: feature/UI-GAME_ROOM_FINAL-007-polish
+group: GAME_ROOM_FINAL
+type: UI
+index: 7
+depends_on:
+  - task: CODE-GAME_ROOM_FINAL-002
+  - task: CODE-GAME_ROOM_FINAL-003
+  - task: CODE-GAME_ROOM_FINAL-004
+  - task: CODE-GAME_ROOM_FINAL-005
+  - task: CODE-GAME_ROOM_FINAL-006
+
+title: "Final GameRoom UI and visual validation pass"
+summary: >
+  Replace default/procedural placeholder styling with polished mobile GameRoom
+  menu and per-game visual states, then run UI screenshot review.
+goal: >
+  Make GameRoom screenshots look like a finished Tamagostitch mobile feature.
+
+allowed_paths:
+  - Assets/Scripts/Minigames/**
+  - Assets/Scripts/UI/**
+  - Assets/Scenes/GameRoom.unity
+  - Assets/Generated/**
+  - Assets/Art/**
+  - Assets/Tests/**
+  - ai/tasks/TODO.md
+  - ai/tasks/game-room-final/UI-GAME_ROOM_FINAL-007.yaml
+  - ai/tasks/game-room-final/TODO.md
+  - ai/ui-tasks/GAME_ROOM_FINAL/UI-GAME_ROOM_FINAL-007/**
+  - artifacts/ui-runs/UI-GAME_ROOM_FINAL-007/**
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/UI-GAME_ROOM_FINAL-007/**
+
+disallowed_paths:
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+ui_validation:
+  spec: ai/ui-tasks/GAME_ROOM_FINAL/UI-GAME_ROOM_FINAL-007/ui_spec.yaml
+  selected_reference: ai/ui-tasks/GAME_ROOM_FINAL/UI-GAME_ROOM_FINAL-007/selected_reference.png
+  screenshots_dir: artifacts/ui-runs/UI-GAME_ROOM_FINAL-007/screenshots
+  review_output: artifacts/ui-runs/UI-GAME_ROOM_FINAL-007/ui-review.md
+  max_repair_iterations: 3
+
+acceptance_criteria:
+  - "A valid UI spec exists and references GameRoom final visual targets."
+  - "GameRoom menu, Memory, Math, Simon, Puzzle, and Guitar screenshots are captured."
+  - "No default Unity buttons, flat placeholder rectangles, or coming-soon surfaces are visible."
+  - "All tap targets are mobile-readable and thumb-friendly."
+  - "UI critic returns STATUS: PASS or issues are converted into follow-up tasks."
+
+validation:
+  commands:
+    - "python ai/scripts/validate_ui_spec.py ai/ui-tasks/GAME_ROOM_FINAL/UI-GAME_ROOM_FINAL-007/ui_spec.yaml"
+    - "python ai/scripts/validate_task_schema.py ai/tasks/game-room-final/UI-GAME_ROOM_FINAL-007.yaml"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/game-room-final/UI-GAME_ROOM_FINAL-007.yaml"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/game-room-final/UI-GAME_ROOM_FINAL-007.yaml"
+    - "bash ai/scripts/run_ui_review.sh ai/tasks/game-room-final/UI-GAME_ROOM_FINAL-007.yaml none"
+
+reviewer_notes: >
+  This is a final-quality visual pass. Reject if screenshots still read as
+  programmer UI or if any mini-game lacks captured proof.

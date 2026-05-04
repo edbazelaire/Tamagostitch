@@ -1,0 +1,8 @@
+{
+  "profile": "smoke",
+  "project_root": "D:/Projects/Unity/Tamagostitch",
+  "run_dir": "D:/Projects/Unity/Tamagostitch/artifacts/global-qa/20260503-152000-smoke-claude",
+  "review_cli": "claude-mcp-live",
+  "dry_run": false,
+  "notes": "Manual MCP-driven pass; batch capture (capture_global_qa_unity.sh) was previously failing with exit 1. Scenes inspected: MainScene, GameRoom, KitchenScene, ShowerScene at 1080x1920 via screenshot-camera."
+}

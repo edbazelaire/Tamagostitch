@@ -1,0 +1,42 @@
+id: PERF-GAME_ROOM_FINAL-009
+status: planned
+priority: medium_high
+agent: test
+branch: feature/PERF-GAME_ROOM_FINAL-009-mobile
+group: GAME_ROOM_FINAL
+type: PERF
+index: 9
+depends_on:
+  - task: QA-GAME_ROOM_FINAL-008
+
+title: "GameRoom mobile performance and cleanup pass"
+summary: >
+  Verify GameRoom mini-games stay lightweight on mobile and do not allocate or
+  grow UI objects during normal repeated play.
+goal: >
+  Keep final GameRoom safe for a 2D mobile game.
+
+allowed_paths:
+  - Assets/Scripts/Minigames/**
+  - Assets/Tests/**
+  - docs/performance/**
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/PERF-GAME_ROOM_FINAL-009/**
+
+disallowed_paths:
+  - Assets/Scenes/**
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+acceptance_criteria:
+  - "A short GameRoom performance report exists under docs/performance/."
+  - "Repeated play sessions do not create unbounded cards, answers, puzzle tiles, notes, listeners, or coroutines."
+  - "Guitar notes are destroyed or pooled after hit/miss resolution."
+  - "Any generated textures/sprites are reused rather than recreated per round."
+  - "Validation passes after performance fixes."
+
+validation:
+  commands:
+    - "python ai/scripts/validate_task_schema.py ai/tasks/game-room-final/PERF-GAME_ROOM_FINAL-009.yaml"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/game-room-final/PERF-GAME_ROOM_FINAL-009.yaml"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/game-room-final/PERF-GAME_ROOM_FINAL-009.yaml"

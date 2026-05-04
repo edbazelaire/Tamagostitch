@@ -1,0 +1,41 @@
+id: QA-GAME_ROOM_FINAL-008
+status: planned
+priority: high
+agent: qa
+branch: feature/QA-GAME_ROOM_FINAL-008-playmode
+group: GAME_ROOM_FINAL
+type: QA
+index: 8
+depends_on:
+  - task: UI-GAME_ROOM_FINAL-007
+
+title: "GameRoom PlayMode and end-to-end QA"
+summary: >
+  Add and run GameRoom PlayMode coverage for launching every game, completing
+  representative flows, exiting, rewards, and scene navigation.
+goal: >
+  Prove GameRoom works as a player-facing feature, not just isolated scripts.
+
+allowed_paths:
+  - Assets/Scripts/Minigames/**
+  - Assets/Tests/**
+  - docs/qa/**
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/QA-GAME_ROOM_FINAL-008/**
+
+disallowed_paths:
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+acceptance_criteria:
+  - "A GameRoom QA checklist exists under docs/qa/."
+  - "PlayMode or equivalent open-editor validation covers entering GameRoom, launching each game, exiting each game, and returning to MainScene."
+  - "Representative completion paths verify CompleteMiniGame reward behavior."
+  - "Rapid launch/exit and repeated sessions do not leave overlays, listeners, notes, cards, or tiles behind."
+  - "Unity validation evidence is recorded."
+
+validation:
+  commands:
+    - "python ai/scripts/validate_task_schema.py ai/tasks/game-room-final/QA-GAME_ROOM_FINAL-008.yaml"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/game-room-final/QA-GAME_ROOM_FINAL-008.yaml"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/game-room-final/QA-GAME_ROOM_FINAL-008.yaml"

@@ -1,13 +1,13 @@
 {
   "mode": "open-editor",
-  "source": "Unity MCP tests-run",
-  "task_file": "ai\\tasks\\ai-orchestrator-workflow\\ORGA-AI_ORCHESTRATOR_WORKFLOW-001.yaml",
-  "generated_at": "2026-05-03T08:52:02.604673+00:00",
+  "source": "Unity MCP UI screenshots captured for required Math states",
+  "task_file": "ai/tasks/math-game-final-ui/UI-MATH_GAME_FINAL_UI-004.yaml",
+  "generated_at": "2026-05-04T13:38:48.848722+00:00",
   "editmode": {
-    "result": "Failed",
-    "total": 24,
-    "passed": 22,
-    "failed": 2,
+    "result": "Passed",
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
     "skipped": 0
   },
   "playmode": {

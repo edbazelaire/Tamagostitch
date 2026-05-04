@@ -1,0 +1,82 @@
+task_id: UI-MATH_GAME_FINAL_UI-004
+screen_name: math_mini_game
+artifact_kind: ui_screen
+purpose: >
+  Turn the Calcul mini-game into a final-quality, playful math interaction where
+  the player reads an equation, drags or taps a cute answer tile, and receives
+  satisfying feedback without losing clarity.
+audience: casual mobile players, child-friendly pet-game audience
+reference_resolution: "1080x1920"
+orientation: portrait
+style:
+  theme: cozy math workshop inside a cute mobile pet arcade
+  must_match:
+    - ai/ui-system/design_tokens.yaml
+    - ai/ui-system/component_library.yaml
+    - ai/ui-system/style_guide.md
+  inspiration_keywords:
+    - cozy mobile pet game math puzzle
+    - cute chalkboard equation board
+    - tactile number tiles
+    - child-friendly arcade feedback
+layout:
+  safe_area: true
+  top:
+    - component: compact_top_bar
+      content: Calcul title, round progress, score, quit button
+  center:
+    - component: equation_board
+      content: large readable equation with one tactile missing-number socket
+    - component: feedback_badge
+      content: neutral hint, correct, wrong, completion messages
+  bottom:
+    - component: answer_tile_shelf
+      content: four large answer tiles, tap and drag capable
+states_to_capture:
+  - intro_or_first_question
+  - dragging_answer_tile
+  - correct_feedback
+  - wrong_feedback_with_correct_answer_highlight
+  - completion_feedback
+required_assets:
+  - name: selected_reference
+    source: generate_or_select
+    destination: ai/ui-tasks/MATH_GAME_FINAL_UI/UI-MATH_GAME_FINAL_UI-004/selected_reference.png
+  - name: equation_board_sprite
+    source: reuse_or_generate
+    destination: Assets/Generated/MathGame/
+  - name: answer_tile_sprites
+    source: reuse_or_generate
+    destination: Assets/Generated/MathGame/
+  - name: drop_socket_sprite
+    source: reuse_or_generate
+    destination: Assets/Generated/MathGame/
+  - name: feedback_badges_and_sparkles
+    source: reuse_or_generate
+    destination: Assets/Generated/MathGame/
+animation_requirements:
+  - answer tile press scale feedback under 180 ms
+  - drag hover pulse when tile overlaps the missing-number socket
+  - correct answer pop and sparkle burst
+  - wrong answer gentle shake with non-punitive color cue
+  - completion badge pulse before returning to GameRoom
+particle_requirements:
+  - small celebratory sparkles for correct answer and completion
+constraints:
+  min_tap_target_px: 88
+  no_placeholders: true
+  no_default_unity_ui_style: true
+  readable_on_mobile: true
+  safe_area_required: true
+  preserve_math_gameplay: true
+  avoid_allocations_in_update: true
+acceptance_visual:
+  - Final screenshots look like a finished Tamagostitch feature, not a prototype.
+  - The missing-number goal is immediately obvious within one second.
+  - Answer choices are visually tappable, draggable, and large enough for thumbs.
+  - Correct, wrong, and completion states are distinct without feeling harsh.
+  - Text never clips, overlaps, or falls below readable mobile scale.
+  - The palette uses cozy arcade contrast and does not become one-note blue or grey.
+review_thresholds:
+  pass_min_average: 8
+  pass_min_required_dimension: 7

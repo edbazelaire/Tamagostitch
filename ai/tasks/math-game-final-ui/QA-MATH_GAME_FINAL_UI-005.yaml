@@ -1,0 +1,66 @@
+id: QA-MATH_GAME_FINAL_UI-005
+status: planned
+priority: high
+agent: qa
+branch: feature/QA-MATH_GAME_FINAL_UI-005-final-regression
+group: MATH_GAME_FINAL_UI
+type: QA
+index: 5
+depends_on:
+  - task: UI-MATH_GAME_FINAL_UI-004
+
+title: "Final Calcul regression, device QA, and sign-off"
+summary: >
+  Run final validation, inspect screenshots like an end user, and document any
+  residual risk before the Calcul redesign is considered done.
+goal: >
+  Ensure the final Calcul UI is stable, scoped, visually approved, and safe to
+  merge with evidence rather than optimism.
+
+context: >
+  The QA pass must check both behavior and visual output: lifecycle tests,
+  screenshot states, UI critic result, mobile readability, and no regressions to
+  GameRoom launch/exit flow.
+
+allowed_paths:
+  - Assets/Tests/**
+  - ai/tasks/math-game-final-ui/QA-MATH_GAME_FINAL_UI-005.yaml
+  - ai/tasks/math-game-final-ui/TODO.md
+  - ai/tasks/TODO.md
+  - docs/qa/math-game-final-ui.md
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/QA-MATH_GAME_FINAL_UI-005/**
+  - artifacts/ui-runs/UI-MATH_GAME_FINAL_UI-004/**
+
+disallowed_paths:
+  - Assets/Scenes/**
+  - Assets/Scripts/**
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+acceptance_criteria:
+  - "Unity validation evidence exists and is summarized for this task."
+  - "UI review output is PASS or explicitly accepted by a human with documented rationale."
+  - "QA document links the final screenshots reviewed and records remaining risks."
+  - "Diff scope is limited to the Calcul redesign task group and expected artifacts."
+  - "No new blocking issues are found in the GameRoom Calcul launch, play, complete, and exit loop."
+
+test_plan:
+  editmode:
+    - "Run task-relevant EditMode tests for GameRoom/Math lifecycle."
+  playmode:
+    - "Exercise Calcul on portrait mobile reference resolution through launch, answer, feedback, complete, exit."
+
+validation:
+  commands:
+    - "python ai/scripts/validate_task_schema.py ai/tasks/math-game-final-ui/QA-MATH_GAME_FINAL_UI-005.yaml"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/math-game-final-ui/QA-MATH_GAME_FINAL_UI-005.yaml"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/math-game-final-ui/QA-MATH_GAME_FINAL_UI-005.yaml"
+
+reviewer_notes: >
+  Reject if the QA note is generic or if it claims visual success without
+  concrete screenshot/UI-review evidence.
+
+deliverables:
+  - "docs/qa/math-game-final-ui.md"
+  - "artifacts/ai-validation/summary.md"

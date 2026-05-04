@@ -34,6 +34,7 @@ namespace TamagoStitch
         private const float NextRoundWait = 1.1f;
 
         private static readonly Color SimonBgColor = new(0.10f, 0.12f, 0.22f);
+        private static readonly Color WrongColor   = new(0.95f, 0.22f, 0.22f);
 
         private static readonly Color[] PadIdle =
         {
@@ -59,6 +60,7 @@ namespace TamagoStitch
         private int   _correctSteps;
         private int   _totalSteps;
         private bool  _acceptingInput;
+        private bool  _completionAwarded;
         private Color _originalBgColor;
 
         public void Configure(
@@ -100,7 +102,7 @@ namespace TamagoStitch
             }
 
             _originalBgColor = background.color;
-            background.color = SimonBgColor;
+            background.color = background.sprite != null ? Color.white : SimonBgColor;
 
             if (statsPanel)  statsPanel.SetActive(false);
             if (actionPanel) actionPanel.SetActive(false);
@@ -123,8 +125,10 @@ namespace TamagoStitch
             _correctSteps  = 0;
             _totalSteps    = 0;
             _acceptingInput = false;
+            _completionAwarded = false;
             _sequence.Clear();
             UpdateScoreLabel();
+            SetPadsInteractable(false);
             if (titleLabel)
             {
                 titleLabel.fontSize = 40f;
@@ -149,6 +153,7 @@ namespace TamagoStitch
             StopAllCoroutines();
             CancelInvoke();
             _acceptingInput = false;
+            SetPadsInteractable(false);
         }
 
         private IEnumerator StartRound()
@@ -165,6 +170,7 @@ namespace TamagoStitch
 
             _stepIndex = 0;
             _acceptingInput = false;
+            SetPadsInteractable(false);
             if (titleLabel) titleLabel.text = $"Manche {_round + 1}";
 
             yield return new WaitForSeconds(0.55f);
@@ -176,6 +182,7 @@ namespace TamagoStitch
             }
 
             _acceptingInput = true;
+            SetPadsInteractable(true);
             if (titleLabel) titleLabel.text = "A toi !";
         }
 
@@ -215,18 +222,20 @@ namespace TamagoStitch
                 if (_stepIndex >= _sequence.Count)
                 {
                     _acceptingInput = false;
+                    SetPadsInteractable(false);
                     _round++;
-                    if (titleLabel) titleLabel.text = "Bravo !";
+                    if (titleLabel) titleLabel.text = "Manche reussie !";
                     StartCoroutine(NextRoundDelay());
                 }
             }
             else
             {
-                _totalSteps += _sequence.Count - _stepIndex - 1;
                 _acceptingInput = false;
+                SetPadsInteractable(false);
                 _round++;
-                if (titleLabel) titleLabel.text = "Aie !";
+                if (titleLabel) titleLabel.text = "Oups, on continue !";
                 UpdateScoreLabel();
+                StartCoroutine(WrongFeedback(padIdx, _stepIndex < _sequence.Count ? _sequence[_stepIndex] : -1));
                 StartCoroutine(NextRoundDelay());
             }
         }
@@ -240,7 +249,9 @@ namespace TamagoStitch
 
         private void FinishGame()
         {
-            float quality = _totalSteps > 0 ? (float)_correctSteps / _totalSteps : 0f;
+            if (!TryReserveCompletionAward()) return;
+
+            float quality = CalculateQuality(_correctSteps, _totalSteps);
 
             var mgr = TamagotchiManager.Instance;
             if (mgr != null) mgr.CompleteMiniGame(quality);
@@ -262,6 +273,36 @@ namespace TamagoStitch
             Invoke(nameof(ExitPlay), 2.5f);
         }
 
+        private IEnumerator WrongFeedback(int chosen, int expected)
+        {
+            if (chosen >= 0 && chosen < pads.Length && pads[chosen] != null)
+            {
+                Image chosenImage = pads[chosen].GetComponent<Image>();
+                if (chosenImage != null) chosenImage.color = WrongColor;
+            }
+
+            yield return new WaitForSeconds(0.22f);
+
+            if (expected >= 0 && expected < pads.Length)
+                yield return PadFlashCoroutine(expected, 0.35f);
+
+            for (int i = 0; i < pads.Length; i++)
+                ResetPadVisual(i);
+        }
+
+        private bool TryReserveCompletionAward()
+        {
+            if (_completionAwarded) return false;
+            _completionAwarded = true;
+            SetPadsInteractable(false);
+            return true;
+        }
+
+        private static float CalculateQuality(int correctSteps, int totalSteps)
+        {
+            return totalSteps > 0 ? Mathf.Clamp01((float)correctSteps / totalSteps) : 0f;
+        }
+
         private void UpdateScoreLabel()
         {
             if (scoreLabel) scoreLabel.text = $"{_correctSteps} / {_totalSteps}";
@@ -275,6 +316,16 @@ namespace TamagoStitch
 
             RectTransform rt = pads[idx].GetComponent<RectTransform>();
             if (rt != null) rt.localScale = Vector3.one;
+        }
+
+        private void SetPadsInteractable(bool interactable)
+        {
+            if (pads == null) return;
+            for (int i = 0; i < pads.Length; i++)
+            {
+                if (pads[i] == null) continue;
+                pads[i].interactable = interactable;
+            }
         }
 
         private bool HasRequiredUI()

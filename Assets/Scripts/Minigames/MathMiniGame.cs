@@ -37,11 +37,15 @@ namespace TamagoStitch
         private const int TotalRounds    = 5;
         private const int AnswerCount    = 4;
 
-        private static readonly Color MathBgColor     = new(0.20f, 0.35f, 0.55f);
-        private static readonly Color CardColor       = new(0.95f, 0.92f, 0.85f);
-        private static readonly Color CardCorrect     = new(0.40f, 0.90f, 0.45f);
-        private static readonly Color CardWrong       = new(0.90f, 0.35f, 0.30f);
-        private static readonly Color DropZoneNormal  = new(0.30f, 0.30f, 0.40f, 0.6f);
+        private static readonly Color MathBgColor     = new(0.18f, 0.47f, 0.68f);
+        private static readonly Color TopBarColor     = new(0.12f, 0.34f, 0.50f, 0.96f);
+        private static readonly Color BoardFrameColor = new(0.98f, 0.93f, 0.72f, 0.98f);
+        private static readonly Color BoardInnerColor = new(0.22f, 0.56f, 0.47f, 0.98f);
+        private static readonly Color AnswerTrayColor = new(0.10f, 0.29f, 0.46f, 0.94f);
+        private static readonly Color CardColor       = new(1.00f, 0.94f, 0.74f);
+        private static readonly Color CardCorrect     = new(0.28f, 0.78f, 0.45f);
+        private static readonly Color CardWrong       = new(0.93f, 0.42f, 0.38f);
+        private static readonly Color DropZoneNormal  = new(1.00f, 0.84f, 0.36f, 0.98f);
 
         // ── State ────────────────────────────────────────────────
 
@@ -52,10 +56,14 @@ namespace TamagoStitch
         private int _correctAnswer;
         private int _missingPos;
         private bool _waitingForNext;
+        private bool _completionAwarded;
         private float _scaleFactor = 1f;
 
         private Color  _originalBgColor;
         private Sprite _roundedSprite;
+        private RectTransform _equationBoard;
+        private RectTransform _answerTray;
+        private Image _feedbackBadge;
 
         private readonly List<GameObject> _answerCards = new();
         private readonly List<GameObject> _equationParts = new();
@@ -126,13 +134,14 @@ namespace TamagoStitch
             _scaleFactor = canvas != null ? canvas.scaleFactor : 1f;
 
             _originalBgColor = background.color;
-            background.color = MathBgColor;
+            background.color = background.sprite != null ? Color.white : MathBgColor;
 
             if (statsPanel)  statsPanel.SetActive(false);
             if (actionPanel) actionPanel.SetActive(false);
             if (statusLabel) statusLabel.SetActive(false);
             if (stitchGO) stitchGO.SetActive(false);
             mathPanel.SetActive(true);
+            PrepareFinalChrome();
 
             quitButton.onClick.RemoveAllListeners();
             quitButton.onClick.AddListener(ExitPlay);
@@ -140,13 +149,16 @@ namespace TamagoStitch
             _round = 0;
             _score = 0;
             _waitingForNext = false;
+            _completionAwarded = false;
             UpdateScoreLabel();
 
             if (feedbackLabel)
             {
-                feedbackLabel.text = "";
+                feedbackLabel.text = "Glisse la bonne tuile dans la case magique";
                 feedbackLabel.fontSize = 28f;
+                feedbackLabel.color = new Color(0.16f, 0.28f, 0.38f);
             }
+            if (_feedbackBadge) _feedbackBadge.color = new Color(1f, 0.96f, 0.82f, 0.95f);
             if (questionLabel) questionLabel.gameObject.SetActive(false);
 
             GenerateRound();
@@ -188,9 +200,11 @@ namespace TamagoStitch
 
             if (feedbackLabel)
             {
-                feedbackLabel.text = "";
+                feedbackLabel.text = "Glisse la bonne tuile dans la case magique";
                 feedbackLabel.fontSize = 28f;
+                feedbackLabel.color = new Color(0.16f, 0.28f, 0.38f);
             }
+            if (_feedbackBadge) _feedbackBadge.color = new Color(1f, 0.96f, 0.82f, 0.95f);
 
             bool isAddition = Random.value > 0.4f;
 
@@ -223,7 +237,11 @@ namespace TamagoStitch
 
             BuildEquation(parts, missingPartIdx);
 
-            if (dropZoneImage) dropZoneImage.color = DropZoneNormal;
+            if (dropZoneImage)
+            {
+                dropZoneImage.color = DropZoneNormal;
+                UiShapeFactory.ApplyRounded(dropZoneImage, 16);
+            }
 
             // Générer 4 réponses (dont la bonne)
             var answers = new HashSet<int> { _correctAnswer };
@@ -251,19 +269,35 @@ namespace TamagoStitch
 
         private void BuildEquation(string[] parts, int missingPartIdx)
         {
+            Transform boardParent = _equationBoard != null ? _equationBoard : mathPanel.transform;
+
+            var boardGO = new GameObject("EquationInnerBoard", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            boardGO.transform.SetParent(boardParent, false);
+            var boardImg = boardGO.GetComponent<Image>();
+            boardImg.sprite = _roundedSprite;
+            boardImg.color = BoardInnerColor;
+            UiShapeFactory.ApplyRounded(boardImg, 22);
+            UiShapeFactory.AddOutline(boardGO, new Color(1f, 1f, 1f, 0.20f), new Vector2(3f, -3f));
+            var boardRT = boardGO.GetComponent<RectTransform>();
+            boardRT.anchorMin = new Vector2(0.05f, 0.08f);
+            boardRT.anchorMax = new Vector2(0.95f, 0.92f);
+            boardRT.offsetMin = Vector2.zero;
+            boardRT.offsetMax = Vector2.zero;
+            _equationParts.Add(boardGO);
+
             var eqGO = new GameObject("EquationRow", typeof(RectTransform));
-            eqGO.transform.SetParent(mathPanel.transform, false);
+            eqGO.transform.SetParent(boardGO.transform, false);
             var eqRT = eqGO.GetComponent<RectTransform>();
-            eqRT.anchorMin = new Vector2(0.02f, 0.42f);
-            eqRT.anchorMax = new Vector2(0.98f, 0.68f);
+            eqRT.anchorMin = new Vector2(0.04f, 0.28f);
+            eqRT.anchorMax = new Vector2(0.96f, 0.78f);
             eqRT.offsetMin = Vector2.zero;
             eqRT.offsetMax = Vector2.zero;
 
             var hlg = eqGO.AddComponent<HorizontalLayoutGroup>();
-            hlg.spacing          = 0f;
+            hlg.spacing          = 8f;
             hlg.childAlignment   = TextAnchor.MiddleCenter;
             hlg.childForceExpandWidth  = false;
-            hlg.childForceExpandHeight = true;
+            hlg.childForceExpandHeight = false;
 
             _equationParts.Add(eqGO);
 
@@ -285,8 +319,10 @@ namespace TamagoStitch
                     dropSlotRT = phGO.GetComponent<RectTransform>();
 
                     var phLE = phGO.AddComponent<LayoutElement>();
-                    phLE.preferredWidth = 75f;
-                    phLE.minWidth       = 75f;
+                    phLE.preferredWidth = 108f;
+                    phLE.minWidth       = 108f;
+                    phLE.preferredHeight = 108f;
+                    phLE.minHeight       = 108f;
 
                     _equationParts.Add(phGO);
                 }
@@ -296,8 +332,8 @@ namespace TamagoStitch
                     partGO.transform.SetParent(eqGO.transform, false);
                     var tmp = partGO.AddComponent<TextMeshProUGUI>();
                     tmp.text          = parts[i];
-                    tmp.fontSize      = 56f;
-                    tmp.color         = new Color(0.95f, 0.95f, 0.95f);
+                    tmp.fontSize      = 68f;
+                    tmp.color         = new Color(1f, 0.98f, 0.89f);
                     tmp.alignment     = TextAlignmentOptions.Center;
                     tmp.fontStyle     = FontStyles.Bold;
                     tmp.raycastTarget = false;
@@ -305,14 +341,16 @@ namespace TamagoStitch
                     var le = partGO.AddComponent<LayoutElement>();
                     if (isOperator)
                     {
-                        le.preferredWidth = 45f;
-                        le.minWidth       = 45f;
+                        le.preferredWidth = 58f;
+                        le.minWidth       = 58f;
+                        le.preferredHeight = 120f;
                     }
                     else
                     {
-                        le.preferredWidth = 70f;
-                        le.minWidth       = 55f;
+                        le.preferredWidth = 92f;
+                        le.minWidth       = 72f;
                         le.flexibleWidth  = 1f;
+                        le.preferredHeight = 120f;
                     }
 
                     _equationParts.Add(partGO);
@@ -332,13 +370,13 @@ namespace TamagoStitch
 
             // Utiliser la position world — fonctionne quel que soit le scale
             dropZone.position = dropSlot.position;
-            dropZone.sizeDelta = new Vector2(85f, 85f);
+            dropZone.sizeDelta = new Vector2(112f, 112f);
         }
 
         private void ClearEquation()
         {
             foreach (var go in _equationParts)
-                if (go != null) Destroy(go);
+                if (go != null) DestroyGenerated(go);
             _equationParts.Clear();
         }
 
@@ -352,17 +390,35 @@ namespace TamagoStitch
             var img = cardGO.AddComponent<Image>();
             img.sprite = _roundedSprite;
             img.color  = CardColor;
+            UiShapeFactory.ApplyRounded(img, 18);
+            UiShapeFactory.AddShadow(cardGO, new Color(0f, 0f, 0f, 0.24f), new Vector2(0f, -7f));
+
+            GameObject shineGO = new("AnswerShine", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            shineGO.transform.SetParent(cardGO.transform, false);
+            Image shine = shineGO.GetComponent<Image>();
+            shine.color = new Color(1f, 1f, 1f, 0.28f);
+            shine.raycastTarget = false;
+            UiShapeFactory.ApplyRounded(shine, 14);
+            RectTransform shineRT = shine.rectTransform;
+            shineRT.anchorMin = new Vector2(0.12f, 0.62f);
+            shineRT.anchorMax = new Vector2(0.88f, 0.90f);
+            shineRT.offsetMin = Vector2.zero;
+            shineRT.offsetMax = Vector2.zero;
+
+            Button button = cardGO.AddComponent<Button>();
+            button.targetGraphic = img;
+            button.onClick.AddListener(() => SubmitAnswer(value, cardGO));
 
             var layout = cardGO.AddComponent<LayoutElement>();
-            layout.preferredWidth = 90f;
-            layout.preferredHeight = 90f;
+            layout.preferredWidth = 124f;
+            layout.preferredHeight = 124f;
 
             var labelGO = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer));
             labelGO.transform.SetParent(cardGO.transform, false);
             var tmp = labelGO.AddComponent<TextMeshProUGUI>();
             tmp.text          = value.ToString();
-            tmp.fontSize      = 32f;
-            tmp.color         = new Color(0.15f, 0.15f, 0.25f);
+            tmp.fontSize      = 46f;
+            tmp.color         = new Color(0.10f, 0.12f, 0.23f);
             tmp.alignment     = TextAlignmentOptions.Center;
             tmp.fontStyle     = FontStyles.Bold;
             tmp.raycastTarget = false;
@@ -381,19 +437,32 @@ namespace TamagoStitch
         private void ClearAnswerCards()
         {
             foreach (var go in _answerCards)
-                if (go != null) Destroy(go);
+                if (go != null) DestroyGenerated(go);
             _answerCards.Clear();
+        }
+
+        private static void DestroyGenerated(GameObject go)
+        {
+            if (Application.isPlaying) UnityEngine.Object.Destroy(go);
+            else UnityEngine.Object.DestroyImmediate(go);
         }
 
         // ── Drop réponse ────────────────────────────────────────
 
         public void OnAnswerDropped(int value, GameObject cardGO)
         {
+            SubmitAnswer(value, cardGO);
+        }
+
+        private void SubmitAnswer(int value, GameObject cardGO)
+        {
+            if (!IsPlaying) return;
             if (_waitingForNext) return;
             _waitingForNext = true;
+            SetAnswerCardsInteractable(false);
 
             bool correct = value == _correctAnswer;
-            var img = cardGO.GetComponent<Image>();
+            var img = cardGO != null ? cardGO.GetComponent<Image>() : null;
 
             if (correct)
             {
@@ -402,17 +471,20 @@ namespace TamagoStitch
                 if (feedbackLabel)
                 {
                     feedbackLabel.color = CardCorrect;
-                    feedbackLabel.text = "Bravo !";
+                    feedbackLabel.text = "Bravo !  +1 etoile";
                 }
+                if (_feedbackBadge) _feedbackBadge.color = new Color(0.84f, 1f, 0.80f, 0.96f);
             }
             else
             {
                 if (img) img.color = CardWrong;
+                HighlightCorrectAnswer();
                 if (feedbackLabel)
                 {
                     feedbackLabel.color = CardWrong;
-                    feedbackLabel.text = $"C'etait {_correctAnswer} !";
+                    feedbackLabel.text = $"Presque ! C'etait {_correctAnswer}";
                 }
+                if (_feedbackBadge) _feedbackBadge.color = new Color(1f, 0.84f, 0.80f, 0.96f);
             }
 
             UpdateScoreLabel();
@@ -435,10 +507,12 @@ namespace TamagoStitch
 
         private void FinishGame()
         {
+            if (!TryReserveCompletionAward()) return;
+
             ClearAnswerCards();
             ClearEquation();
 
-            float quality = (float)_score / TotalRounds;
+            float quality = CalculateQuality(_score);
             var mgr = TamagotchiManager.Instance;
             if (mgr != null) mgr.CompleteMiniGame(quality);
 
@@ -456,8 +530,159 @@ namespace TamagoStitch
                 feedbackLabel.text = msg;
                 feedbackLabel.fontSize = 36f;
             }
+            if (_feedbackBadge) _feedbackBadge.color = new Color(1f, 0.82f, 0.34f, 0.98f);
 
             Invoke(nameof(ExitPlay), 2.5f);
+        }
+
+        private bool TryReserveCompletionAward()
+        {
+            if (_completionAwarded) return false;
+            _completionAwarded = true;
+            return true;
+        }
+
+        private static float CalculateQuality(int score)
+        {
+            return TotalRounds > 0 ? Mathf.Clamp01((float)score / TotalRounds) : 0f;
+        }
+
+        private void SetAnswerCardsInteractable(bool interactable)
+        {
+            foreach (var go in _answerCards)
+            {
+                if (go == null) continue;
+                Button button = go.GetComponent<Button>();
+                if (button != null) button.interactable = interactable;
+
+                MathCardDragger dragger = go.GetComponent<MathCardDragger>();
+                if (dragger != null) dragger.enabled = interactable;
+            }
+        }
+
+        private void HighlightCorrectAnswer()
+        {
+            foreach (var go in _answerCards)
+            {
+                if (go == null) continue;
+                if (!TryReadAnswerValue(go, out int value) || value != _correctAnswer) continue;
+
+                Image image = go.GetComponent<Image>();
+                if (image != null) image.color = CardCorrect;
+            }
+        }
+
+        private static bool TryReadAnswerValue(GameObject go, out int value)
+        {
+            value = 0;
+            if (go == null) return false;
+            string name = go.name;
+            const string prefix = "Answer_";
+            return name.StartsWith(prefix) && int.TryParse(name.Substring(prefix.Length), out value);
+        }
+
+        private void PrepareFinalChrome()
+        {
+            if (mathPanel == null) return;
+
+            _equationBoard = mathPanel.transform.Find("MathEquationBoard") as RectTransform;
+            _answerTray = mathPanel.transform.Find("MathAnswerTray") as RectTransform;
+
+            StyleImage(mathPanel.GetComponent<Image>(), MathBgColor, 18);
+            Transform topBar = mathPanel.transform.Find("MathTopBar");
+            StyleImage(topBar?.GetComponent<Image>(), TopBarColor, 22);
+            StyleImage(_equationBoard != null ? _equationBoard.GetComponent<Image>() : null, BoardFrameColor, 24);
+            StyleImage(_answerTray != null ? _answerTray.GetComponent<Image>() : null, AnswerTrayColor, 24);
+
+            if (topBar is RectTransform topBarRT)
+            {
+                topBarRT.anchorMin = new Vector2(0.04f, 0.82f);
+                topBarRT.anchorMax = new Vector2(0.96f, 0.96f);
+                topBarRT.offsetMin = Vector2.zero;
+                topBarRT.offsetMax = Vector2.zero;
+            }
+
+            if (_equationBoard != null)
+            {
+                _equationBoard.anchorMin = new Vector2(0.08f, 0.38f);
+                _equationBoard.anchorMax = new Vector2(0.92f, 0.70f);
+                _equationBoard.offsetMin = Vector2.zero;
+                _equationBoard.offsetMax = Vector2.zero;
+                UiShapeFactory.AddShadow(_equationBoard.gameObject, new Color(0f, 0f, 0f, 0.22f), new Vector2(0f, -8f));
+            }
+
+            if (_answerTray != null)
+            {
+                _answerTray.anchorMin = new Vector2(0.12f, 0.06f);
+                _answerTray.anchorMax = new Vector2(0.88f, 0.21f);
+                _answerTray.offsetMin = Vector2.zero;
+                _answerTray.offsetMax = Vector2.zero;
+                UiShapeFactory.AddShadow(_answerTray.gameObject, new Color(0f, 0f, 0f, 0.24f), new Vector2(0f, -7f));
+            }
+
+            if (answersContent != null)
+            {
+                answersContent.SetParent(mathPanel.transform, false);
+                answersContent.anchorMin = new Vector2(0.16f, 0.08f);
+                answersContent.anchorMax = new Vector2(0.84f, 0.19f);
+                answersContent.offsetMin = Vector2.zero;
+                answersContent.offsetMax = Vector2.zero;
+            }
+
+            if (feedbackLabel != null)
+            {
+                _feedbackBadge = EnsureFeedbackBadge();
+                feedbackLabel.rectTransform.anchorMin = new Vector2(0.14f, 0.25f);
+                feedbackLabel.rectTransform.anchorMax = new Vector2(0.86f, 0.33f);
+                feedbackLabel.rectTransform.offsetMin = Vector2.zero;
+                feedbackLabel.rectTransform.offsetMax = Vector2.zero;
+                feedbackLabel.alignment = TextAlignmentOptions.Center;
+                feedbackLabel.transform.SetAsLastSibling();
+            }
+
+            if (dropZoneImage != null)
+            {
+                if (dropZone != null)
+                    dropZone.sizeDelta = new Vector2(112f, 112f);
+
+                dropZoneImage.sprite = _roundedSprite;
+                dropZoneImage.color = DropZoneNormal;
+                UiShapeFactory.ApplyRounded(dropZoneImage, 16);
+                UiShapeFactory.AddOutline(dropZoneImage.gameObject, new Color(1f, 1f, 1f, 0.70f), new Vector2(3f, -3f));
+            }
+        }
+
+        private void StyleImage(Image image, Color color, int radius)
+        {
+            if (image == null) return;
+            image.sprite = _roundedSprite;
+            image.color = color;
+            UiShapeFactory.ApplyRounded(image, radius);
+        }
+
+        private Image EnsureFeedbackBadge()
+        {
+            Transform existing = mathPanel.transform.Find("MathFeedbackBadge");
+            GameObject badgeGO = existing != null
+                ? existing.gameObject
+                : new GameObject("MathFeedbackBadge", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+
+            if (existing == null)
+                badgeGO.transform.SetParent(mathPanel.transform, false);
+
+            Image image = badgeGO.GetComponent<Image>();
+            image.sprite = _roundedSprite;
+            image.color = new Color(1f, 0.96f, 0.82f, 0.95f);
+            image.raycastTarget = false;
+            UiShapeFactory.ApplyRounded(image, 18);
+            UiShapeFactory.AddOutline(badgeGO, new Color(0.84f, 0.58f, 0.20f, 0.82f), new Vector2(2f, -2f));
+
+            RectTransform rt = badgeGO.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.14f, 0.25f);
+            rt.anchorMax = new Vector2(0.86f, 0.33f);
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+            return image;
         }
 
         private bool HasRequiredUI()
@@ -548,7 +773,7 @@ namespace TamagoStitch
             transform.SetAsLastSibling();
 
             // Fixer la taille (le layout l'a peut-être changée)
-            _rt.sizeDelta = new Vector2(80f, 80f);
+            _rt.sizeDelta = new Vector2(124f, 124f);
 
             GetComponent<Image>().raycastTarget = false;
         }
@@ -569,8 +794,8 @@ namespace TamagoStitch
                     _dropZone, eventData.position, eventData.pressEventCamera);
                 var dzImg = _dropZone.GetComponent<Image>();
                 if (dzImg) dzImg.color = over
-                    ? new Color(0.50f, 0.70f, 0.50f, 0.8f)
-                    : new Color(0.30f, 0.30f, 0.40f, 0.6f);
+                    ? new Color(0.46f, 0.86f, 0.58f, 0.98f)
+                    : new Color(1.00f, 0.84f, 0.36f, 0.98f);
             }
         }
 
@@ -586,7 +811,7 @@ namespace TamagoStitch
             {
                 _dropped = true;
                 // Snapper sur le centre exact de la dropzone (via world position)
-                _rt.sizeDelta = new Vector2(75f, 75f);
+                _rt.sizeDelta = new Vector2(112f, 112f);
                 transform.SetParent(_dropZone.parent, true);
                 _rt.position = _dropZone.position;
 

@@ -1,0 +1,41 @@
+asset_set: MATH_GAME_FINAL_UI
+task_id: ASSET-MATH_GAME_FINAL_UI-002
+created_at: "2026-05-04"
+generator: "local deterministic System.Drawing mockup generation"
+source_request: >
+  Create a final-quality visual target for the Tamagostitch Calcul mini-game:
+  portrait mobile layout, cozy math workshop tone, clear equation board,
+  missing-number socket, chunky answer tiles, and friendly feedback.
+style_intent:
+  - "cozy math workshop inside a cute pet-game arcade"
+  - "large readable mobile hierarchy"
+  - "tactile answer tiles that support tap and drag/drop"
+  - "friendly correct/wrong/completion feedback"
+files:
+  - path: ai/ui-tasks/MATH_GAME_FINAL_UI/UI-MATH_GAME_FINAL_UI-004/selected_reference.png
+    usage: "visual target for final UI implementation"
+  - path: Assets/Generated/MathGame/equation_board.png
+    usage: "outer equation board sprite target"
+  - path: Assets/Generated/MathGame/equation_inner_board.png
+    usage: "inner equation surface sprite target"
+  - path: Assets/Generated/MathGame/answer_tile_normal.png
+    usage: "normal answer tile target"
+  - path: Assets/Generated/MathGame/answer_tile_correct.png
+    usage: "correct answer tile target"
+  - path: Assets/Generated/MathGame/answer_tile_wrong.png
+    usage: "wrong answer tile target"
+  - path: Assets/Generated/MathGame/drop_socket.png
+    usage: "missing-number drop target"
+  - path: Assets/Generated/MathGame/feedback_badge_correct.png
+    usage: "correct feedback badge target"
+  - path: Assets/Generated/MathGame/feedback_badge_wrong.png
+    usage: "wrong feedback badge target"
+  - path: Assets/Generated/MathGame/feedback_badge_complete.png
+    usage: "completion feedback badge target"
+  - path: Assets/Generated/MathGame/math_sparkles.png
+    usage: "small celebratory sparkle particles"
+implementation_note: >
+  These are direction assets/reference targets for the next UI task. The
+  implementer may recreate them procedurally or wire these PNGs directly, but
+  the final screenshots should preserve the hierarchy, tactile answer shelf,
+  clear missing-number socket, and friendly feedback language.

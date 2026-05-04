@@ -1,0 +1,59 @@
+id: CODE-GAME_ROOM_FINAL-004
+status: done
+priority: high
+agent: code
+branch: feature/CODE-GAME_ROOM_FINAL-004-simon
+group: GAME_ROOM_FINAL
+type: CODE
+index: 4
+depends_on:
+  - task: CODE-GAME_ROOM_FINAL-002
+
+title: "Finalize Simon mini-game"
+summary: >
+  Make Simon feel like a finished sequence-memory game with strong visual cues,
+  clear input windows, and stable scoring.
+goal: >
+  Polish Simon's pacing, feedback, failure recovery, and tests so it is ready
+  for mobile play.
+
+allowed_paths:
+  - Assets/Scripts/Minigames/**
+  - Assets/Tests/**
+  - docs/qa/**
+  - ai/tasks/TODO.md
+  - ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-004.yaml
+  - ai/tasks/game-room-final/TODO.md
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/CODE-GAME_ROOM_FINAL-004/**
+
+disallowed_paths:
+  - Assets/Scenes/**
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+acceptance_criteria:
+  - "Simon shows an unambiguous watch/input phase and prevents input during playback."
+  - "Correct, wrong, and round-complete feedback are visually distinct."
+  - "Failure advances or retries in a child-friendly way without soft-locking."
+  - "Score and final quality are stable and covered by tests."
+
+validation:
+  commands:
+    - "python ai/scripts/validate_task_schema.py ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-004.yaml"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-004.yaml"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-004.yaml"
+
+deliverables:
+  - "Assets/Scripts/Minigames/SimonMiniGame.cs"
+  - "Assets/Tests/EditMode/GameRoomControllerLifecycleTests.cs"
+  - "artifacts/ai-validation/summary.md"
+  - "artifacts/ai-runs/CODE-GAME_ROOM_FINAL-004/changed-files.txt"
+
+orchestrator_notes: >
+  Simon now disables pad input during playback and between rounds, exposes clear
+  player-input and round-complete states, gives distinct wrong-answer feedback,
+  uses less punitive step scoring, and guards completion rewards. Unity MCP
+  evidence recorded 3/3 task-specific Simon tests passing; the wider EditMode
+  namespace run remains 32/34 because of two pre-existing pet visual effect
+  prefab failures outside this task.

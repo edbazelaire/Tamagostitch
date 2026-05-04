@@ -1,0 +1,59 @@
+id: CODE-GAME_ROOM_FINAL-006
+status: done
+priority: high
+agent: code
+branch: feature/CODE-GAME_ROOM_FINAL-006-guitar
+group: GAME_ROOM_FINAL
+type: CODE
+index: 6
+depends_on:
+  - task: CODE-GAME_ROOM_FINAL-002
+
+title: "Finalize Guitar rhythm mini-game"
+summary: >
+  Turn Guitar into a polished rhythm-lite game with reliable hit windows,
+  feedback, miss handling, and mobile-safe object usage.
+goal: >
+  Make the Guitar game shippable and stable under repeated play sessions.
+
+allowed_paths:
+  - Assets/Scripts/Minigames/**
+  - Assets/Tests/**
+  - docs/performance/**
+  - ai/tasks/TODO.md
+  - ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-006.yaml
+  - ai/tasks/game-room-final/TODO.md
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/CODE-GAME_ROOM_FINAL-006/**
+
+disallowed_paths:
+  - Assets/Scenes/**
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+acceptance_criteria:
+  - "Guitar has clear lane, note, hit-zone, hit, miss, and finish feedback."
+  - "Hit windows are deterministic and cannot double-count one note."
+  - "Missed and consumed notes are cleaned up instead of accumulating indefinitely."
+  - "Repeated sessions reset note state and lane visuals."
+  - "Tests cover hit/miss resolution and no runaway active notes."
+
+validation:
+  commands:
+    - "python ai/scripts/validate_task_schema.py ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-006.yaml"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-006.yaml"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-006.yaml"
+
+deliverables:
+  - "Assets/Scripts/Minigames/GuitarMiniGame.cs"
+  - "Assets/Tests/EditMode/GameRoomControllerLifecycleTests.cs"
+  - "artifacts/ai-validation/summary.md"
+  - "artifacts/ai-runs/CODE-GAME_ROOM_FINAL-006/changed-files.txt"
+
+orchestrator_notes: >
+  Guitar now caps active notes, resolves hit/miss through a single guarded path,
+  prevents double-counting consumed notes, cleans consumed note objects, resets
+  lane/note state across sessions, and exposes bounded quality calculation.
+  Unity MCP evidence recorded 3/3 task-specific Guitar tests passing; the wider
+  EditMode namespace run remains 38/40 because of two pre-existing pet visual
+  effect prefab failures outside this task.

@@ -1,0 +1,67 @@
+task_id: UI-GAME_ROOM_FINAL-007
+screen_name: game_room
+artifact_kind: ui_screen
+purpose: >
+  Present five finished mini-games from the GameRoom with a polished mobile menu
+  and clear per-game play states that no longer read as placeholders.
+audience: casual mobile players, children-friendly
+reference_resolution: "1080x1920"
+orientation: portrait
+style:
+  theme: cozy arcade corner inside a cute pet-care game
+  must_match:
+    - ai/ui-system/design_tokens.yaml
+    - ai/ui-system/component_library.yaml
+  inspiration_keywords:
+    - cozy mobile pet game arcade room
+    - cute rounded mini-game cards
+    - polished child-friendly rhythm and puzzle UI
+layout:
+  safe_area: true
+  menu:
+    - component: game_card_grid
+      content: Memory, Math, Simon, Puzzle, Guitar
+    - component: wanted_game_bubble
+      content: current pet desired mini-game
+  in_game:
+    - component: top_bar
+      content: title, score/moves/round, quit
+    - component: play_area
+      content: game-specific board or lane area
+    - component: feedback_label
+      content: correct, wrong, success, miss, complete
+states_to_capture:
+  - menu_default
+  - memory_playing
+  - math_question
+  - simon_watch_phase
+  - puzzle_midgame
+  - guitar_active_notes
+  - completion_feedback
+required_assets:
+  - name: game_card_icons
+    source: reuse_or_generate
+  - name: polished_panel_sprites
+    source: reuse_or_generate
+  - name: per_game_feedback_vfx
+    source: reuse_or_generate
+animation_requirements:
+  - short button press scale feedback
+  - mini-game panel enter/exit transition
+  - success feedback pulse on completion
+particle_requirements:
+  - optional small celebratory sparkles on completed mini-game
+constraints:
+  min_tap_target_px: 88
+  no_placeholders: true
+  no_default_unity_ui_style: true
+  readable_on_mobile: true
+acceptance_visual:
+  - GameRoom menu looks like a finished game screen, not a Unity prototype.
+  - Every mini-game has a distinctive but coherent visual identity.
+  - Text is readable at mobile scale and never overlaps controls or gameplay.
+  - No completed GameRoom game shows "coming soon" or placeholder messaging.
+  - Screenshots include evidence for each game state listed above.
+review_thresholds:
+  pass_min_average: 8
+  pass_min_required_dimension: 7

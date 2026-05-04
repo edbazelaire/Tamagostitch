@@ -1,10 +1,10 @@
 # Unity AI Validation Summary
 
 ## EditMode
-- Result: Failed
-- Total: 24
-- Passed: 22
-- Failed: 2
+- Result: Passed
+- Total: 1
+- Passed: 1
+- Failed: 0
 - Skipped/Inconclusive: 0
 
 ## PlayMode

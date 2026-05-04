@@ -1,0 +1,70 @@
+id: ORGA-MATH_GAME_FINAL_UI-001
+status: done
+priority: critical
+agent: ui_planner
+branch: feature/ORGA-MATH_GAME_FINAL_UI-001-audit
+group: MATH_GAME_FINAL_UI
+type: ORGA
+index: 1
+
+title: "Audit current Calcul UI and lock final direction"
+summary: >
+  Capture the current Calcul state, identify why it feels unattractive or flat,
+  and turn the final-quality target into concrete UI requirements.
+goal: >
+  Produce an evidence-backed visual brief so the redesign is anchored in
+  screenshots, player flow, and Tamagostitch style constraints before coding.
+
+context: >
+  The current MathMiniGame dynamically builds equation parts and answer cards in
+  code. The final redesign must keep the math gameplay intact while making the
+  screen more playful, readable, and cohesive with the GameRoom.
+
+allowed_paths:
+  - ai/tasks/math-game-final-ui/**
+  - ai/tasks/TODO.md
+  - ai/ui-tasks/MATH_GAME_FINAL_UI/**
+  - docs/ai-audits/math-game-final-ui-transcript.md
+  - artifacts/ui-runs/ORGA-MATH_GAME_FINAL_UI-001/**
+  - artifacts/ui-runs/UI-MATH_GAME_FINAL_UI-004/**
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/ORGA-MATH_GAME_FINAL_UI-001/**
+
+disallowed_paths:
+  - Assets/Scenes/**
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+acceptance_criteria:
+  - "Baseline screenshots are captured or the transcript explains why capture was blocked."
+  - "The transcript records current UI problems, final visual direction, rejected alternatives, and decisions."
+  - "The UI spec for UI-MATH_GAME_FINAL_UI-004 lists every required final state and hard visual constraint."
+  - "No production game files are modified in this planning task."
+
+test_plan:
+  editmode:
+    - "Not applicable; this task only prepares visual planning artifacts."
+  playmode:
+    - "Capture baseline Calcul screen if Unity is available."
+
+validation:
+  commands:
+    - "python ai/scripts/validate_task_schema.py ai/tasks/math-game-final-ui/ORGA-MATH_GAME_FINAL_UI-001.yaml"
+    - "python ai/scripts/validate_ui_spec.py ai/ui-tasks/MATH_GAME_FINAL_UI/UI-MATH_GAME_FINAL_UI-004/ui_spec.yaml"
+    - "python ai/scripts/check_task_diff_scope.py ai/tasks/math-game-final-ui/ORGA-MATH_GAME_FINAL_UI-001.yaml"
+    - "ai/scripts/validate_unity_task.sh . ai/tasks/math-game-final-ui/ORGA-MATH_GAME_FINAL_UI-001.yaml"
+
+reviewer_notes: >
+  Reject if this only says "make it prettier" without specific screen states,
+  visual hierarchy, screenshot expectations, and final-quality constraints.
+
+deliverables:
+  - "docs/ai-audits/math-game-final-ui-transcript.md"
+  - "ai/ui-tasks/MATH_GAME_FINAL_UI/UI-MATH_GAME_FINAL_UI-004/ui_spec.yaml"
+
+orchestrator_notes: >
+  Baseline Calcul screenshot captured from Unity Play Mode at
+  artifacts/ui-runs/ORGA-MATH_GAME_FINAL_UI-001/screenshots/math_baseline_playmode.png.
+  Git Bash successfully ran validate_unity_task.sh using open-editor evidence.
+  The user explicitly approved continuing after review gate on 2026-05-04, so
+  this planning task is accepted as done with human review.

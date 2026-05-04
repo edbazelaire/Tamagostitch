@@ -1,0 +1,44 @@
+id: QA-GAME_ROOM_FINAL-010
+status: planned
+priority: high
+agent: qa
+branch: feature/QA-GAME_ROOM_FINAL-010-global-final
+group: GAME_ROOM_FINAL
+type: QA
+index: 10
+depends_on:
+  - task: PERF-GAME_ROOM_FINAL-009
+
+title: "Final global QA and issue-to-task sweep for GameRoom"
+summary: >
+  Run global QA with screenshots/review artifacts, convert any remaining
+  GameRoom issues into tasks, and only mark the feature done when the evidence
+  is clean.
+goal: >
+  Close the GameRoom finalization loop with global end-user validation evidence.
+
+allowed_paths:
+  - ai/**
+  - Assets/Editor/AI/**
+  - Assets/Tests/**
+  - docs/qa/**
+  - artifacts/global-qa/**
+  - artifacts/ai-validation/**
+  - artifacts/ai-runs/QA-GAME_ROOM_FINAL-010/**
+
+disallowed_paths:
+  - ProjectSettings/**
+  - Packages/manifest.json
+
+acceptance_criteria:
+  - "Global QA artifacts exist for a GameRoom-focused run."
+  - "The QA prompt/review covers GameRoom menu and all five mini-games."
+  - "Any found GameRoom issue is either fixed or converted into a new YAML task in this group."
+  - "The group TODO and global TODO are current."
+  - "Final validation evidence exists and no known GameRoom blocker remains."
+
+validation:
+  commands:
+    - "python ai/scripts/validate_task_schema.py ai/tasks/game-room-final/QA-GAME_ROOM_FINAL-010.yaml"
+    - "python ai/scripts/run_global_qa.py --profile gameroom --review-cli none --generate-tasks --dry-run"
+    - "python ai/scripts/update_task_tracking.py --check"

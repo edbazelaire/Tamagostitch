@@ -1,0 +1,16 @@
+Assets/Scripts/Minigames/MathMiniGame.cs
+Assets/Scripts/Minigames/MemoryMiniGame.cs
+Assets/Tests/EditMode/GameRoomControllerLifecycleTests.cs
+Assets/Tests/EditMode/GameRoomControllerLifecycleTests.cs.meta
+ai/tasks/TODO.md
+ai/tasks/game-room-final/CODE-GAME_ROOM_FINAL-003.yaml
+ai/tasks/game-room-final/TODO.md
+artifacts/ai-validation/EditMode-results.xml
+artifacts/ai-validation/PlayMode-results.xml
+artifacts/ai-validation/open-editor-validation.json
+artifacts/ai-validation/summary.md
+artifacts/ai-validation/unity-editmode-console.log
+artifacts/ai-validation/unity-editmode.log
+artifacts/ai-validation/unity-playmode-console.log
+artifacts/ai-validation/unity-playmode.log
+artifacts/ai-runs/CODE-GAME_ROOM_FINAL-003/changed-files.txt

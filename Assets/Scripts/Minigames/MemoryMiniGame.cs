@@ -32,7 +32,7 @@ namespace TamagoStitch
         private const int Rows = 3;
         private const int PairCount = (Cols * Rows) / 2; // 6
 
-        private static readonly Color CardBackColor  = new(0.20f, 0.22f, 0.30f);
+        private static readonly Color CardBackColor  = new(0.24f, 0.28f, 0.46f);
         private static readonly Color MatchedOverlay = new(0.3f, 0.95f, 0.4f, 0.3f);
         private static readonly Color MemoryBgColor  = new(0.15f, 0.25f, 0.45f);
 
@@ -57,6 +57,7 @@ namespace TamagoStitch
         private int  _firstFlipped  = -1;
         private int  _secondFlipped = -1;
         private bool _checking;          // en train de vérifier une paire
+        private bool _completionAwarded;
         private int  _attempts;
         private int  _pairsFound;
 
@@ -71,7 +72,7 @@ namespace TamagoStitch
 
         private void Awake()
         {
-            _circleSprite = CreateCircle();
+            _circleSprite = UiShapeFactory.GetCircleSprite();
         }
 
         public void Configure(
@@ -116,7 +117,7 @@ namespace TamagoStitch
             }
 
             _originalBgColor = background.color;
-            background.color = MemoryBgColor;
+            background.color = background.sprite != null ? Color.white : MemoryBgColor;
 
             if (statsPanel)  statsPanel.SetActive(false);
             if (actionPanel) actionPanel.SetActive(false);
@@ -133,6 +134,7 @@ namespace TamagoStitch
             _firstFlipped  = -1;
             _secondFlipped = -1;
             _checking      = false;
+            _completionAwarded = false;
 
             if (titleLabel)    titleLabel.text    = "Memory !";
             if (attemptsLabel) attemptsLabel.text = "Essais : 0";
@@ -190,6 +192,20 @@ namespace TamagoStitch
                 // Fond de la carte
                 var cardImg = cardGO.AddComponent<Image>();
                 cardImg.color = CardBackColor;
+                UiShapeFactory.ApplyRounded(cardImg, 12);
+                UiShapeFactory.AddShadow(cardGO, new Color(0f, 0f, 0f, 0.24f), new Vector2(0f, -5f));
+
+                GameObject shineGO = new("CardShine", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                shineGO.transform.SetParent(cardGO.transform, false);
+                Image shine = shineGO.GetComponent<Image>();
+                shine.color = new Color(1f, 1f, 1f, 0.13f);
+                shine.raycastTarget = false;
+                UiShapeFactory.ApplyRounded(shine, 10);
+                RectTransform shineRT = shine.rectTransform;
+                shineRT.anchorMin = new Vector2(0.12f, 0.64f);
+                shineRT.anchorMax = new Vector2(0.88f, 0.90f);
+                shineRT.offsetMin = Vector2.zero;
+                shineRT.offsetMax = Vector2.zero;
 
                 // Bouton
                 var btn = cardGO.AddComponent<Button>();
@@ -197,6 +213,7 @@ namespace TamagoStitch
                 cs.normalColor      = CardBackColor;
                 cs.highlightedColor = CardBackColor * 1.2f;
                 cs.pressedColor     = CardBackColor * 0.8f;
+                cs.disabledColor    = new Color(0.13f, 0.14f, 0.20f, 0.75f);
                 btn.colors = cs;
                 btn.onClick.AddListener(() => OnCardClick(idx));
 
@@ -224,22 +241,31 @@ namespace TamagoStitch
         private void ClearCards()
         {
             foreach (var go in _cardGOs)
-                if (go != null) Destroy(go);
+                if (go != null) DestroyGenerated(go);
             _cardGOs.Clear();
             _cardImgs.Clear();
             _cardIcons.Clear();
+        }
+
+        private static void DestroyGenerated(GameObject go)
+        {
+            if (Application.isPlaying) UnityEngine.Object.Destroy(go);
+            else UnityEngine.Object.DestroyImmediate(go);
         }
 
         // ── Clic sur une carte ──────────────────────────────────
 
         private void OnCardClick(int index)
         {
+            if (!IsPlaying) return;
             if (_checking) return;
+            if (index < 0 || index >= _cardGOs.Count) return;
             if (_flipped[index] || _matched[index]) return;
 
             // Retourner la carte
             StartCoroutine(FlipCard(index, true));
             _flipped[index] = true;
+            RefreshCardInteractivity();
 
             if (_firstFlipped < 0)
             {
@@ -253,6 +279,7 @@ namespace TamagoStitch
 
                 // Vérifier la paire
                 _checking = true;
+                RefreshCardInteractivity();
 
                 if (_cardValues[_firstFlipped] == _cardValues[_secondFlipped])
                 {
@@ -288,7 +315,7 @@ namespace TamagoStitch
             // Changer l'apparence
             if (faceUp)
             {
-                img.color = new Color(0.92f, 0.90f, 0.85f);
+                img.color = new Color(0.98f, 0.94f, 0.84f);
                 icon.gameObject.SetActive(true);
             }
             else
@@ -312,6 +339,7 @@ namespace TamagoStitch
         private IEnumerator MatchFound(int a, int b)
         {
             yield return new WaitForSeconds(0.4f);
+            if (!IsPlaying || a >= _cardGOs.Count || b >= _cardGOs.Count) yield break;
 
             _matched[a] = true;
             _matched[b] = true;
@@ -328,6 +356,8 @@ namespace TamagoStitch
             _firstFlipped  = -1;
             _secondFlipped = -1;
             _checking      = false;
+            if (titleLabel) titleLabel.text = "Paire trouvee !";
+            RefreshCardInteractivity();
 
             // Toutes les paires trouvées ?
             if (_pairsFound >= PairCount)
@@ -340,6 +370,7 @@ namespace TamagoStitch
         private IEnumerator NoMatch(int a, int b)
         {
             yield return new WaitForSeconds(0.8f);
+            if (!IsPlaying || a >= _cardGOs.Count || b >= _cardGOs.Count) yield break;
 
             // Retourner les deux cartes
             StartCoroutine(FlipCard(a, false));
@@ -352,6 +383,8 @@ namespace TamagoStitch
             _firstFlipped  = -1;
             _secondFlipped = -1;
             _checking      = false;
+            if (titleLabel) titleLabel.text = "Reessaie !";
+            RefreshCardInteractivity();
         }
 
         private IEnumerator ScalePunch(RectTransform rt)
@@ -371,9 +404,11 @@ namespace TamagoStitch
 
         private void FinishGame()
         {
+            if (!TryReserveCompletionAward()) return;
+
             // Score : moins d'essais = meilleur (6 paires, minimum 6 essais)
             // perfect = 6, bon = 9, moyen = 12, mauvais = 15+
-            float quality = Mathf.Clamp01(1f - (_attempts - PairCount) / 12f);
+            float quality = CalculateQuality(_attempts);
 
             var mgr = TamagotchiManager.Instance;
             if (mgr != null)
@@ -391,8 +426,38 @@ namespace TamagoStitch
             };
 
             if (titleLabel) titleLabel.text = msg;
+            RefreshCardInteractivity();
 
             Invoke(nameof(ExitPlay), 2.5f);
+        }
+
+        private bool TryReserveCompletionAward()
+        {
+            if (_completionAwarded) return false;
+            _completionAwarded = true;
+            return true;
+        }
+
+        private static float CalculateQuality(int attempts)
+        {
+            return Mathf.Clamp01(1f - (attempts - PairCount) / 12f);
+        }
+
+        private void RefreshCardInteractivity()
+        {
+            for (int i = 0; i < _cardGOs.Count; i++)
+            {
+                Button button = _cardGOs[i] != null ? _cardGOs[i].GetComponent<Button>() : null;
+                if (button == null) continue;
+
+                bool hasState = _flipped != null && _matched != null && i < _flipped.Length && i < _matched.Length;
+                button.interactable = IsPlaying
+                    && !_checking
+                    && !_completionAwarded
+                    && hasState
+                    && !_flipped[i]
+                    && !_matched[i];
+            }
         }
 
         private bool HasRequiredUI()

@@ -24,6 +24,8 @@ python3 ai/scripts/run_global_qa.py --profile smoke --review-cli none --generate
 
 Use `--dry-run` to test the pipeline without launching Unity.
 
+Nested Python steps use the current interpreter (`sys.executable`). The review step is implemented in `ai/scripts/run_global_qa_review.py`, so `bash` is not required for `--review-cli none` or `skip`. Unity evidence capture (`ai/scripts/capture_global_qa_unity.sh`) still expects `bash` and `UNITY_EXE` when you omit `--dry-run`.
+
 ## Profiles
 
 - `smoke`: fast pass over core screens.

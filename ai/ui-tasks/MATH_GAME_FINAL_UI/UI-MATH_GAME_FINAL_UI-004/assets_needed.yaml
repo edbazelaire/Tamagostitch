@@ -1,0 +1,31 @@
+assets:
+  - name: selected_reference
+    kind: reference_image
+    status: created
+    path: ai/ui-tasks/MATH_GAME_FINAL_UI/UI-MATH_GAME_FINAL_UI-004/selected_reference.png
+    notes: "Final gameplay reference showing equation, answer shelf, and feedback styling."
+  - name: equation_board_sprite
+    kind: ui_sprite
+    status: created
+    path: Assets/Generated/MathGame/equation_board.png
+    notes: "Readable central board/chalkboard/puzzle-board surface."
+  - name: answer_tile_sprites
+    kind: ui_sprite_set
+    status: created
+    path: Assets/Generated/MathGame/answer_tile_*.png
+    notes: "Chunky tactile number tiles with normal, pressed, correct, wrong, and disabled states."
+  - name: drop_socket_sprite
+    kind: ui_sprite
+    status: created
+    path: Assets/Generated/MathGame/drop_socket.png
+    notes: "Missing-number target that clearly invites drag/drop."
+  - name: feedback_badges
+    kind: ui_sprite_set
+    status: created
+    path: Assets/Generated/MathGame/feedback_badge_*.png
+    notes: "Friendly correct, wrong, hint, and completion badges."
+  - name: math_sparkles
+    kind: vfx_sprite_set
+    status: created
+    path: Assets/Generated/MathGame/math_sparkles.png
+    notes: "Small cartoon particles for correct answer and completion."
